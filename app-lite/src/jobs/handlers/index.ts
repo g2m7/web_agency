@@ -190,22 +190,71 @@ export async function handleDemoBuild(db: DbClient, job: ScheduledJob): Promise<
     return { status: 'skipped', reason: 'Lead not found' }
   }
 
+  // Import builder dynamically to avoid circular deps at module load
+  const { buildDemo } = await import('../../demo/builder')
+
+  // Assemble lead data for the content generator
+  const leadData = {
+    businessName: lead.businessName || lead.business_name,
+    niche: lead.niche,
+    city: lead.city,
+    state: lead.state,
+    phone: lead.phone || null,
+    email: lead.email || null,
+    websiteUrl: lead.websiteUrl || lead.website_url || null,
+    googleMapsUrl: lead.googleMapsUrl || lead.google_maps_url || null,
+  }
+
+  console.log(`[demo_build] Building demo for "${leadData.businessName}" (${leadData.city}, ${leadData.state})`)
+
+  const result = await buildDemo(leadData)
+
+  // Check config for human approval gate
+  const config = await db.findGlobal({ slug: 'system-config' })
+  const requiresApproval = config.demoApprovalRequired ?? config.demo_approval_required ?? true
+
+  // Create deployment record
   const deployment = await db.create({
     collection: 'deployments',
     data: {
-      client: '' as any,
+      client: leadId, // linked to lead until they convert to client
       type: 'demo',
-      status: 'building',
-      data_isolation_ok: false,
+      status: result.success
+        ? (requiresApproval ? 'pending_review' : 'deployed')
+        : 'build_failed',
+      template_version: '1.0.0',
+      content_snapshot: result.contentSnapshot,
+      preview_url: result.previewUrl || null,
+      qa_results: {
+        build_success: result.success,
+        build_time_ms: result.buildTimeMs,
+        data_isolation: result.dataIsolation,
+        error: result.error || null,
+      },
+      data_isolation_ok: result.dataIsolation.passed,
       human_approved: false,
     },
   })
 
+  // Update lead status to demo_sent if build succeeded and no approval needed
+  if (result.success && !requiresApproval) {
+    await db.update({
+      collection: 'leads',
+      id: leadId,
+      data: { status: 'demo_sent' },
+    })
+  }
+
   return {
-    status: 'completed',
+    status: result.success ? 'completed' : 'failed',
     lead_id: leadId,
     deployment_id: deployment.id,
-    message: 'Demo build initiated. Skill execution required for content swap and deploy.',
+    slug: result.slug,
+    preview_url: result.previewUrl,
+    build_time_ms: result.buildTimeMs,
+    data_isolation_passed: result.dataIsolation.passed,
+    requires_human_approval: requiresApproval,
+    error: result.error,
   }
 }
 

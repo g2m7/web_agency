@@ -1,0 +1,9 @@
+export { Navbar } from "./navbar";
+export { Hero } from "./hero";
+export { Services } from "./services";
+export { About } from "./about";
+export { Testimonials } from "./testimonials";
+export { FAQ } from "./faq";
+export { CTABanner } from "./cta-banner";
+export { Contact } from "./contact";
+export { Footer } from "./footer";
