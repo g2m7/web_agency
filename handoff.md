@@ -5,6 +5,25 @@
 
 ## What Was Done (This Session)
 
+### Created agent-ready launch execution plans
+
+**New plan docs added in `plans/`:**
+- `plans/README.md` — assignment order, shared guardrails, and done definition for AI agents.
+- `plans/01-target-pair-cleanup-report/README.md` — produce a factual report and recommend one launch-ready niche/city pair.
+- `plans/02-lead-shortlist-export/README.md` — create a read-only CSV export for the first 20 reviewed leads.
+- `plans/03-outreach-packet-generator/README.md` — generate hook email drafts for human approval without sending.
+- `plans/04-checkout-config-helper/README.md` — add a Dodo checkout-link config helper for `system_config.dodo_checkout_links`.
+- `plans/05-terms-page-hosting/README.md` — add a hosted `/terms` page to the static template from `docs/24-Terms-of-Service.md`.
+- `plans/06-sender-readiness-checklist/README.md` — document verified sender setup and first-batch pre-send checks.
+
+**Plan directory rule added:**
+- `AGENTS.md` and `CLAUDE.md` now require every plan to live in its own directory as `plans/<plan-slug>/README.md`.
+
+**Plan strategy:**
+- Keep site building and deployment manual for the start, as requested.
+- Give AI agents code/docs tasks that prepare launch inputs safely: target cleanup, shortlist export, draft generation, checkout config, ToS page, and sender readiness docs.
+- Preserve human review gates and do not automate actual outreach sending.
+
 ### Fixed launch readiness and active-stack documentation
 
 **Docs updated:**
@@ -116,6 +135,7 @@
 
 ## What's In Progress
 - Nothing running.
+- Agent-ready execution plans now exist under `plans/`; no agent has started them yet.
 
 ## What's Blocked
 - **Sender setup** — dedicated outreach domain and sending service are not configured/verified.
@@ -126,13 +146,13 @@
 - **AI content generation** requires `GEMINI_API_KEY` for automated demo content.
 
 ## Where Next Agent Should Pick Up
-1. **Choose the first outreach target**: one template-backed city+niche pair; verify >=70 score or document a human exception.
-2. **Set up sender**: outreach domain, Resend/SendGrid/SES, SPF/DKIM/DMARC, person-style sender, CAN-SPAM footer/suppression.
-3. **Set up payment**: Dodo products for Starter/Growth/Pro, checkout links, and `system_config.dodo_checkout_links`.
-4. **Host ToS**: adapt `docs/24-Terms-of-Service.md`, publish it, and link it from checkout.
-5. **First preview deploy**: `cd templates && bun run build`, copy `out/` to `/var/www/previews/test-demo/`, verify URL in browser.
-6. **Visual QA**: `bun run dev` in `templates/`, visit `/demo` to preview all 5 niche templates.
-7. **Stock imagery**: generate/source niche-appropriate images for hero sections.
+1. Assign `plans/01-target-pair-cleanup-report/` first so the first outreach niche/city pair is factual.
+2. Assign `plans/02-lead-shortlist-export/` after the target pair is selected.
+3. Assign `plans/03-outreach-packet-generator/` after a clean shortlist exists.
+4. Assign `plans/04-checkout-config-helper/` once real Dodo checkout links exist.
+5. Assign `plans/05-terms-page-hosting/` to publish the ToS route in the static template.
+6. Assign `plans/06-sender-readiness-checklist/` to document the sending-service setup and first-batch send checklist.
+7. Manual owner still needs to set up sender, Dodo products, ToS hosting/deploy, and first preview deploy verification.
 
 ## Architecture Notes
 - framer-motion blocks require `"use client"` — handled automatically

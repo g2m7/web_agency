@@ -1,3 +1,5 @@
+"use client";
+
 import type { BlockProps } from "@/lib/block-types";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";

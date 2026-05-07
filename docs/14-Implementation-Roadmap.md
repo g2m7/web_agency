@@ -22,7 +22,7 @@
 This is the core deliverable of the entire business. Every client site is assembled from a niche template + client content swap.
 
 **Technology stack:**
-- **Framework:** Static HTML + Tailwind CSS (or Astro for multi-page support). Rationale: zero build complexity, instant deploy to Cloudflare Pages/Vercel, no server-side runtime, fast page loads, easy content swap.
+- **Framework:** Static HTML + Tailwind CSS (or Astro for multi-page support). Rationale: zero build complexity, instant deploy to VPS via rsync, no server-side runtime, fast page loads, easy content swap. Served as static files by Nginx on the agency VPS.
 - **No WordPress, no CMS runtime, no server-side rendering.** Static files only.
 
 **Template structure per niche:**

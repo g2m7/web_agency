@@ -12,12 +12,13 @@ The system is template-first, agent-operated, and human-supervised. Every repeat
 
 ### Hosting platform
 
-Sites are deployed to **Cloudflare Pages** (or Vercel/Netlify as fallback). Rationale:
-- Zero-config SSL
-- Global CDN for fast mobile loading
-- Free tier covers early clients; scales affordably
-- Agent deploys via Git push or CLI — fully automatable
-- Custom domains via DNS CNAME
+Sites are deployed to the **agency VPS** and served as static files via **Nginx**. Rationale:
+- Full control over hosting, no third-party platform dependency
+- SSL via Let's Encrypt (Certbot auto-renewal)
+- Each client site gets its own Nginx server block (custom domain) or subdirectory (preview/staging)
+- Agent deploys via `rsync` or `scp` of the static export — fully automatable
+- Custom domains via DNS A record pointing to VPS IP
+- Single VPS handles both the operations platform and all client sites
 
 ### Domain ownership model
 
@@ -26,13 +27,14 @@ Sites are deployed to **Cloudflare Pages** (or Vercel/Netlify as fallback). Rati
 
 ### Deployment process
 
-1. Agent builds site from niche template + client content
-2. Agent deploys to staging subdomain (e.g., `client.preview.ourdomain.com`)
-3. Human reviews staging site
-4. On approval, agent publishes to production:
-   - If client domain: agent provides DNS instructions or configures DNS if access is granted
-   - If preview subdomain: agent promotes to custom subdomain or client domain
-5. Agent verifies HTTPS, checks core paths, confirms analytics firing
+1. Agent builds site from niche template + client content (`bun run build` → static export to `out/`)
+2. Agent deploys static files to VPS staging path (e.g., `/var/www/previews/client-slug/`)
+3. Agent creates Nginx server block for staging subdomain (e.g., `client.preview.agencydomain.com`)
+4. Human reviews staging site
+5. On approval, agent publishes to production:
+   - If client domain: agent creates Nginx server block, runs Certbot for SSL, deploys to `/var/www/clients/client-slug/`
+   - Agent provides client with DNS instructions (A record → VPS IP)
+6. Agent verifies HTTPS, checks core paths, confirms analytics firing
 
 ### Cancellation and domain transition
 

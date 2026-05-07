@@ -1,0 +1,64 @@
+{
+  "business": {
+    "name": "Austin Comfort HVAC",
+    "tagline": "Austin's Trusted Heating & Cooling Experts Since 2009",
+    "phone": "(512) 555-0198",
+    "email": "service@austincomforthvac.com",
+    "address": "4521 Industrial Blvd, Austin, TX 78745",
+    "city": "Austin",
+    "state": "TX",
+    "hours": "Mon–Fri 7am–7pm · Sat 8am–4pm · Emergency 24/7"
+  },
+  "hero": {
+    "headline": "Stay Cool in Austin's Heat",
+    "subheadline": "Fast, reliable AC repair, installation, and maintenance for homes and businesses across the greater Austin area.",
+    "cta_text": "Schedule Service",
+    "cta_action": "phone"
+  },
+  "services": [
+    { "name": "AC Repair", "description": "Same-day diagnostics and repair for all makes and models. We fix it right the first time.", "icon": "wrench" },
+    { "name": "AC Installation", "description": "Energy-efficient systems sized for your space. Licensed installation with full warranty coverage.", "icon": "plus-circle" },
+    { "name": "Heating Service", "description": "Furnace repair, heat pump service, and seasonal tune-ups to keep you warm all winter.", "icon": "flame" },
+    { "name": "Preventive Maintenance", "description": "Annual maintenance plans that extend equipment life and prevent costly breakdowns.", "icon": "shield-check" },
+    { "name": "Indoor Air Quality", "description": "Air purification, duct cleaning, and filtration systems for healthier indoor environments.", "icon": "wind" },
+    { "name": "Commercial HVAC", "description": "Full-service commercial heating and cooling for offices, retail, and industrial spaces.", "icon": "building" }
+  ],
+  "testimonials": [
+    { "text": "They came out the same day our AC broke in July. Fixed it in under two hours. Can't recommend them enough.", "author": "Sarah M.", "rating": 5 },
+    { "text": "Fair pricing, honest technicians, and they actually show up on time. Rare these days.", "author": "James R.", "rating": 5 },
+    { "text": "We've used Austin Comfort for three years now. Maintenance plan is worth every penny — zero breakdowns.", "author": "Linda K.", "rating": 5 }
+  ],
+  "about": {
+    "headline": "About Austin Comfort HVAC",
+    "body": "Founded in 2009, Austin Comfort HVAC has served over 5,000 homes and businesses across the greater Austin area. We're a family-owned operation built on honest pricing, licensed technicians, and same-day service. Every job comes with a satisfaction guarantee — if you're not happy, we'll make it right.",
+    "stats": [
+      { "value": "5,000+", "label": "Homes Served" },
+      { "value": "15+", "label": "Years Experience" },
+      { "value": "4.9★", "label": "Google Rating" },
+      { "value": "24/7", "label": "Emergency Service" }
+    ]
+  },
+  "faq": [
+    { "question": "How quickly can you come out?", "answer": "We offer same-day service for most calls placed before 2pm. Emergency service is available 24/7." },
+    { "question": "Do you offer free estimates?", "answer": "Yes. All installation estimates are free with no obligation. Repair diagnostics have a flat $79 fee that's waived if you proceed with the repair." },
+    { "question": "What brands do you service?", "answer": "We service all major brands including Carrier, Trane, Lennox, Rheem, Goodman, and more." },
+    { "question": "Do you offer financing?", "answer": "Yes. We partner with trusted lenders to offer flexible payment plans for installations over $1,000." },
+    { "question": "Are your technicians licensed and insured?", "answer": "Absolutely. Every technician is NATE-certified, fully licensed, and insured in the state of Texas." }
+  ],
+  "brand": {
+    "primary_color": "#0077B6",
+    "accent_color": "#00B4D8",
+    "dark_color": "#023E8A"
+  },
+  "seo": {
+    "title": "Austin Comfort HVAC — AC Repair & Installation in Austin, TX",
+    "description": "Professional AC repair, installation, and maintenance in Austin, TX. Same-day service, licensed technicians, 24/7 emergency calls. Call (512) 555-0198."
+  },
+  "cta": {
+    "primary_text": "Schedule Service",
+    "primary_action": "tel:+15125550198",
+    "secondary_text": "Get a Free Quote",
+    "secondary_action": "#contact"
+  },
+  "service_areas": ["Austin", "Round Rock", "Cedar Park", "Pflugerville", "Georgetown", "Leander", "Lakeway", "Bee Cave"]
+}

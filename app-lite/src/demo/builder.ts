@@ -97,12 +97,12 @@ export async function buildDemo(lead: LeadData): Promise<BuildResult> {
 
     console.log(`[demo] Build complete for "${slug}" in ${Date.now() - startTime}ms`)
 
-    // 7. Deploy to Cloudflare Pages (if wrangler is configured)
+    // 7. Deploy to VPS preview path
     let previewUrl: string | undefined
     try {
-      previewUrl = await deployToCloudflare(slug, join(buildDir, 'out'))
+      previewUrl = await deployToVPS(slug, join(buildDir, 'out'))
     } catch (err) {
-      console.warn(`[demo] Cloudflare deploy skipped:`, err)
+      console.warn(`[demo] VPS deploy skipped:`, err)
       // Not fatal — the static files are still built locally
     }
 
@@ -126,46 +126,26 @@ export async function buildDemo(lead: LeadData): Promise<BuildResult> {
   }
 }
 
-// ─── Cloudflare Pages Deploy ────────────────────────────────
-// Uses wrangler CLI to deploy the dist/ folder as a Pages project.
-// Requires CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID env vars.
+// ─── VPS Deploy ─────────────────────────────────────────────
+// Copies the static export to the VPS preview directory.
+// Served as static files by Nginx.
 
-async function deployToCloudflare(slug: string, distDir: string): Promise<string> {
-  const accountId = process.env.CLOUDFLARE_ACCOUNT_ID
-  const apiToken = process.env.CLOUDFLARE_API_TOKEN
-  const projectName = process.env.CF_PAGES_PROJECT || 'agency-demos'
+async function deployToVPS(slug: string, distDir: string): Promise<string> {
+  const previewPath = process.env.VPS_PREVIEW_PATH || join(process.cwd(), 'data', 'previews')
+  const deployPath = join(previewPath, slug)
+  const previewDomain = process.env.PREVIEW_DOMAIN || 'preview.localhost'
 
-  if (!accountId || !apiToken) {
-    throw new Error('Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN')
+  const { existsSync, mkdirSync, cpSync } = await import('node:fs')
+
+  if (!existsSync(distDir)) {
+    throw new Error(`Build output not found: ${distDir}`)
   }
 
-  console.log(`[demo] Deploying "${slug}" to Cloudflare Pages...`)
+  mkdirSync(deployPath, { recursive: true })
+  cpSync(distDir, deployPath, { recursive: true })
 
-  const proc = Bun.spawn(
-    ['bunx', 'wrangler', 'pages', 'deploy', distDir, '--project-name', projectName, '--branch', slug],
-    {
-      stdout: 'pipe',
-      stderr: 'pipe',
-      env: {
-        ...process.env,
-        CLOUDFLARE_ACCOUNT_ID: accountId,
-        CLOUDFLARE_API_TOKEN: apiToken,
-      },
-    }
-  )
-
-  const exitCode = await proc.exited
-  const stdout = await new Response(proc.stdout).text()
-
-  if (exitCode !== 0) {
-    const stderr = await new Response(proc.stderr).text()
-    throw new Error(`Wrangler deploy failed: ${stderr.slice(0, 300)}`)
-  }
-
-  // Extract URL from wrangler output
-  const urlMatch = stdout.match(/https:\/\/[^\s]+\.pages\.dev/)
-  const previewUrl = urlMatch?.[0] || `https://${slug}.${projectName}.pages.dev`
-
-  console.log(`[demo] Deployed: ${previewUrl}`)
+  const previewUrl = `https://${slug}.${previewDomain}`
+  console.log(`[demo] Deployed to VPS: ${previewUrl} (${deployPath})`)
   return previewUrl
 }
+

@@ -14,7 +14,7 @@ import { scraperRoutes } from './routes/scraper'
 import { nicheRoutes } from './routes/niches'
 import { dodoWebhook } from './routes/webhooks/dodo'
 import { resendWebhook } from './routes/webhooks/resend'
-import { cloudflareWebhook } from './routes/webhooks/cloudflare'
+import { deployWebhook } from './routes/webhooks/deploy'
 import { initializeDatabase } from './db/migrate'
 
 const app = new Hono()
@@ -46,7 +46,7 @@ app.route('/api/niches', nicheRoutes)
 // Webhooks (no API key — use their own verification)
 app.route('/webhooks/dodo', dodoWebhook)
 app.route('/webhooks/resend', resendWebhook)
-app.route('/webhooks/cloudflare', cloudflareWebhook)
+app.route('/webhooks/deploy', deployWebhook)
 
 // ── Health ──────────────────────────────────────────────────
 app.get('/health', (c) => c.json({ status: 'ok', timestamp: new Date().toISOString() }))

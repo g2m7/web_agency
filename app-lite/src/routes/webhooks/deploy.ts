@@ -1,15 +1,16 @@
 import { Hono } from 'hono'
 import { getDb } from '../../db'
 
-export const cloudflareWebhook = new Hono()
+export const deployWebhook = new Hono()
 
-// Cloudflare Pages deploy callback
-cloudflareWebhook.post('/', async (c) => {
+// VPS deploy status callback
+// Called by the deploy script after rsync/copy completes
+deployWebhook.post('/', async (c) => {
   const db = getDb()
   const body = await c.req.json()
 
-  const deploymentId = body.metadata?.deployment_id
-  const deployStatus = body.status ?? body.latest_stage?.status
+  const deploymentId = body.deployment_id
+  const deployStatus = body.status // 'success' | 'failed'
 
   if (!deploymentId) {
     return c.json({ status: 'no_deployment_id' })
@@ -20,12 +21,11 @@ cloudflareWebhook.post('/', async (c) => {
 
     const statusMap: Record<string, string> = {
       success: 'live',
-      active: 'live',
-      failure: 'failed',
+      failed: 'failed',
     }
 
     const newStatus = statusMap[deployStatus] ?? deployment.status
-    const previewUrl = body.url ?? body.preview_url
+    const previewUrl = body.preview_url
 
     await db.update({
       collection: 'deployments',

@@ -1,0 +1,64 @@
+{
+  "business": {
+    "name": "Paws & Claws Grooming",
+    "tagline": "Denver's Favorite Dog Grooming Studio",
+    "phone": "(720) 555-0531",
+    "email": "hello@pawsandclawsdenver.com",
+    "address": "3415 Tennyson St, Denver, CO 80212",
+    "city": "Denver",
+    "state": "CO",
+    "hours": "Mon–Sat 8am–6pm · Closed Sunday"
+  },
+  "hero": {
+    "headline": "Happy Dogs, Happy Owners",
+    "subheadline": "Professional grooming, bathing, and spa treatments for dogs of all breeds and sizes. Walk-ins welcome, appointments preferred.",
+    "cta_text": "Book a Grooming",
+    "cta_action": "phone"
+  },
+  "services": [
+    { "name": "Full Groom", "description": "Bath, blow-dry, haircut, nail trim, ear cleaning, and finishing spray. Your pup leaves looking and smelling amazing.", "icon": "scissors" },
+    { "name": "Bath & Brush", "description": "Deep clean bath, conditioning treatment, blow-dry, brush-out, and nail trim. Perfect for short-haired breeds.", "icon": "droplets" },
+    { "name": "Puppy's First Groom", "description": "Gentle introduction to grooming for puppies under 6 months. We go slow to build positive associations.", "icon": "heart" },
+    { "name": "De-Shedding Treatment", "description": "Specialized shampoo, conditioner, and high-velocity blow-out to reduce shedding by up to 80%.", "icon": "wind" },
+    { "name": "Nail Trim & Grinding", "description": "Quick nail service with optional grinding for smooth, snag-free nails. Walk-ins welcome for nail trims.", "icon": "plus-circle" },
+    { "name": "Spa Package", "description": "Blueberry facial, paw balm, teeth brushing, and bandana. The full luxury treatment for your best friend.", "icon": "sparkles" }
+  ],
+  "testimonials": [
+    { "text": "My golden retriever is terrified of groomers but the team here was so patient. He actually enjoys going now.", "author": "Stephanie K.", "rating": 5 },
+    { "text": "Best groomer in Denver, period. They always get the cut exactly how I describe it. My doodle looks perfect every time.", "author": "Jason M.", "rating": 5 },
+    { "text": "Fair prices, clean shop, and they genuinely love dogs. You can tell by how the dogs react to them.", "author": "Priya R.", "rating": 5 }
+  ],
+  "about": {
+    "headline": "About Paws & Claws",
+    "body": "Paws & Claws Grooming has been Denver's neighborhood grooming studio since 2016. Our team of certified groomers specializes in breed-specific cuts and fear-free handling. Every dog gets one-on-one attention — no cage drying, no assembly lines. We treat your pup like family because that's exactly what they are.",
+    "stats": [
+      { "value": "6,000+", "label": "Dogs Groomed" },
+      { "value": "8+", "label": "Years in Denver" },
+      { "value": "4.9★", "label": "Google Rating" },
+      { "value": "0", "label": "Cage Dryers" }
+    ]
+  },
+  "faq": [
+    { "question": "How often should my dog be groomed?", "answer": "Most breeds benefit from grooming every 4–6 weeks. Dogs with longer coats may need visits every 3–4 weeks." },
+    { "question": "Do I need an appointment?", "answer": "Appointments are recommended and can be booked by phone or online. We accept walk-ins for nail trims when available." },
+    { "question": "How long does a full groom take?", "answer": "Typically 1.5–2.5 hours depending on breed, coat condition, and size. We never rush your dog." },
+    { "question": "Do you groom cats?", "answer": "We specialize in dogs only. For cat grooming, we recommend checking with a feline-specific groomer." },
+    { "question": "What if my dog is anxious or aggressive?", "answer": "We're experienced with nervous dogs and use fear-free techniques. Let us know at booking and we'll allow extra time." }
+  ],
+  "brand": {
+    "primary_color": "#7C3AED",
+    "accent_color": "#A78BFA",
+    "dark_color": "#4C1D95"
+  },
+  "seo": {
+    "title": "Paws & Claws — Dog Grooming in Denver, CO",
+    "description": "Professional dog grooming in Denver, CO. Full grooms, baths, de-shedding, spa packages. Fear-free handling. Book at (720) 555-0531."
+  },
+  "cta": {
+    "primary_text": "Book a Grooming",
+    "primary_action": "tel:+17205550531",
+    "secondary_text": "View Pricing",
+    "secondary_action": "#contact"
+  },
+  "service_areas": ["Denver", "Lakewood", "Arvada", "Westminster", "Wheat Ridge", "Englewood", "Littleton", "Aurora"]
+}

@@ -1,0 +1,65 @@
+{
+  "business": {
+    "name": "ClearWave Pool Care",
+    "tagline": "Tampa Bay's Premier Pool Cleaning & Maintenance Service",
+    "phone": "(813) 555-0247",
+    "email": "service@clearwavepoolcare.com",
+    "address": "2810 Bay Shore Blvd, Tampa, FL 33629",
+    "city": "Tampa",
+    "state": "FL",
+    "hours": "Mon–Sat 7am–6pm · Emergency Available"
+  },
+  "hero": {
+    "headline": "Crystal Clear Pools, Year Round",
+    "subheadline": "Weekly cleaning, equipment repair, and seasonal openings for residential and commercial pools across the Tampa Bay area.",
+    "cta_text": "Get a Free Quote",
+    "cta_action": "phone"
+  },
+  "services": [
+    { "name": "Weekly Pool Cleaning", "description": "Skimming, vacuuming, chemical balancing, and filter checks — your pool stays swim-ready every day of the week.", "icon": "droplets" },
+    { "name": "Equipment Repair", "description": "Pump, filter, heater, and salt system diagnostics and repair. We service all major brands.", "icon": "wrench" },
+    { "name": "Pool Resurfacing", "description": "Plaster, pebble, and quartz finishes that restore your pool's look and extend its lifespan by decades.", "icon": "paintbrush" },
+    { "name": "Green-to-Clean", "description": "Neglected pool? We'll bring it back to crystal clear in 48–72 hours with our intensive recovery treatment.", "icon": "sparkles" },
+    { "name": "Leak Detection", "description": "Pressure testing and electronic leak detection to find and fix leaks before they cause structural damage.", "icon": "search" },
+    { "name": "Pool Remodeling", "description": "New tile, coping, decking, and lighting upgrades to transform your backyard into a resort-style retreat.", "icon": "hammer" }
+  ],
+  "testimonials": [
+    { "text": "ClearWave took over our pool service after the last company kept missing weeks. Haven't had a single issue in over a year now.", "author": "David P.", "rating": 5 },
+    { "text": "Our pool was green when we called. They had it swim-ready in two days. Absolute lifesavers during pool season.", "author": "Michelle T.", "rating": 5 },
+    { "text": "Professional, on-time, and they actually explain what they're doing. Best pool company we've used in Tampa.", "author": "Carlos R.", "rating": 5 },
+    { "text": "They found a leak that two other companies missed. Saved us thousands on our water bill alone.", "author": "Jennifer W.", "rating": 5 }
+  ],
+  "about": {
+    "headline": "About ClearWave Pool Care",
+    "body": "ClearWave Pool Care has kept Tampa Bay pools crystal clear since 2014. We're a locally owned team of CPO-certified technicians who treat every pool like our own. From weekly maintenance to full remodels, we deliver consistent results backed by a satisfaction guarantee. No contracts required — we earn your business every visit.",
+    "stats": [
+      { "value": "800+", "label": "Pools Serviced" },
+      { "value": "10+", "label": "Years in Tampa" },
+      { "value": "4.8★", "label": "Google Rating" },
+      { "value": "48hr", "label": "Green-to-Clean" }
+    ]
+  },
+  "faq": [
+    { "question": "How often should my pool be cleaned?", "answer": "We recommend weekly service for most residential pools in Tampa. The Florida sun and rain accelerate algae growth and chemical imbalance." },
+    { "question": "Do I need a contract?", "answer": "No. We offer month-to-month service with no long-term contracts. You stay because you're happy, not because you're locked in." },
+    { "question": "What does weekly service include?", "answer": "Skimming, brushing, vacuuming, chemical testing and balancing, filter cleaning, pump basket check, and a visual equipment inspection." },
+    { "question": "Can you service my salt system?", "answer": "Yes. We service all salt chlorine generators including Hayward, Pentair, and Jandy. Cell cleaning and replacement included." },
+    { "question": "How much does weekly pool service cost?", "answer": "Residential plans start at $120/month depending on pool size. We provide a free on-site quote before starting service." }
+  ],
+  "brand": {
+    "primary_color": "#0891B2",
+    "accent_color": "#22D3EE",
+    "dark_color": "#164E63"
+  },
+  "seo": {
+    "title": "ClearWave Pool Care — Pool Cleaning & Maintenance in Tampa, FL",
+    "description": "Professional pool cleaning, repair, and maintenance in Tampa Bay. Weekly service, green-to-clean recovery, leak detection. Call (813) 555-0247 for a free quote."
+  },
+  "cta": {
+    "primary_text": "Get a Free Quote",
+    "primary_action": "tel:+18135550247",
+    "secondary_text": "Request Service Online",
+    "secondary_action": "#contact"
+  },
+  "service_areas": ["Tampa", "St. Petersburg", "Clearwater", "Brandon", "Wesley Chapel", "Riverview", "Palm Harbor", "Largo"]
+}

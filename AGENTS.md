@@ -7,6 +7,13 @@
 - Maintain `handoff.md` in the repo root. Read it at the start of every prompt execution before doing anything else.
 - Every session must end by updating `handoff.md` with: what was done, what's in progress, what's blocked, and where the next agent should pick up.
 
+## Plan docs rule
+- Agent execution plans live under `plans/`.
+- Each plan must have its own directory: `plans/<plan-slug>/README.md`.
+- Keep `plans/README.md` as the index and assignment order.
+- Do not create flat plan files directly under `plans/` except the top-level `plans/README.md`.
+- Put plan-specific supporting notes, fixtures, or outputs inside that plan's own directory when they need to be versioned.
+
 ## What this repo is
 - AI-agent-operated web agency: business documentation in `docs/` + application layer in `app-lite/`.
 - `docs/` — SOPs, pricing, templates, risk register, KPIs, architecture spec (`docs/19-Application-Architecture.md`).
@@ -48,7 +55,7 @@
 - **Routes** (`app-lite/src/routes/`): Hono REST API routes for leads, clients, interactions, deployments, jobs, config, scraper. API key auth middleware.
 - **Scraper routes** (`app-lite/src/routes/scraper.ts`): GET/PATCH `/api/scraper/config`, POST `/api/scraper/run`, GET `/api/scraper/history`, GET `/api/scraper/results`. Manages scraper config and triggers lead_gen jobs.
 - **Dashboard** (`app-lite/public/index.html`): Real-time monitoring UI served at `/`. Two tabs: Dashboard (stats, pipeline, leads, jobs, clients) and Scraper (config, run, results, history). Light/dark mode, 5s auto-refresh.
-- **Webhooks** (`app-lite/src/routes/webhooks/`): Hono routes for Dodo, Resend, Cloudflare callbacks.
+- **Webhooks** (`app-lite/src/routes/webhooks/`): Hono routes for Dodo, Resend, deploy callbacks.
 - **Boundary**: If a dedicated CRM is used, treat CRM as sales engagement UI and this app as operational system of record; sync key lifecycle events only.
 
 ## Editing rules
