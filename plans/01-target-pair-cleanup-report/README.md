@@ -2,7 +2,7 @@
 
 ## Objective
 
-Determine the first launch target: one template-backed niche/city pair with enough reachable leads for the first 20 hook emails.
+Determine the first launch target: one template-backed niche/city pair with enough reachable leads, visible website pain, and acceptable competition saturation for the first 20 hook emails.
 
 The current DB-approved pairs are not launch-clean because they are below the documented score threshold and do not match the template-backed niches. This plan produces a factual cleanup report and a recommended first pair.
 
@@ -43,13 +43,22 @@ Do not edit:
 3. Query `app-lite/data/agency.db` for existing leads and current `system_config`.
 4. Compare current approved or active targets against the documented scoring rules.
 5. Count reachable leads per candidate pair.
-6. Recommend exactly one first target pair.
-7. If no pair has 20 reachable leads in one city, recommend a same-niche nearby-city expansion before switching niches.
-8. Write `audit/target-pair-cleanup.md` with:
+6. Run a saturation screen for any recommended niche:
+   - exact city+niche competition queries
+   - vertical-wide agency queries
+   - whether generic outreach would sound commoditized
+7. Spot-check visible website pain for the candidate leads.
+8. Recommend exactly one first target path:
+   - one niche + one primary city, or
+   - same niche + nearby cities if lead volume is too low
+9. If saturation and visible-pain checks fail, recommend switching to another template-backed niche instead of forcing the existing lead list.
+10. Write `audit/target-pair-cleanup.md` with:
    - Current DB phase and active targets
    - Scoring discrepancies
    - Template coverage
    - Lead counts
+   - Saturation screen result
+   - Visible-pain screen result
    - Recommended first pair
    - Any human exception needed
 
@@ -59,6 +68,7 @@ Do not edit:
 - The recommendation is template-backed.
 - The recommendation either meets the `>= 70` score rule or clearly documents the human exception required.
 - The report says whether there are at least 20 reachable leads.
+- The report says whether the niche is agency-saturated and whether the selected leads are visibly underserved.
 - No state machine, policy, or production data mutations are made.
 
 ## Verification
@@ -79,5 +89,4 @@ bun run test
 
 ## Notes For Agent
 
-This is the first blocker to resolve. Do not try to optimize for breadth. The launch strategy is one tight niche/city test, then controlled expansion.
-
+This is the first blocker to resolve. Do not optimize for broad multi-niche testing. The launch strategy is one niche, one primary city, and same-niche nearby-city expansion only if contactable lead volume is too low.

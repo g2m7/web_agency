@@ -34,7 +34,7 @@ Full scoring methodology, query library, and thresholds are defined in `docs/22-
 | Dimension | Weight | What it measures |
 |---|---:|---|
 | Demand | 15 | Maps business count, avg review count |
-| Competition saturation (inverse) | 15 | Fewer ads + fewer agency pages = higher score |
+| Competition saturation (inverse) | 15 | Fewer ads, fewer city-specific agency pages, and less vertical-wide agency crowding = higher score |
 | Website weakness rate | 30 | % of sampled businesses with clearly weak sites |
 | Contactability | 25 | % of businesses with reachable email or phone |
 | Revenue potential | 15 | Lead value per customer, retainer affordability, niche margin |
@@ -102,17 +102,29 @@ Suggested prioritization:
 
 ## Ideal first niche strategy
 
-Start with one city+niche pair only. Build template depth, message sharpness, and proof inside that pair before expanding. Expansion should happen only after the business understands close rates, churn, support demands, and which feature bundle clients actually value.
+Start with one niche and one primary city, not a rigid one-city-only rule. The niche should stay fixed for the first learning loop so the offer, template, demo angle, objections, and reply data are comparable.
+
+The city is a seed constraint. If the primary city does not produce enough reachable, visibly underserved leads, expand to nearby or same-metro cities while keeping the niche unchanged before switching to a second niche.
+
+Before confirming the first niche, check three things together:
+
+- **Contactability**: enough reachable emails or forms for the first 20-50 lead batch.
+- **Visible pain**: enough businesses with weak mobile UX, missing CTA, dated design, poor service pages, or weak trust signals.
+- **Saturation**: the niche is not so heavily targeted by specialized agencies that generic website outreach has no novelty.
+
+HVAC can still pass this screen, but only with a specific underserved segment and a concrete website-pain angle. Generic "websites for HVAC companies" positioning should be avoided because HVAC is already heavily targeted by vertical marketing agencies.
 
 ## Niche expansion rules
 
-Do not add a second city+niche pair until all of the following are true:
+Do not add a second niche until all of the following are true:
 
 - At least 3 paying clients exist in the first pair
 - At least one testimonial or result story exists
 - The delivery template is stable
 - The sales message is repeatable
 - Support requests are predictable
+
+Adding a nearby city in the same niche is allowed earlier when the primary city has too few contactable leads. This is treated as same-niche list expansion, not a new market test.
 
 ## Candidate niche library
 

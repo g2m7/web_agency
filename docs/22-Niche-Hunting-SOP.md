@@ -26,6 +26,8 @@ Every candidate city+niche pair is evaluated across five data dimensions:
 - Number of paid ads showing for "[niche] [city]".
 - Number of agency or competitor landing pages targeting the exact city+niche pair.
 - Presence of niche-specific marketing agencies already serving that vertical in that city.
+- Presence of vertical-wide agencies targeting the niche nationally, even if they do not target the exact city.
+- Whether a generic "website for [niche]" pitch is likely to sound commoditized.
 
 ### 3. Website weakness rate
 
@@ -119,10 +121,29 @@ Score each surviving city+niche pair on five dimensions:
 
 | Score | Criteria |
 |---:|---|
-| 12–15 | No ads, no agency pages targeting this pair |
-| 8–11 | 1–2 ads or agency pages, low competition |
-| 4–7 | 3–5 ads, multiple agency pages, moderate competition |
-| 0–3 | 6+ ads, saturated by agencies |
+| 12–15 | No ads, no agency pages targeting this pair, no obvious vertical-wide agency crowding |
+| 8–11 | 1–2 ads or agency pages, low competition, generic outreach still has some novelty |
+| 4–7 | 3–5 ads, multiple agency pages, or a crowded vertical where only a specific underserved segment should be tested |
+| 0–3 | 6+ ads, saturated by city-specific or vertical-wide agencies; generic outreach is likely commoditized |
+
+### Saturation transition rule
+
+Do not proceed from lead scraping to outreach only because a template and lead list exist.
+
+Before confirming a first outreach target, the agent must run a saturation screen:
+
+1. Search the exact pair with the competition queries above.
+2. Search the vertical generally with queries like `"web design for [niche]"` and `"[niche] marketing agency"`.
+3. Inspect the candidate leads for visible website pain.
+4. Proceed only if the list can be segmented to underserved businesses with a specific pain angle.
+
+If the niche is crowded but the leads are visibly weak, keep the niche and sharpen the hook. If the niche is crowded and the leads already have polished sites, switch to another template-backed niche with stronger visible pain and contactability.
+
+For the first sprint, prefer this transition path:
+
+1. One niche + one primary city.
+2. Same niche + nearby/same-metro cities if contactable lead volume is too low.
+3. Different template-backed niche only if saturation or weak-site rate fails.
 
 #### Website weakness rate (0–30)
 
@@ -172,6 +193,7 @@ A city+niche pair is **approved for outreach** only when ALL of the following ar
 | Contactable rate (email + phone) | ≥ 60% |
 | Weak-site rate | ≥ 50% |
 | Maps density | ≥ 20 businesses |
+| Saturation screen | Pass or human-approved exception |
 
 Pairs that fail any threshold are **parked** — they can be re-evaluated in 90 days or if market conditions change.
 

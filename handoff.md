@@ -5,6 +5,26 @@
 
 ## What Was Done (This Session)
 
+### Clarified first outreach target strategy
+
+**Decision nuance:**
+- One niche is the right constraint for the first outreach test because it keeps the offer, template, objections, proof, and demo angle consistent.
+- One city is useful as a starting point, but it should not block the launch if the city cannot produce enough reachable leads.
+- Recommended practical rule: start with one niche + one primary city; if enriched contacts are below the first-batch minimum, expand to nearby/same-metro cities while keeping the niche unchanged.
+- For the current recommendation, HVAC/Austin is a reasonable seed target, but low email availability means same-niche expansion may be needed after enrichment.
+
+**HVAC saturation concern:**
+- HVAC is a heavily targeted niche by specialized web/marketing agencies, so generic "website for HVAC" outreach is likely to face high skepticism and low novelty.
+- Do not treat HVAC/Austin as automatically confirmed just because leads already exist.
+- Before sending, add a competition/saturation check to the target decision: only proceed with HVAC if the list is segmented to visibly underserved contractors with weak sites, no modern booking flow, poor mobile experience, or outdated service pages.
+- If HVAC looks too saturated after enrichment, keep the same launch process but switch to a less agency-saturated template-backed niche with enough contactable leads.
+
+**Transition to revised rule completed in docs:**
+- `docs/03-ICP-Niches-Scoring.md` now says the first test is one niche + one primary city, with same-niche nearby-city expansion allowed when contactability is too low.
+- `docs/22-Niche-Hunting-SOP.md` now requires a saturation screen before moving from lead scraping to outreach.
+- `audit/target-pair-cleanup.md` now treats HVAC/Austin as a seed candidate, not an approved first target, until enrichment, weak-site audit, and saturation screen pass.
+- `plans/01-target-pair-cleanup-report/README.md` now instructs future agents to evaluate contactability, visible pain, and agency saturation together.
+
 ### Executed all 6 launch preparation plans
 
 **Plan 01 — Target Pair Cleanup Report** (`audit/target-pair-cleanup.md`):
@@ -123,16 +143,19 @@ All prior uncommitted changes (niche template pipeline, deploy webhook refactor,
 - **Sender setup** — dedicated outreach domain and sending service are not configured/verified. Sender checklist exists at `docs/25-Sender-Setup-Checklist.md`.
 - **Payment setup** — Dodo products/checkout links are not configured; `dodo_checkout_links = {}`. Helper script exists at `app-lite/scripts/set-checkout-links.ts`.
 - **ToS review** — `/terms` page exists in template and builds, but still needs human legal review before linking to checkout.
-- **Target pair confirmation** — HVAC/Austin recommended but requires human exception (no scored pair, low email contactability). Report at `audit/target-pair-cleanup.md`.
+- **Target pair confirmation** — HVAC/Austin is only a seed candidate. It still needs enrichment, weak-site audit, and saturation screen before approval. Report at `audit/target-pair-cleanup.md`.
 - **VPS preview hosting** — `/var/www/previews/` + Nginx preview path/subdomain still needs first real deploy verification.
 - **AI content generation** requires `GEMINI_API_KEY` for automated demo content.
 
 ## Where Next Agent Should Pick Up
 1. Run email enrichment on the 22 HVAC/Austin leads (`email_enrich` + `email_validate` jobs).
 2. After enrichment: re-run `export-lead-shortlist.ts` and `generate-outreach-packet.ts` to get updated packets.
-3. Human owner must: confirm HVAC/Austin as first target, set up sender domain/service, create Dodo products, review ToS, do first VPS deploy.
-4. After human confirms sender: use `docs/25-Sender-Setup-Checklist.md` to validate all pre-send checks.
-5. After human creates Dodo products: use `set-checkout-links.ts` to store checkout URLs.
+3. Add a quick saturation/competition screen before confirming HVAC: avoid generic HVAC outreach unless the selected leads are visibly underserved and the angle is specific.
+4. If enrichment yields too few reachable HVAC/Austin leads, expand to nearby Austin-metro HVAC leads before switching niches.
+5. If HVAC still looks too saturated, switch to another template-backed niche with enough contactable leads rather than forcing HVAC.
+6. Human owner must: confirm the first seed target, set up sender domain/service, create Dodo products, review ToS, do first VPS deploy.
+7. After human confirms sender: use `docs/25-Sender-Setup-Checklist.md` to validate all pre-send checks.
+8. After human creates Dodo products: use `set-checkout-links.ts` to store checkout URLs.
 
 ## Architecture Notes
 - framer-motion blocks require `"use client"` — handled automatically
