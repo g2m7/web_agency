@@ -67,9 +67,9 @@ const links = {
 }
 
 console.log(`Mode: ${dryRun ? 'DRY RUN (no changes)' : 'LIVE'}`)
-console.log(`Starter: ${starterUrl}`)
-console.log(`Growth:  ${growthUrl}`)
-console.log(`Pro:     ${proUrl}`)
+console.log(`Starter: ${starterUrl.slice(0, 30)}...`)
+console.log(`Growth:  ${growthUrl.slice(0, 30)}...`)
+console.log(`Pro:     ${proUrl.slice(0, 30)}...`)
 
 const sqlite = new Database('./data/agency.db')
 const db = drizzle(sqlite, { schema })
@@ -87,15 +87,14 @@ console.log(`\nBefore: ${beforeKeys.length} keys present (${beforeKeys.join(', '
 
 if (dryRun) {
   console.log('\nDry run — no changes made.')
-  console.log('Would set:')
-  console.log(JSON.stringify(links, null, 2))
+  console.log('Would set keys: ' + Object.keys(links).join(', '))
   sqlite.close()
   process.exit(0)
 }
 
 db.update(schema.systemConfig)
   .set({
-    dodoCheckoutLinks: JSON.stringify(links) as any,
+    dodoCheckoutLinks: links as any,
     updatedAt: new Date().toISOString(),
   })
   .where(eq(schema.systemConfig.id, 1))

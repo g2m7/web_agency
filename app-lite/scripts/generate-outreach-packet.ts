@@ -66,16 +66,8 @@ function parseCsv(content: string): CsvRow[] {
   })
 }
 
-function extractFirstName(businessName: string): string {
-  const cleaned = businessName
-    .replace(/\b(LLC|Inc|Corp|Co|Ltd|LTD)\b\.?/gi, '')
-    .replace(/[,&\-–]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-
-  const ownerTitles = ['owner', 'manager', 'director', 'president', 'founder']
-  const words = cleaned.split(' ').filter((w) => !ownerTitles.includes(w.toLowerCase()))
-  return words[0] || 'there'
+function extractFirstName(_businessName: string): string | null {
+  return null
 }
 
 const NICHE_ANGLES: Record<string, { subject: string; body: (name: string, city: string) => string }> = {
@@ -221,13 +213,14 @@ function countWords(text: string): number {
   return text.split(/\s+/).filter(Boolean).length
 }
 
-function generateDraft(row: CsvRow, niche: string, city: string): { subject: string; body: string; wordCount: number; passed: boolean } {
+function generateDraft(row: CsvRow, niche: string, city: string): { subject: string; body: string; wordCount: number; passed: boolean; violations: string[] } {
   const template = NICHE_ANGLES[niche.toLowerCase()] ?? GENERIC_TEMPLATE
-  const firstName = extractFirstName(row.business_name)
+  const extractedName = extractFirstName(row.business_name)
+  const greeting = extractedName ? extractedName : 'there'
 
   const subject = template.subject.replace('{{business_name}}', row.business_name)
   const body = template
-    .body(firstName, city)
+    .body(greeting, city)
     .replace(/\{\{business_name\}\}/g, row.business_name)
 
   const fullBody = body + '\n\n' + FOOTER
@@ -238,12 +231,14 @@ function generateDraft(row: CsvRow, niche: string, city: string): { subject: str
   if (/\$\d+/.test(fullBody)) violations.push('contains pricing')
   if (/demo/.test(fullBody.toLowerCase()) && !fullBody.includes('demo link')) violations.push('mentions demo')
   if (wordsBeforeFooter > 80) violations.push(`exceeds 80 words (${wordsBeforeFooter})`)
+  if (!row.email || !row.email.trim()) violations.push('no email on file')
 
   return {
     subject,
     body: fullBody,
     wordCount: wordsBeforeFooter,
     passed: violations.length === 0,
+    violations,
   }
 }
 
@@ -286,6 +281,7 @@ for (let i = 0; i < drafts.length; i++) {
 **Phone:** ${row.phone || '(no phone)'}
 **Notes:** ${row.notes || '-'}
 **Compliance check:** ${draft.passed ? 'PASS' : 'REVIEW'}
+${draft.violations.length > 0 ? `**Issues:** ${draft.violations.join(', ')}` : ''}
 **Word count:** ${draft.wordCount}
 
 ### Subject
@@ -324,13 +320,13 @@ md += `## Compliance Checklist
 
 ## Batch Summary
 
-| # | Business | Email | Compliance | Words |
-|---|----------|-------|------------|-------|
+| # | Business | Email | Compliance | Words | Issues |
+|---|----------|-------|------------|-------|--------|
 `
 
 for (let i = 0; i < drafts.length; i++) {
   const { row, draft } = drafts[i]
-  md += `| ${i + 1} | ${row.business_name} | ${row.email || '—'} | ${draft.passed ? 'PASS' : 'REVIEW'} | ${draft.wordCount} |\n`
+  md += `| ${i + 1} | ${row.business_name} | ${row.email || '—'} | ${draft.passed ? 'PASS' : 'REVIEW'} | ${draft.wordCount} | ${draft.violations.join(', ') || '—'} |\n`
 }
 
 md += `

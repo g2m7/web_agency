@@ -80,7 +80,6 @@ console.log(`Scanned: ${rows.length} leads for ${niche} / ${city}`)
 const seenNames = new Set<string>()
 const seenSites = new Set<string>()
 let duplicates = 0
-let missingEmail = 0
 
 const scored = rows.map((row) => ({ ...row, _score: scoreLead(row) }))
 scored.sort((a, b) => b._score - a._score)
@@ -99,12 +98,11 @@ for (const row of scored) {
   seenNames.add(normName)
   if (normSite) seenSites.add(normSite)
 
-  if (!row.email || !row.email.trim()) missingEmail++
-
   deduped.push(row)
 }
 
 const exported = deduped.slice(0, limit)
+const missingEmail = exported.filter((row) => !row.email || !row.email.trim()).length
 
 const header = 'business_name,niche,city,website,email,phone,rating,review_count,source,notes'
 const csvLines = exported.map((row) => {
