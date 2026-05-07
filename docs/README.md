@@ -8,7 +8,7 @@ This pack captures the full operating system for an AI-agent-operated website-re
 2. Agent audits their site and scores it.
 3. Agent sends a hook email highlighting one visible issue — no demo, just a question: "Want to see a better version?"
 4. If the prospect replies interested, agent builds a tailored demo and sends it with pricing.
-5. Agent closes the client onto a monthly subscription via hosted checkout (Dodo Payments).
+5. Agent closes the client onto a monthly subscription via hosted checkout, invoice, or payment link from an approved service-friendly PSP.
 6. Agent delivers hosting, managed updates, analytics, an AI chat assistant, and support.
 7. Human operator reviews quality, handles escalations, and makes strategic decisions.
 
@@ -23,7 +23,7 @@ This pack captures the full operating system for an AI-agent-operated website-re
 - `07-Onboarding-SOP.md` — agent-driven onboarding with human quality gate
 - `08-Delivery-Operations-SOP.md` — agent-driven fulfillment with data isolation and guardrails
 - `09-Support-Retention-SOP.md` — tiered support (agent Tier 1, human Tier 2–3), churn detection
-- `10-Payments-Billing-SOP.md` — subscriptions via Dodo/Polar, agent-monitored billing states
+- `10-Payments-Billing-SOP.md` — validation-stage payments via Razorpay International or another service-friendly PSP, agent-monitored billing states
 - `11-Compliance-Records-SOP.md` — recordkeeping and compliance hygiene
 - `12-KPIs-Dashboard.md` — operating metrics including agent quality and cost KPIs
 - `13-Risk-Register.md` — agent-related risks, quality risks, guardrail enforcement

@@ -31,7 +31,7 @@
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  CONVERT                                                    │
-│  Send Dodo checkout link → they pay                         │
+│  Send approved payment link/invoice → they pay              │
 │  → Send welcome/intake email (template in docs/15)          │
 │  → Collect real assets (logo, photos, copy, testimonials)   │
 │  → Rebuild site with real data                              │
@@ -99,13 +99,14 @@
 **Impact:** Someone says "yes I want it" and there's nowhere to send them.
 
 **What's needed:**
-- [ ] Dodo Payments account created
-- [ ] 3 subscription products configured:
+- [ ] Service-friendly payment provider confirmed (Razorpay International primary; Stripe/PayPal/Wise fallback)
+- [ ] International payments enabled and tested
+- [ ] 3 payment links, invoices, or subscription products configured:
   - Starter: $79/mo
   - Growth: $129/mo
   - Pro: $249/mo
 - [ ] Checkout links generated (one per plan)
-- [ ] Checkout links stored in system config (`dodo_checkout_links` in `system_config` table)
+- [ ] Checkout links stored in system config (current legacy field: `dodo_checkout_links`; refactor to generic `checkout_links` recommended)
 - [ ] Terms of Service reviewed, hosted, and linked from checkout (`docs/24-Terms-of-Service.md`)
 
 **Time to set up:** ~2 hours
@@ -216,7 +217,7 @@ The biggest risk isn't technical — it's the gap between "I like the demo" and 
 
 ```
 Day 0:  They say "I want it"
-        → You send checkout link (Dodo) + plan comparison
+        → You send payment link/invoice + plan comparison
         → They pick a plan and pay
 
 Day 1:  Payment confirmed
@@ -267,7 +268,7 @@ Day 14+: Assets received (or timeout)
 |---|------|-----------|--------|
 | 1 | Outreach domain + sender service + SPF/DKIM/DMARC | 1 hr | ❓ |
 | 2 | Warm up sending email | Days | ❓ |
-| 3 | Dodo account + 3 subscription products + checkout links | 2 hr | ❓ |
+| 3 | Razorpay International or approved PSP + 3 plan payment links | 2 hr | ❓ |
 | 3a | Host and link Terms of Service | 30 min | Draft exists in docs/24 |
 | 4 | VPS: create `/var/www/previews/`, add Nginx location block | 30 min | ❓ |
 | 5 | First deploy test: build → rsync → verify URL | 15 min | ❓ |
@@ -276,7 +277,7 @@ Day 14+: Assets received (or timeout)
 | 8 | Human-review and send batch 1 through email service | 1 hr | Templates ready |
 | 9 | Wait for replies | Days | — |
 | 10 | On "yes": edit JSON → build → rsync → send URL | 10 min/lead | Ready |
-| 11 | On "I want it": send checkout link | 1 min | Needs Dodo (#3) |
+| 11 | On "I want it": send checkout/payment link | 1 min | Needs approved PSP (#3) |
 | 12 | On payment: send intake, collect assets | Async | Template ready |
 | 13 | On assets: rebuild with real data → go live | 30 min | Ready |
 

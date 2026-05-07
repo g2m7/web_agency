@@ -1,9 +1,52 @@
 # Handoff — Web Agency Platform
 
 ## Last Updated
-2026-05-07
+2026-05-08
 
 ## What Was Done (This Session)
+
+### Payment provider recommendation
+
+**Question answered:** Dodo vs Polar vs other providers for validation-stage billing.
+
+**Recommendation:** keep Dodo as primary for the first launch if the account is approved and checkout links can be created quickly. Use Polar as the backup MoR if Dodo onboarding, service eligibility, or payout setup blocks launch. Do not move to Stripe yet unless a legal entity/tax setup is ready; Stripe is better later when the business wants more control and lower direct PSP fees. Paddle is a mature MoR fallback but likely slower/heavier for this validation stage.
+
+**Important caveat:** because the offer is a managed website retainer, confirm the chosen MoR accepts this service model before sending checkout links. If they treat it as custom agency services rather than a digital subscription product, use the backup provider or Stripe/invoicing route.
+
+**Update after Dodo service-business constraint:** user reports Dodo does not support this managed service business. Treat Dodo as disqualified for the current offer unless the offer is materially repackaged as an accepted digital product. For fastest validation from India, Razorpay International Payment Links/Invoices or Subscriptions become the practical primary path if international payments are approved. Polar remains a possible backup only if they explicitly accept this as a digital service fulfilled by the site/API, not generic agency work.
+
+**Update after Polar/Paddle constraint:** user reports Polar and Paddle also do not support this service-business model. Treat the MoR path as closed for the current offer. Use a service-friendly PSP/invoice flow instead: Razorpay International first, Stripe/PayPal/Wise fallback depending on account/entity readiness. Docs updated in `docs/10-Payments-Billing-SOP.md`, `docs/README.md`, `audit/launch-readiness.md`, and `plans/04-checkout-config-helper/README.md`.
+
+**Stripe India constraint:** Stripe accounts in India are invite-only. If Stripe India invite is unavailable, the practical Stripe path is forming a US entity (for example through Stripe Atlas), getting EIN/banking, and handling US + India compliance. This is not recommended as a prerequisite for today's validation sprint; use Razorpay International/payment links or invoice fallback first.
+
+### Recommended next launch step
+
+**Priority for today:** run email enrichment and target validation before sender/payment work.
+
+Recommended sequence:
+1. Enrich and validate the 22 HVAC/Austin leads.
+2. Re-export shortlist and regenerate outreach packet.
+3. Run a quick saturation + weak-site screen on the reachable leads.
+4. Decide whether HVAC/Austin is approved, HVAC should expand to nearby Austin-metro cities, or the first sprint should switch to another template-backed niche.
+5. Only after target confirmation: finalize sender setup, service-friendly payment links, ToS review, and first preview deploy.
+
+### Rechecked plan review findings after fixes
+
+**Result:** the four review findings are resolved in the current source.
+
+**Recheck commands run:**
+- `cd app-lite && bun run typecheck` -> passed.
+- `cd app-lite && bun run test` -> 112/112 passed.
+- `bun scripts/set-checkout-links.ts --dry-run --starter-url https://checkout.dodopayments.com/starter --growth-url https://checkout.dodopayments.com/growth --pro-url https://checkout.dodopayments.com/pro` -> passed; dry-run reports key names only after truncated URL preview.
+- `bun scripts/export-lead-shortlist.ts --niche hvac --city Austin --limit 20 --out ../outreach/lead-shortlist-2026-05-07.csv` -> passed; reports 16 missing emails of 20 exported.
+- `bun scripts/generate-outreach-packet.ts --input ../outreach/lead-shortlist-2026-05-07.csv --niche hvac --city Austin --out ../outreach/outreach-packet-2026-05-07.md` -> passed; reports 4 PASS and 16 REVIEW.
+
+**Current assessment:**
+- `set-checkout-links.ts` now writes the JSON object directly to the Drizzle JSON field and no longer double-encodes it.
+- `set-checkout-links.ts` no longer prints full checkout URLs.
+- `export-lead-shortlist.ts` now reports missing emails from the exported set.
+- `generate-outreach-packet.ts` now flags no-email leads as `REVIEW` and uses `Hi there` instead of weak business-name greetings.
+- The generated outreach packet was regenerated after the source fix, so `outreach/outreach-packet-2026-05-07.md` now shows 4 PASS / 16 REVIEW.
 
 ### Fixed plan review findings across 3 scripts
 
@@ -178,25 +221,22 @@ All prior uncommitted changes (niche template pipeline, deploy webhook refactor,
 
 ## What's Blocked
 - **Email enrichment** — 18 of 20 HVAC/Austin leads have no email. Enrichment jobs must be run before outreach drafting is useful.
-- **Plan execution cleanup** — checkout helper and outreach scripts need fixes from the plan review before they are used operationally.
 - **Sender setup** — dedicated outreach domain and sending service are not configured/verified. Sender checklist exists at `docs/25-Sender-Setup-Checklist.md`.
-- **Payment setup** — Dodo products/checkout links are not configured; `dodo_checkout_links = {}`. Helper script exists at `app-lite/scripts/set-checkout-links.ts`.
+- **Payment setup** — MoR providers are not usable for this service offer. Razorpay International or another service-friendly PSP/invoice flow must be configured. Existing app config still uses legacy `dodo_checkout_links` naming and should be generalized.
 - **ToS review** — `/terms` page exists in template and builds, but still needs human legal review before linking to checkout.
 - **Target pair confirmation** — HVAC/Austin is only a seed candidate. It still needs enrichment, weak-site audit, and saturation screen before approval. Report at `audit/target-pair-cleanup.md`.
 - **VPS preview hosting** — `/var/www/previews/` + Nginx preview path/subdomain still needs first real deploy verification.
 - **AI content generation** requires `GEMINI_API_KEY` for automated demo content.
 
 ## Where Next Agent Should Pick Up
-1. Fix `app-lite/scripts/set-checkout-links.ts` before using it with real Dodo checkout URLs.
-2. Fix `export-lead-shortlist.ts` missing-email reporting and `generate-outreach-packet.ts` no-email/pass behavior before treating packets as send-ready.
-3. Run email enrichment on the 22 HVAC/Austin leads (`email_enrich` + `email_validate` jobs).
-4. After enrichment: re-run `export-lead-shortlist.ts` and `generate-outreach-packet.ts` to get updated packets.
-5. Add a quick saturation/competition screen before confirming HVAC: avoid generic HVAC outreach unless the selected leads are visibly underserved and the angle is specific.
-6. If enrichment yields too few reachable HVAC/Austin leads, expand to nearby Austin-metro HVAC leads before switching niches.
-7. If HVAC still looks too saturated, switch to another template-backed niche with enough contactable leads rather than forcing HVAC.
-8. Human owner must: confirm the first seed target, set up sender domain/service, create Dodo products, review ToS, do first VPS deploy.
-9. After human confirms sender: use `docs/25-Sender-Setup-Checklist.md` to validate all pre-send checks.
-10. After human creates Dodo products: use `set-checkout-links.ts` only after the helper is fixed.
+1. Run email enrichment on the 22 HVAC/Austin leads (`email_enrich` + `email_validate` jobs).
+2. After enrichment: re-run `export-lead-shortlist.ts` and `generate-outreach-packet.ts` to get updated packets.
+3. Add a quick saturation/competition screen before confirming HVAC: avoid generic HVAC outreach unless the selected leads are visibly underserved and the angle is specific.
+4. If enrichment yields too few reachable HVAC/Austin leads, expand to nearby Austin-metro HVAC leads before switching niches.
+5. If HVAC still looks too saturated, switch to another template-backed niche with enough contactable leads rather than forcing HVAC.
+6. Human owner must: confirm the first seed target, set up sender domain/service, create Dodo products, review ToS, do first VPS deploy.
+7. After human confirms sender: use `docs/25-Sender-Setup-Checklist.md` to validate all pre-send checks.
+8. After human creates Razorpay/PSP payment links: either use the existing helper as a temporary storage bridge or refactor it to provider-neutral `checkout_links` naming before storing real URLs.
 
 ## Architecture Notes
 - framer-motion blocks require `"use client"` — handled automatically
