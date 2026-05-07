@@ -5,6 +5,44 @@
 
 ## What Was Done (This Session)
 
+### Fixed plan review findings across 3 scripts
+
+Five issues from the reviewing agent, all fixed:
+
+1. **`set-checkout-links.ts` double-encoding** — removed `JSON.stringify()`, now passes the object directly to Drizzle which handles `{ mode: 'json' }` serialization.
+2. **`set-checkout-links.ts` URL exposure** — truncated URLs to 30 chars in output; dry-run shows key names only, not full URLs.
+3. **`export-lead-shortlist.ts` missing-email miscount** — now counts from the exported set (after slicing to limit), not the full deduped set. Correctly reports 16/20 instead of 18/20.
+4. **`generate-outreach-packet.ts` no-email PASS** — added "no email on file" as a compliance violation. Leads without email now show REVIEW with the issue listed. New packet: 4 PASS, 16 REVIEW.
+5. **`generate-outreach-packet.ts` weak greetings** — defaults to "Hi there" since no real contact names exist in the data. Extractor stubbed to `return null`.
+
+**Verification:**
+- `app-lite` typecheck: passed.
+- `app-lite` tests: 112/112 passed.
+- All 3 scripts retested with HVAC/Austin data.
+
+### Reviewed executed launch plans for acceptability
+
+**Review result:** partially acceptable for internal preparation, not acceptable for production/payment/outreach use without fixes.
+
+**Verification rerun:**
+- `cd app-lite && bun run typecheck` -> passed.
+- `cd app-lite && bun run test` -> 112/112 passed.
+- `cd templates && bun run build` -> passed, 12 static pages.
+- `bun scripts/export-lead-shortlist.ts --niche hvac --city Austin --limit 20 --out ../outreach/review-check-lead-shortlist.csv` -> passed, then temporary review output was deleted.
+- `bun scripts/generate-outreach-packet.ts --input ../outreach/lead-shortlist-2026-05-07.csv --niche hvac --city Austin --out ../outreach/review-check-outreach-packet.md` -> passed, then temporary review output was deleted.
+- Plan 04's documented dry-run verification command using `https://example.com/...` fails because the helper correctly rejects placeholder URLs.
+
+**Findings to fix before use:**
+1. `app-lite/scripts/set-checkout-links.ts` stores `JSON.stringify(links)` into a Drizzle `{ mode: 'json' }` field. This double-encodes the value; live mode would store a JSON string instead of an object.
+2. `app-lite/scripts/set-checkout-links.ts` prints full checkout URLs in dry run/live output, despite the plan requiring key-presence output without exposing full URLs.
+3. `app-lite/scripts/export-lead-shortlist.ts` reports `Missing email` from the full deduped set while labeling it as the exported count. Current generated CSV has 4 emails and 16 no-email rows, but console/handoff said 18 missing of 20.
+4. `app-lite/scripts/generate-outreach-packet.ts` marks no-email leads as `PASS`, so the packet looks cleaner than it is. The generated HVAC/Austin packet has 16 no-email leads and should not be treated as send-ready.
+5. Outreach personalization uses the first token of the business name as the greeting, producing weak greetings like "Hi The" or "Hi A". Human review can catch this, but the generator should default to "Hi there" unless a real contact name exists.
+
+**Untracked artifacts still present:**
+- `outreach/lead-shortlist-2026-05-07.csv`
+- `outreach/outreach-packet-2026-05-07.md`
+
 ### Clarified first outreach target strategy
 
 **Decision nuance:**
@@ -140,6 +178,7 @@ All prior uncommitted changes (niche template pipeline, deploy webhook refactor,
 
 ## What's Blocked
 - **Email enrichment** — 18 of 20 HVAC/Austin leads have no email. Enrichment jobs must be run before outreach drafting is useful.
+- **Plan execution cleanup** — checkout helper and outreach scripts need fixes from the plan review before they are used operationally.
 - **Sender setup** — dedicated outreach domain and sending service are not configured/verified. Sender checklist exists at `docs/25-Sender-Setup-Checklist.md`.
 - **Payment setup** — Dodo products/checkout links are not configured; `dodo_checkout_links = {}`. Helper script exists at `app-lite/scripts/set-checkout-links.ts`.
 - **ToS review** — `/terms` page exists in template and builds, but still needs human legal review before linking to checkout.
@@ -148,14 +187,16 @@ All prior uncommitted changes (niche template pipeline, deploy webhook refactor,
 - **AI content generation** requires `GEMINI_API_KEY` for automated demo content.
 
 ## Where Next Agent Should Pick Up
-1. Run email enrichment on the 22 HVAC/Austin leads (`email_enrich` + `email_validate` jobs).
-2. After enrichment: re-run `export-lead-shortlist.ts` and `generate-outreach-packet.ts` to get updated packets.
-3. Add a quick saturation/competition screen before confirming HVAC: avoid generic HVAC outreach unless the selected leads are visibly underserved and the angle is specific.
-4. If enrichment yields too few reachable HVAC/Austin leads, expand to nearby Austin-metro HVAC leads before switching niches.
-5. If HVAC still looks too saturated, switch to another template-backed niche with enough contactable leads rather than forcing HVAC.
-6. Human owner must: confirm the first seed target, set up sender domain/service, create Dodo products, review ToS, do first VPS deploy.
-7. After human confirms sender: use `docs/25-Sender-Setup-Checklist.md` to validate all pre-send checks.
-8. After human creates Dodo products: use `set-checkout-links.ts` to store checkout URLs.
+1. Fix `app-lite/scripts/set-checkout-links.ts` before using it with real Dodo checkout URLs.
+2. Fix `export-lead-shortlist.ts` missing-email reporting and `generate-outreach-packet.ts` no-email/pass behavior before treating packets as send-ready.
+3. Run email enrichment on the 22 HVAC/Austin leads (`email_enrich` + `email_validate` jobs).
+4. After enrichment: re-run `export-lead-shortlist.ts` and `generate-outreach-packet.ts` to get updated packets.
+5. Add a quick saturation/competition screen before confirming HVAC: avoid generic HVAC outreach unless the selected leads are visibly underserved and the angle is specific.
+6. If enrichment yields too few reachable HVAC/Austin leads, expand to nearby Austin-metro HVAC leads before switching niches.
+7. If HVAC still looks too saturated, switch to another template-backed niche with enough contactable leads rather than forcing HVAC.
+8. Human owner must: confirm the first seed target, set up sender domain/service, create Dodo products, review ToS, do first VPS deploy.
+9. After human confirms sender: use `docs/25-Sender-Setup-Checklist.md` to validate all pre-send checks.
+10. After human creates Dodo products: use `set-checkout-links.ts` only after the helper is fixed.
 
 ## Architecture Notes
 - framer-motion blocks require `"use client"` — handled automatically
