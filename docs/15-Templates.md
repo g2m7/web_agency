@@ -32,6 +32,20 @@ I can show you a version that fixes that with your own business info.
 
 Want me to send it over?
 
+### HVAC
+
+Subject: {{business_name}} — quick website note
+
+Hi {{first_name}},
+
+Found {{business_name}} while looking at HVAC companies in {{city}}.
+
+Your site doesn't make emergency service or fast phone booking clear on mobile. That's likely costing calls when homeowners need help quickly.
+
+I can show you a cleaner version with your own business info.
+
+Want me to send it over?
+
 ### Auto detailing
 
 Subject: Quick note about {{business_name}}

@@ -25,10 +25,10 @@ Doc 06 now includes a full email infrastructure section covering: sending servic
 Doc 11 now has a dedicated CAN-SPAM section covering physical address, unsubscribe mechanism, subject line rules, and agent enforcement. Doc 15 now includes a CAN-SPAM email footer template. Both are correctly cross-referenced.
 
 ### ✅ 5. Hosting & domain architecture (was Moderate)
-Doc 08 now has a thorough hosting section: Cloudflare Pages as primary, deployment flow (staging → production), domain ownership model (client-owned default), DNS management rules, and a specific cancellation/domain transition policy (7-day grace, content export, domain transfer). This was one of the biggest gaps and it's now solid.
+Doc 08 now has a thorough hosting section: VPS + Nginx as primary, deployment flow (staging → production), domain ownership model (client-owned default), DNS management rules, and a specific cancellation/domain transition policy (7-day grace, content export, domain transfer). This was one of the biggest gaps and it's now solid.
 
 ### ✅ 6. Terms of Service (was Moderate)
-Doc 10 now has a ToS section with 7 required sections (scope, cancellation, refunds, content ownership, site ownership on cancel, liability limitation, disputes) plus implementation guidance (static page, linked from checkout, referenced in welcome email).
+Doc 10 now requires a ToS URL for checkout and points to the canonical draft in `docs/24-Terms-of-Service.md`. The draft covers scope, cancellation, refunds, content ownership, site/domain handling, limitation of liability, disputes, and acceptance.
 
 ### ✅ 7. Annual pricing deferred (was Minor)
 Doc 14 Phase 7 now explicitly tags annual pricing as deferred until monthly model is proven. No longer an inconsistency with doc 10's "monthly only at the start" language.
@@ -131,7 +131,7 @@ Adding a one-liner like "Agent fills `{{price}}` from the launch prices in doc 0
 | Scope exclusions consistent in 02, 17 | ✅ |
 | Support tiers consistent in 09, 17 | ✅ |
 | CAN-SPAM footer in templates (15) matches compliance doc (11) | ✅ |
-| Hosting architecture (08) matches template tech spec (14) — both say Cloudflare Pages | ✅ |
+| Hosting architecture (08) matches template tech spec (14) — both say VPS + Nginx | ✅ |
 | Cancellation policy in 08 vs offboarding in 09 | ✅ 09 now references 08 |
 | Scoring normalization in 05 matches 17 | ✅ |
 | Doc 16 pricing recs vs doc 02 locked prices | ✅ 16 marked as implemented |

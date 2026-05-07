@@ -89,6 +89,8 @@ Store:
 
 A lightweight Terms of Service page must be linked from every Dodo/Polar checkout page. This protects against chargebacks and sets clear expectations.
 
+Canonical draft: `docs/24-Terms-of-Service.md`.
+
 ### Required sections
 1. **Scope of service** — what each package includes (reference doc 02)
 2. **Cancellation terms** — cancel anytime after first billing cycle; no partial-month refunds
@@ -99,9 +101,11 @@ A lightweight Terms of Service page must be linked from every Dodo/Polar checkou
 7. **Disputes** — handled via email; escalated to human operator
 
 ### Implementation
-- Host the ToS as a static page (e.g., `terms.ourdomain.com`)
+- Review and adapt `docs/24-Terms-of-Service.md` before first checkout goes live
+- Host the ToS as a static page (e.g., `https://your-agency-domain.com/terms/` or `terms.your-agency-domain.com`)
 - Reference the ToS URL in Dodo checkout settings
 - Agent includes a link to the ToS in the welcome email
+- Any legal edits must preserve the business guardrails: no revenue/SEO/lead guarantees, no unlimited revisions, no unpaid launch, clear cancellation terms, and strict data isolation
 
 ## Transition rule for later
 

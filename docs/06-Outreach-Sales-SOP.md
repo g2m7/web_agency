@@ -115,9 +115,22 @@ Complete the sequence and archive the lead.
 
 ## Email infrastructure
 
-### Sending service
+### Sending decision
 
-Use a dedicated transactional/email API service (Resend, SendGrid, or Amazon SES) for all outbound agent emails. Do **not** send cold outreach from a personal Gmail or Workspace inbox — it will flag quickly at volume.
+Use a dedicated sending service (Resend, SendGrid, Amazon SES, or equivalent) for real outbound cold email, including the first 20-email Phase 3 batch.
+
+Manual vs service:
+
+| Scenario | Decision |
+|---|---|
+| Drafting, review, and one-off tests to yourself | Manual is fine |
+| Real prospect outreach, even small batches | Use the sending service |
+| Emergency reply from a human operator | Manual inbox is fine if it continues an existing thread |
+| Scaling beyond validation | Sending service required, with bounce/complaint tracking |
+
+Do **not** send cold outreach from a personal Gmail or Workspace inbox. It creates deliverability risk, weak tracking, and account suspension risk.
+
+The operator may manually approve every email during Phase 3, but the actual send should still go through the configured sending service.
 
 ### Domain setup
 
@@ -127,6 +140,8 @@ Use a dedicated transactional/email API service (Resend, SendGrid, or Amazon SES
    - **DKIM** — signs outgoing mail
    - **DMARC** — policy set to `v=DMARC1; p=none` during warm-up, then `p=quarantine` after 30 days
 3. Verify domain with the sending service before any emails go out
+4. Use a person-style sender such as `First Name <first@outreach-domain.com>`
+5. Do not use `noreply@`, `hello@`, `info@`, or other generic sender addresses for cold outreach
 
 ### Warm-up schedule
 

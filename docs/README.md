@@ -33,10 +33,11 @@ This pack captures the full operating system for an AI-agent-operated website-re
 - `17-Agent-Platform-Decision.md` — agent platform evaluation, 7 workflow specs, guardrails, phased autonomy, build reference
 - `18-Documentation-Audit.md` — full cross-document audit: consistency checks, gaps, flaws, and priority fix list
 - `19-Application-Architecture.md` — concrete build spec: database schema, state machine, policy engine, idempotency, job queue, API endpoints, observability, automated evals, rollout phases
-- `20-Application-Build-Test-Guide.md` — A-to-Z instructions for taking the app scaffold to bootable, tested, production-viable: Docker setup, boot verification, seed data, handler implementation, webhook testing, policy verification, access control, observability, production readiness
+- `20-Application-Build-Test-Guide.md` — build, test, webhook, policy, job, and launch-readiness checks for the active `app-lite/` codebase
 - `21-Deployment-Guide.md` — VPS setup, DNS, Nginx, SSL, first deploy, multi-domain config, backups
 - `22-Niche-Hunting-SOP.md` — Step 0 workflow: city+niche pair discovery, 100-point scoring model, search query library, go/no-go thresholds, outreach sprint cadence
 - `23-Full-Workflow.md` — single end-to-end workflow map from niche hunting to retention, with state and policy checkpoints
+- `24-Terms-of-Service.md` — lightweight checkout/client terms draft to review and host before payment collection
 
 ## How to use this pack
 
@@ -54,10 +55,12 @@ This pack captures the full operating system for an AI-agent-operated website-re
 12. `21` is the deployment guide — VPS setup, DNS, Nginx, SSL, first deploy, multi-domain config, backups. Read when the app is bootable locally and ready for production.
 13. `22` is the niche hunting SOP — read before starting any lead generation to ensure you're targeting scored, approved city+niche pairs.
 14. `23` is the full workflow map — read when you need one canonical, end-to-end sequence across all SOPs and app states.
+15. `24` is the ToS draft — review and host it before enabling checkout links.
 
-## System boundary: Payload vs CRM
+## System boundary: app-lite vs CRM
 
-- Payload CMS (in `app/`) is the internal operations system of record: workflow execution, policy checks, state transitions, webhooks, jobs, and audit trail.
+- `app-lite/` is the active internal operations system of record: workflow execution, policy checks, state transitions, webhooks, jobs, and audit trail.
+- `app/` is legacy reference only and should not be edited.
 - A CRM, if added later, should be treated as sales engagement UI (pipeline management, rep workflows), not as the operational source of truth.
 - If both are used, sync key lifecycle events only (for example: lead qualified, demo sent, paid, onboarded, cancelled) to avoid data drift.
 

@@ -1,20 +1,92 @@
 # Handoff — Web Agency Platform
 
 ## Last Updated
-2026-05-04
+2026-05-07
 
 ## What Was Done (This Session)
 
-### Integrated 5 shadcn-based UI libraries into the block system
+### Fixed launch readiness and active-stack documentation
 
-**Libraries integrated:**
-1. **Magic UI** — 12 components installed via shadcn CLI (marquee, border-beam, shimmer-button, animated-grid-pattern, blur-fade, number-ticker, animated-shiny-text, sparkles-text, shine-border, meteors, retro-grid, bento-grid)
-2. **Origin UI** — 8 blocks inspired by their component patterns (app navbar, feature grid, stat cards, timeline nav, comparison table, advanced contact form, integration logos, two-column FAQ)
-3. **Kokonut UI** — particle-button installed via registry + 5 custom blocks (glow cards, interactive tilt testimonials, animated hero, floating CTA, animated contact)
-4. **MVP Blocks** — 6 marketing-focused blocks (waitlist hero, scroll-reveal services, animated pricing, feature showcase, trust testimonials, gradient footer)
-5. **Skipper UI** — 4 motion-forward blocks (carousel testimonials, stacked cards, slide hero, morphing CTA)
+**Docs updated:**
+- `docs/19-Application-Architecture.md` — replaced stale legacy stack spec with active `app-lite` architecture: Bun, Hono, Drizzle, SQLite, DB-backed jobs, Resend, Dodo, Nginx static deploys.
+- `docs/20-Application-Build-Test-Guide.md` — replaced legacy build/test guide with `app-lite` commands, env vars, webhook paths, policy/job verification, and launch-readiness checks.
+- `docs/21-Deployment-Guide.md` — replaced legacy deployment guide with Bun service + SQLite + Nginx preview/client static hosting.
+- `docs/06-Outreach-Sales-SOP.md` — added manual-vs-service sending decision: manual review is fine, but real cold outreach sends through a verified sending service.
+- `docs/10-Payments-Billing-SOP.md` — linked checkout requirements to the new ToS draft.
+- `docs/15-Templates.md` — added HVAC hook email variant.
+- `docs/24-Terms-of-Service.md` — added lightweight checkout/client ToS draft.
+- `docs/README.md` — added doc 24 and changed system boundary from legacy app wording to `app-lite`.
+- `audit/launch-readiness.md` — corrected actual phase to 2, added ToS, fixed compliance refs, removed Gmail guidance, changed outreach strategy to one approved/template-backed city+niche pair.
+- `docs/18-Documentation-Audit.md` — updated ToS reference to point to doc 24.
 
-**New dependency:** framer-motion@12.38.0
+**Actual phase checked:**
+- Local DB `app-lite/data/agency.db` has `system_config.current_phase = 2`.
+- Approval gates remain enabled.
+- `dodo_checkout_links = {}`.
+
+**Recommended first outreach strategy:**
+- Do not split the first 20 emails across 2-3 unrelated niches.
+- Pick one template-backed city+niche pair.
+- If one city lacks 20 reachable leads, add a nearby/similar city in the same niche before switching niches.
+- Do not use current DB-approved pairs without re-scoring or documenting a human exception; their scores are below the documented >=70 threshold and they do not match the 5 template niches.
+
+**Verification:**
+- No source files changed in this pass; app tests were not rerun after the docs-only edits.
+- Prior verification from this session remains: `app-lite` typecheck passed, `app-lite` tests passed 112/112, `templates` build passed with 11 static pages.
+
+### Validated `audit/launch-readiness.md` against docs and current repo state
+
+**Validation commands run:**
+- `cd app-lite && bun run typecheck` -> passed
+- `cd app-lite && bun run test` -> 112/112 tests passed
+- `cd templates && bun run build` -> passed, 11 static pages generated
+
+**Discrepancies fixed afterward:**
+- Launch audit phase corrected to actual phase 2 with Phase 3 as readiness target.
+- Gmail/manual sending guidance replaced with verified-sender guidance.
+- Generic sender examples removed in favor of person-style senders.
+- Broken compliance reference fixed to `docs/11-Compliance-Records-SOP.md`.
+- ToS requirement added and `docs/24-Terms-of-Service.md` created.
+- First batch strategy changed from 2-3 niches to one approved/template-backed city+niche pair.
+- HVAC hook email added.
+- Docs 19-21 rewritten for the active `app-lite` stack.
+
+**Current assessment:** the audit is now a better readiness checklist, but launch is still blocked by sender setup, Dodo checkout + hosted ToS, preview hosting, first VPS deploy test, and target-pair cleanup.
+
+## Previous Session
+
+### Built niche template delivery pipeline (P0 items)
+
+**5 niche content packs created** in `templates/data/niches/`:
+1. **HVAC** — Austin, TX (moved from root `data/content.json`)
+2. **Pool Services** — Tampa, FL (scored 83 in illustrative scorecard)
+3. **Auto Detailing** — Charlotte, NC (visual niche, before/after focus)
+4. **Chiropractor** — San Antonio, TX (high revenue, booking-driven)
+5. **Dog Grooming** — Denver, CO (emotional niche, scored 68 validated)
+
+**Content swap mechanism built:**
+- `src/lib/content.ts` — now supports multi-niche content loading via `NicheSlug` type, `getNicheContent()`, `NICHE_CATALOG` metadata
+- Static imports for all 5 packs (compatible with Next.js static export)
+
+**Niche-specific page configs:**
+- `src/lib/niche-configs.ts` — industry-optimized `PageConfig` per niche
+  - HVAC: emergency CTA, trust stats, service area map
+  - Pool Services: before/after, gallery, seasonal CTA
+  - Auto Detailing: dark premium aesthetic, gallery-heavy, packages
+  - Chiropractor: calming health aesthetic, booking CTA, process steps
+  - Dog Grooming: warm/emotional, pricing visible, gallery
+
+**Demo routes created:**
+- `/demo` — niche index page listing all 5 templates
+- `/demo/[niche]` — individual niche previews (HVAC, pool-services, auto-detailing, chiropractor, dog-grooming)
+- All routes statically exported via `generateStaticParams`
+
+**Bug fix:**
+- Added `"use client"` to `contact/form-embedded.tsx` (onSubmit handler needs client component)
+
+### Validation
+- `bun run build` → 0 errors, 11 static pages exported
+- Routes: `/`, `/catalog`, `/demo`, `/demo/hvac`, `/demo/pool-services`, `/demo/auto-detailing`, `/demo/chiropractor`, `/demo/dog-grooming`
 
 ### Final Block Library Stats
 
@@ -32,37 +104,35 @@
 | Utility | 12 | core, Magic UI, Origin, MVP |
 | **Total** | **72** | |
 
-### Page Presets (8 configs)
+### Niche Template Matrix
 
-| Preset | Style | Blocks |
-|--------|-------|--------|
-| default | Clean professional | 7 sections |
-| minimal | Light, simple | 6 sections |
-| premium | Feature-rich | 10 sections |
-| landing | Marketing page | 10 sections |
-| animated | Magic UI effects | 9 sections |
-| motion | Kokonut/Skipper motion | 7 sections |
-| waitlist | Launch/waitlist | 6 sections |
-| showcase | All animated blocks | 9 sections |
-
-### Validation
-- `npx next build` → 0 errors, static export for `/` and `/catalog`
-- `bun run typecheck` (app-lite/) → 0 errors
-- 74 block component files across `src/components/blocks/`
+| Niche | Content Pack | Page Config | Hook Email | Demo Route |
+|-------|-------------|-------------|------------|------------|
+| HVAC | ✅ | ✅ | ✅ | `/demo/hvac` |
+| Pool Services | ✅ | ✅ | ✅ | `/demo/pool-services` |
+| Auto Detailing | ✅ | ✅ | ✅ | `/demo/auto-detailing` |
+| Chiropractor | ✅ | ✅ | ✅ | `/demo/chiropractor` |
+| Dog Grooming | ✅ | ✅ | ✅ | `/demo/dog-grooming` |
 
 ## What's In Progress
 - Nothing running.
 
 ## What's Blocked
-- **Cloudflare Pages deploy** requires env vars
-- **AI content generation** requires `GEMINI_API_KEY`
+- **Sender setup** — dedicated outreach domain and sending service are not configured/verified.
+- **Payment setup** — Dodo products/checkout links are not configured; `dodo_checkout_links = {}`.
+- **ToS hosting** — draft exists in `docs/24-Terms-of-Service.md`, but it still needs review, hosting, and checkout linking.
+- **Target pair cleanup** — current DB-approved pairs are below the documented >=70 score threshold and do not match the template-backed niches.
+- **VPS preview hosting** — `/var/www/previews/` + Nginx preview path/subdomain still needs first real deploy verification.
+- **AI content generation** requires `GEMINI_API_KEY` for automated demo content.
 
 ## Where Next Agent Should Pick Up
-1. **Visual QA**: `bun run dev` in templates/, visit `/catalog` to verify all 72 blocks
-2. **Niche-specific presets**: Create PageConfig presets per niche (HVAC, plumbing, dental, etc.)
-3. **Build outreach handler** — 63+ leads with emails, no sender yet
-4. **Wire state machine**: `replied_interested` → auto-queue `demo_build`
-5. **Demo email template**: preview URL + checkout link
+1. **Choose the first outreach target**: one template-backed city+niche pair; verify >=70 score or document a human exception.
+2. **Set up sender**: outreach domain, Resend/SendGrid/SES, SPF/DKIM/DMARC, person-style sender, CAN-SPAM footer/suppression.
+3. **Set up payment**: Dodo products for Starter/Growth/Pro, checkout links, and `system_config.dodo_checkout_links`.
+4. **Host ToS**: adapt `docs/24-Terms-of-Service.md`, publish it, and link it from checkout.
+5. **First preview deploy**: `cd templates && bun run build`, copy `out/` to `/var/www/previews/test-demo/`, verify URL in browser.
+6. **Visual QA**: `bun run dev` in `templates/`, visit `/demo` to preview all 5 niche templates.
+7. **Stock imagery**: generate/source niche-appropriate images for hero sections.
 
 ## Architecture Notes
 - framer-motion blocks require `"use client"` — handled automatically
@@ -70,3 +140,6 @@
 - framer-motion `ease` arrays must be typed as `[number, number, number, number]` tuples
 - Kokonut UI registry requires `"@kokonutui": "https://kokonutui.com/r/{name}.json"` in components.json
 - Kokonut's particle-button needed `ButtonProps` fix (shadcn v5 doesn't export it)
+- Content swap uses static imports (not dynamic) for Next.js static export compatibility
+- All niche content follows the `DemoContent` type from `src/lib/types.ts`
+- Niche configs in `src/lib/niche-configs.ts` map NicheSlug → PageConfig
