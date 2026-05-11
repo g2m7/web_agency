@@ -1,141 +1,146 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UNSC-OGM // OPERATIONS TERMINAL</title>
+  <title>FlowOps // Operations Terminal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios@1.7.9/dist/axios.min.js"></script>
   <style type="text/tailwindcss">
     @theme {
-      --color-bg: #111213;
-      --color-surface: #1e1e1e;
-      --color-surface-2: #282828;
-      --color-border: #3d3d3d;
-      --color-border-hud: #555555;
-      --color-dim: #8b949e;
-      --color-accent: #fb923c;
-      --color-accent-dim: #c2410c;
-      --color-accent-glow: rgba(251, 146, 60, 0.15);
-      --color-good: #34d399;
-      --color-warn: #facc15;
-      --color-bad: #f87171;
-      --color-info: #38bdf8;
-      --color-hud-text: #c9d1d9;
-      --color-hud-bright: #ffffff;
+      --color-bg: #FFFFFF;
+      --color-surface: #E5E7EB;
+      --color-surface-2: #F3F4F6;
+      --color-border: #FFFFFF;
+      --color-border-subtle: #E5E7EB;
+      --color-dim: #6B7280;
+      --color-accent: #111827;
+      --color-accent-dim: #374151;
+      --color-accent-glow: rgba(17, 24, 39, 0.06);
+      --color-good: #10B981;
+      --color-warn: #F59E0B;
+      --color-bad: #EF4444;
+      --color-info: #3B82F6;
+      --color-text-primary: #6B7280;
+      --color-text-secondary: #111827;
+      --color-secondary: #FFEDD5;
+      --color-tertiary: #E0E7FF;
     }
   </style>
   <style>
-    @custom-variant dark (&:where(.dark, .dark *));
     *, *::before, *::after { box-sizing: border-box; }
     body {
-      font-family: 'Space Grotesk', 'Rajdhani', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--color-bg);
-      color: var(--color-hud-bright);
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
-      opacity: 0.5;
-      pointer-events: none;
-      z-index: 0;
-    }
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 220px;
-      opacity: 0.15;
-      pointer-events: none;
-      z-index: 0;
+      color: var(--color-text-secondary);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 22.75px;
     }
     header, nav, main, .toast { position: relative; z-index: 1; }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--color-surface); }
-    ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 0; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--color-accent-dim); }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--color-surface); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--color-dim); }
 
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .hud-panel {
+    .glass-card {
       position: relative;
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-      border-radius: 0;
-      box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+      border: 0px solid rgb(229, 231, 235);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+      padding: 8px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      box-shadow:
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0.06) 0px 0px 0px 1px,
+        rgba(0, 0, 0, 0.06) 0px 1px 1px -0.5px,
+        rgba(0, 0, 0, 0.06) 0px 3px 3px -1.5px,
+        rgba(0, 0, 0, 0.06) 0px 6px 6px -3px,
+        rgba(0, 0, 0, 0.06) 0px 12px 12px -6px,
+        rgba(0, 0, 0, 0.06) 0px 24px 24px -12px;
+      overflow: hidden;
     }
-    .hud-panel::before, .hud-panel::after {
-      content: '';
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-color: var(--color-accent);
-      border-style: solid;
-      opacity: 1;
-      pointer-events: none;
+
+    .glass-card-inner {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgb(255, 255, 255);
+      border-radius: 28px;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+      box-shadow:
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0.04) 0px 8px 30px 0px;
     }
-    .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
-    .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
     .header-shell {
-      background: var(--color-surface);
-      border-bottom: 2px solid var(--color-border);
-      box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1px solid var(--color-border-subtle);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .nav-shell {
       background: var(--color-surface-2);
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border-subtle);
     }
 
     .btn {
-      border-radius: 0;
-      letter-spacing: 1px;
+      border-radius: 9999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.35px;
+      line-height: 20px;
       position: relative;
       overflow: hidden;
-      font-family: 'Share Tech Mono', monospace;
-      text-transform: uppercase;
-      box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+      transition: all 150ms ease;
+      border: 0px solid rgb(229, 231, 235);
+      padding: 10px;
+      cursor: pointer;
     }
-    .btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .btn:active { transform: scale(0.97); }
     .btn::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: rgba(255,255,255,0.1);
+      background: rgba(17, 24, 39, 0.05);
       opacity: 0;
-      transition: opacity 0.2s ease;
+      transition: opacity 150ms ease;
       pointer-events: none;
+      border-radius: 9999px;
     }
     .btn:hover::after { opacity: 1; }
 
     .btn-primary {
       background: var(--color-accent);
       border-color: var(--color-accent) !important;
-      color: #000 !important;
-      font-weight: 700;
+      color: #FFFFFF !important;
+      font-weight: 500;
     }
-    .btn-primary:hover { background: #ff8533; border-color: #ff8533 !important; }
+    .btn-primary:hover { background: var(--color-accent-dim); border-color: var(--color-accent-dim) !important; }
 
     .view { display: none; }
     .view.active { display: flex; }
 
     input, select, textarea {
-      border-radius: 0 !important;
-      background: var(--color-bg) !important;
-      border: 1px solid var(--color-border) !important;
-      color: var(--color-hud-bright) !important;
-      box-shadow: inset 2px 2px 0px rgba(0,0,0,0.3);
+      border-radius: 28px !important;
+      background: #FFFFFF !important;
+      border: 1px solid var(--color-border-subtle) !important;
+      color: var(--color-text-secondary) !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 14px !important;
+      font-weight: 300 !important;
+      padding: 8px 12px !important;
+      transition: border-color 150ms ease;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--color-accent) !important; outline: none; }
 
@@ -144,99 +149,112 @@
       margin: 0;
       background: transparent;
       border: none;
-      border-right: 1px solid var(--color-border);
       border-bottom: 2px solid transparent;
-      color: var(--color-dim);
+      color: var(--color-text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.35px;
+      transition: all 150ms ease;
     }
-    .nav-tab:hover { color: var(--color-hud-bright); background: var(--color-surface); }
-    .nav-tab.nav-active { color: var(--color-accent); border-bottom-color: var(--color-accent); background: var(--color-surface); }
+    .nav-tab:hover { color: var(--color-text-secondary); }
+    .nav-tab.nav-active { color: var(--color-accent); border-bottom-color: var(--color-accent); }
 
-    .spinner { display: none; width: 12px; height: 12px; border: 2px solid transparent; border-top-color: currentColor; border-radius: 0; animation: spin 0.6s linear infinite; }
+    .spinner { display: none; width: 12px; height: 12px; border: 2px solid transparent; border-top-color: currentColor; border-radius: 9999px; animation: spin 0.6s linear infinite; }
     .btn.loading .spinner { display: inline-block; }
     .btn.loading { opacity: 0.7; pointer-events: none; }
 
     .badge {
-      display: inline-block; padding: 4px 8px; border-radius: 0; font-size: 12px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
-      font-family: 'Share Tech Mono', monospace; border: 1px solid rgba(255,255,255,0.08);
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.35px;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+      border: 1px solid transparent;
     }
 
-    .badge-new { background: rgba(14, 165, 233, 0.12); color: var(--color-info); border-left: 2px solid var(--color-info); }
-    .badge-scored { background: rgba(99, 102, 241, 0.10); color: #818cf8; border-left: 2px solid #818cf8; }
-    .badge-contacted { background: rgba(234, 179, 8, 0.08); color: var(--color-warn); border-left: 2px solid var(--color-warn); }
-    .badge-replied_interested { background: rgba(16, 185, 129, 0.10); color: var(--color-good); border-left: 2px solid var(--color-good); }
-    .badge-replied_objection { background: rgba(249, 115, 22, 0.08); color: var(--color-accent); border-left: 2px solid var(--color-accent); }
-    .badge-demo_sent { background: rgba(56, 189, 248, 0.10); color: var(--color-info); border-left: 2px solid var(--color-info); }
-    .badge-paid { background: rgba(16, 185, 129, 0.15); color: var(--color-good); border-left: 2px solid var(--color-good); }
-    .badge-lost { background: rgba(239, 68, 68, 0.10); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
-    .badge-archived { background: rgba(139, 148, 158, 0.10); color: var(--color-dim); border-left: 2px solid var(--color-dim); }
+    .badge-new { background: rgba(14, 165, 233, 0.08); color: #0EA5E9; }
+    .badge-scored { background: rgba(99, 102, 241, 0.08); color: #6366F1; }
+    .badge-contacted { background: rgba(245, 158, 11, 0.08); color: #D97706; }
+    .badge-replied_interested { background: rgba(16, 185, 129, 0.08); color: #059669; }
+    .badge-replied_objection { background: rgba(249, 115, 22, 0.08); color: #EA580C; }
+    .badge-demo_sent { background: rgba(56, 189, 248, 0.08); color: #0284C7; }
+    .badge-paid { background: rgba(16, 185, 129, 0.10); color: #059669; }
+    .badge-lost { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
+    .badge-archived { background: rgba(107, 114, 128, 0.08); color: #6B7280; }
 
-    .badge-queued { background: rgba(14, 165, 233, 0.12); color: var(--color-info); border-left: 2px solid var(--color-info); }
-    .badge-running { background: rgba(234, 179, 8, 0.12); color: var(--color-warn); border-left: 2px solid var(--color-warn); animation: pulse 1.5s infinite; }
-    .badge-completed { background: rgba(16, 185, 129, 0.10); color: var(--color-good); border-left: 2px solid var(--color-good); }
-    .badge-failed, .badge-dead { background: rgba(239, 68, 68, 0.10); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
+    .badge-queued { background: rgba(14, 165, 233, 0.08); color: #0EA5E9; }
+    .badge-running { background: rgba(245, 158, 11, 0.08); color: #D97706; animation: pulse 1.5s infinite; }
+    .badge-completed { background: rgba(16, 185, 129, 0.08); color: #059669; }
+    .badge-failed, .badge-dead { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
 
-    .badge-pending_payment { background: rgba(234, 179, 8, 0.10); color: var(--color-warn); border-left: 2px solid var(--color-warn); }
-    .badge-onboarding { background: rgba(14, 165, 233, 0.12); color: var(--color-info); border-left: 2px solid var(--color-info); }
-    .badge-active { background: rgba(16, 185, 129, 0.10); color: var(--color-good); border-left: 2px solid var(--color-good); }
-    .badge-payment_failed { background: rgba(239, 68, 68, 0.10); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
-    .badge-grace_period { background: rgba(234, 179, 8, 0.10); color: var(--color-warn); border-left: 2px solid var(--color-warn); }
-    .badge-suspended { background: rgba(239, 68, 68, 0.12); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
-    .badge-cancelled { background: rgba(139, 148, 158, 0.10); color: var(--color-dim); border-left: 2px solid var(--color-dim); }
+    .badge-pending_payment { background: rgba(245, 158, 11, 0.08); color: #D97706; }
+    .badge-onboarding { background: rgba(14, 165, 233, 0.08); color: #0EA5E9; }
+    .badge-active { background: rgba(16, 185, 129, 0.08); color: #059669; }
+    .badge-payment_failed { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
+    .badge-grace_period { background: rgba(245, 158, 11, 0.08); color: #D97706; }
+    .badge-suspended { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
+    .badge-cancelled { background: rgba(107, 114, 128, 0.08); color: #6B7280; }
 
-    .badge-hot { background: rgba(239, 68, 68, 0.10); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
-    .badge-warm { background: rgba(234, 179, 8, 0.10); color: var(--color-warn); border-left: 2px solid var(--color-warn); }
-    .badge-low { background: rgba(139, 148, 158, 0.10); color: var(--color-dim); border-left: 2px solid var(--color-dim); }
-    .badge-valid { background: rgba(16, 185, 129, 0.10); color: var(--color-good); border-left: 2px solid var(--color-good); }
-    .badge-risky { background: rgba(234, 179, 8, 0.10); color: var(--color-warn); border-left: 2px solid var(--color-warn); }
-    .badge-invalid { background: rgba(239, 68, 68, 0.10); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
-    .badge-pending { background: rgba(14, 165, 233, 0.12); color: var(--color-info); border-left: 2px solid var(--color-info); }
+    .badge-hot { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
+    .badge-warm { background: rgba(245, 158, 11, 0.08); color: #D97706; }
+    .badge-low { background: rgba(107, 114, 128, 0.08); color: #6B7280; }
+    .badge-valid { background: rgba(16, 185, 129, 0.08); color: #059669; }
+    .badge-risky { background: rgba(245, 158, 11, 0.08); color: #D97706; }
+    .badge-invalid { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
+    .badge-pending { background: rgba(14, 165, 233, 0.08); color: #0EA5E9; }
 
-    .badge-candidate { background: rgba(14, 165, 233, 0.12); color: var(--color-info); border-left: 2px solid var(--color-info); }
-    .badge-scored { background: rgba(234, 179, 8, 0.10); color: var(--color-warn); border-left: 2px solid var(--color-warn); }
-    .badge-validated { background: rgba(249, 115, 22, 0.08); color: var(--color-accent); border-left: 2px solid var(--color-accent); }
-    .badge-approved { background: rgba(16, 185, 129, 0.12); color: var(--color-good); border-left: 2px solid var(--color-good); }
-    .badge-parked { background: rgba(139, 148, 158, 0.10); color: var(--color-dim); border-left: 2px solid var(--color-dim); }
-    .badge-dropped { background: rgba(239, 68, 68, 0.10); color: var(--color-bad); border-left: 2px solid var(--color-bad); }
+    .badge-candidate { background: rgba(14, 165, 233, 0.08); color: #0EA5E9; }
+    .badge-validated { background: rgba(249, 115, 22, 0.08); color: #EA580C; }
+    .badge-approved { background: rgba(16, 185, 129, 0.10); color: #059669; }
+    .badge-parked { background: rgba(107, 114, 128, 0.08); color: #6B7280; }
+    .badge-dropped { background: rgba(239, 68, 68, 0.08); color: #DC2626; }
 
-    .score-bar { display: flex; height: 8px; border-radius: 0; overflow: hidden; background: var(--color-bg); width: 100px; border: 1px solid var(--color-border); }
-    .score-bar-fill { height: 100%; border-radius: 0; transition: width 0.3s; }
+    .score-bar { display: flex; height: 8px; border-radius: 9999px; overflow: hidden; background: var(--color-surface); width: 100px; }
+    .score-bar-fill { height: 100%; border-radius: 9999px; transition: width 300ms ease; }
     .score-high { background: var(--color-good); }
     .score-mid { background: var(--color-warn); }
     .score-low { background: var(--color-bad); }
 
-    .pipeline-bar { display: flex; height: 14px; border-radius: 0; overflow: hidden; background: var(--color-bg); border: 1px solid var(--color-border); }
-    .pipeline-bar div { height: 100%; transition: width 0.5s ease; border-right: 1px solid var(--color-bg); }
+    .pipeline-bar { display: flex; height: 14px; border-radius: 9999px; overflow: hidden; background: var(--color-surface); }
+    .pipeline-bar div { height: 100%; transition: width 500ms ease; }
 
     .step-flow { display: flex; flex-direction: column; gap: 0; }
     .step-row { display: flex; align-items: stretch; gap: 0; }
-    .step-cell { padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--color-border); font-family: 'Share Tech Mono', monospace; font-size: 12px; }
-    .step-cell-label { width: 120px; min-width: 120px; color: var(--color-dim); text-transform: uppercase; letter-spacing: 1px; font-size: 10px; }
+    .step-cell { padding: 8px 12px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--color-border-subtle); font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 300; }
+    .step-cell-label { width: 120px; min-width: 120px; color: var(--color-text-primary); font-size: 12px; font-weight: 500; letter-spacing: 0.35px; text-transform: uppercase; }
     .step-cell-bar { flex: 1; display: flex; align-items: center; gap: 6px; }
-    .step-cell-count { font-size: 16px; font-weight: bold; min-width: 36px; text-align: right; }
-    .step-bar-track { flex: 1; height: 10px; background: var(--color-bg); border: 1px solid var(--color-border); overflow: hidden; position: relative; }
-    .step-bar-fill { height: 100%; transition: width 0.4s ease; }
-    .step-cell-pct { font-size: 11px; color: var(--color-dim); min-width: 38px; text-align: right; }
-    .step-cell-arrow { width: 28px; display: flex; align-items: center; justify-content: center; color: var(--color-dim); font-size: 10px; }
-    .step-cell-rate { min-width: 50px; text-align: center; font-size: 12px; font-weight: bold; }
+    .step-cell-count { font-size: 16px; font-weight: 600; min-width: 36px; text-align: right; }
+    .step-bar-track { flex: 1; height: 10px; background: var(--color-surface); border-radius: 9999px; overflow: hidden; position: relative; }
+    .step-bar-fill { height: 100%; border-radius: 9999px; transition: width 400ms ease; }
+    .step-cell-pct { font-size: 14px; color: var(--color-text-primary); min-width: 38px; text-align: right; }
+    .step-cell-arrow { width: 28px; display: flex; align-items: center; justify-content: center; color: var(--color-text-primary); font-size: 10px; }
+    .step-cell-rate { min-width: 50px; text-align: center; font-size: 14px; font-weight: 500; }
 
     .kanban-col {
       min-width: 180px;
       flex: 1;
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      border: 1px solid var(--color-border-subtle);
+      overflow: hidden;
     }
     .kanban-col-header {
       padding: 10px 14px;
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.35px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      border-bottom: 2px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      background: rgba(255, 255, 255, 0.9);
     }
     .kanban-col-body {
       max-height: 340px;
@@ -244,85 +262,115 @@
     }
     .kanban-card {
       padding: 10px 14px;
-      border-bottom: 1px solid var(--color-border);
-      font-size: 13px;
-      font-family: 'Share Tech Mono', monospace;
+      border-bottom: 1px solid var(--color-border-subtle);
+      font-size: 14px;
+      font-weight: 300;
+      font-family: 'Inter', sans-serif;
       cursor: default;
-      transition: background 0.15s;
+      transition: background 150ms ease;
     }
+    .kanban-card:last-child { border-bottom: none; }
     .kanban-card:hover { background: var(--color-surface-2); }
-    .kanban-card .card-name { font-weight: 600; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
-    .kanban-card .card-meta { font-size: 11px; color: var(--color-dim); }
+    .kanban-card .card-name { font-weight: 500; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+    .kanban-card .card-meta { font-size: 14px; color: var(--color-text-primary); }
 
-    .results-table { width: 100%; border-collapse: collapse; font-size: 14px; font-family: 'Share Tech Mono', monospace; }
-    .results-table th { text-align: left; padding: 12px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--color-dim); border-bottom: 2px solid var(--color-border); background: var(--color-surface); position: sticky; top: 0; font-family: 'Share Tech Mono', monospace; cursor: pointer; user-select: none; white-space: nowrap; }
-    .results-table th:hover { color: var(--color-accent); }
+    .results-table { width: 100%; border-collapse: collapse; font-size: 14px; font-weight: 300; font-family: 'Inter', sans-serif; }
+    .results-table th { text-align: left; padding: 12px 16px; font-size: 12px; font-weight: 500; letter-spacing: 0.35px; text-transform: uppercase; color: var(--color-text-primary); border-bottom: 1px solid var(--color-border-subtle); background: rgba(255,255,255,0.9); position: sticky; top: 0; cursor: pointer; user-select: none; white-space: nowrap; }
+    .results-table th:hover { color: var(--color-text-secondary); }
     .results-table th.sort-asc::after { content: ' \25B2'; font-size: 9px; color: var(--color-accent); }
     .results-table th.sort-desc::after { content: ' \25BC'; font-size: 9px; color: var(--color-accent); }
-    .results-table td { padding: 12px 16px; border-bottom: 1px solid var(--color-border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px; font-family: 'Share Tech Mono', monospace; }
+    .results-table td { padding: 12px 16px; border-bottom: 1px solid var(--color-border-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px; }
     .results-table tr:hover td { background: var(--color-surface-2); }
 
-    .toast { position: fixed; bottom: 32px; right: 32px; padding: 16px 24px; border-radius: 0; font-size: 14px; font-family: 'Share Tech Mono', monospace; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 4px 4px 0px rgba(0,0,0,0.6); transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 1000; }
+    .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; border-radius: 28px; font-size: 14px; font-weight: 500; font-family: 'Inter', sans-serif; box-shadow: rgba(0, 0, 0, 0.06) 0px 12px 12px -6px, rgba(0, 0, 0, 0.06) 0px 24px 24px -12px; transform: translateY(100px); opacity: 0; transition: all 300ms ease; z-index: 1000; }
     .toast.show { transform: translateY(0); opacity: 1; }
-    .toast.success { background: var(--color-surface); border: 1px solid var(--color-border); border-left: 4px solid var(--color-good); color: var(--color-hud-bright); }
-    .toast.error { background: var(--color-surface); border: 1px solid var(--color-border); border-left: 4px solid var(--color-bad); color: var(--color-hud-bright); }
+    .toast.success { background: #FFFFFF; border: 1px solid var(--color-border-subtle); color: var(--color-text-secondary); }
+    .toast.error { background: #FFFFFF; border: 1px solid var(--color-border-subtle); color: var(--color-bad); }
 
     .kpi-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 28px;
       padding: 16px 20px;
-      box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
-      position: relative;
+      backdrop-filter: blur(4px);
+      transition: box-shadow 150ms ease;
     }
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0;
-      width: 3px; height: 100%;
-      background: var(--color-accent);
+    .kpi-card:hover {
+      box-shadow:
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0) 0px 0px 0px 0px,
+        rgba(0, 0, 0, 0.04) 0px 8px 30px 0px;
     }
-    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--color-dim); font-family: 'Share Tech Mono', monospace; margin-bottom: 6px; }
-    .kpi-value { font-size: 32px; font-weight: 700; line-height: 1; }
-    .kpi-sub { font-size: 12px; color: var(--color-dim); margin-top: 4px; font-family: 'Share Tech Mono', monospace; }
+    .kpi-label { font-size: 12px; font-weight: 500; letter-spacing: 0.35px; text-transform: uppercase; color: var(--color-text-primary); font-family: 'Inter', sans-serif; margin-bottom: 6px; }
+    .kpi-value { font-size: 32px; font-weight: 600; line-height: 1; }
+    .kpi-sub { font-size: 14px; font-weight: 300; color: var(--color-text-primary); margin-top: 4px; }
 
     .activity-item {
       padding: 10px 16px;
-      border-bottom: 1px solid var(--color-border);
-      font-size: 13px;
-      font-family: 'Share Tech Mono', monospace;
+      border-bottom: 1px solid var(--color-border-subtle);
+      font-size: 14px;
+      font-weight: 300;
+      transition: background 150ms ease;
     }
     .activity-item:hover { background: var(--color-surface-2); }
 
-    .config-drawer { position:fixed; top:0; right:-420px; width:420px; height:100vh; background:var(--color-surface); border-left:2px solid var(--color-border); z-index:200; transition:right 0.3s ease; overflow-y:auto; box-shadow:-8px 0 24px rgba(0,0,0,0.5); }
+    .config-drawer { position:fixed; top:0; right:-420px; width:420px; height:100vh; background:#FFFFFF; border-left:1px solid var(--color-border-subtle); z-index:200; transition:right 300ms ease; overflow-y:auto; box-shadow: rgba(0,0,0,0.06) 0px 24px 24px -12px; border-radius: 28px 0 0 28px; }
     .config-drawer.open { right:0; }
-    .config-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:199; display:none; }
+    .config-overlay { position:fixed; inset:0; background:rgba(17,24,39,0.1); z-index:199; display:none; backdrop-filter:blur(4px); }
     .config-overlay.open { display:block; }
-    .global-progress { background:var(--color-surface); border-bottom:1px solid var(--color-border); position:relative; z-index:1; }
-    .gp-step { flex:1; padding:10px 8px; text-align:center; border-right:1px solid var(--color-border); position:relative; }
+    .global-progress { background:rgba(255,255,255,0.9); border-bottom:1px solid var(--color-border-subtle); position:relative; z-index:1; }
+    .gp-step { flex:1; padding:10px 8px; text-align:center; position:relative; }
     .gp-step:last-child { border-right:none; }
-    .gp-step-label { font-size:9px; text-transform:uppercase; letter-spacing:1.5px; color:var(--color-dim); font-family:'Share Tech Mono',monospace; margin-bottom:2px; }
-    .gp-step-count { font-size:20px; font-weight:700; font-family:'Share Tech Mono',monospace; }
-    .gp-step-bar { height:3px; background:var(--color-bg); margin-top:4px; }
-    .gp-step-bar-fill { height:100%; transition:width 0.5s ease; }
-    .gp-arrow { color:var(--color-dim); font-size:10px; display:flex; align-items:center; padding:0 2px; }
-    .source-badge { background:var(--color-accent-glow); border:1px solid var(--color-accent-dim); padding:8px 16px; display:flex; align-items:center; gap:8px; font-family:'Share Tech Mono',monospace; font-size:13px; }
+    .gp-step-label { font-size:10px; text-transform:uppercase; letter-spacing:0.35px; color:var(--color-text-primary); font-family:'Inter',sans-serif; font-weight:500; margin-bottom:2px; }
+    .gp-step-count { font-size:20px; font-weight:600; font-family:'Inter',sans-serif; }
+    .gp-step-bar { height:3px; background:var(--color-surface); border-radius:9999px; margin-top:4px; }
+    .gp-step-bar-fill { height:100%; border-radius:9999px; transition:width 500ms ease; }
+    .gp-arrow { color:var(--color-text-primary); font-size:10px; display:flex; align-items:center; padding:0 2px; }
+    .source-badge { background:var(--color-secondary); border:1px solid transparent; border-radius:28px; padding:8px 16px; display:flex; align-items:center; gap:8px; font-family:'Inter',sans-serif; font-size:14px; font-weight:300; }
     .source-badge i { color:var(--color-accent); }
     details > summary { cursor:pointer; list-style:none; }
     details > summary::-webkit-details-marker { display:none; }
-    details > summary::before { content:'\25B6'; display:inline-block; margin-right:8px; font-size:10px; transition:transform 0.2s; color:var(--color-accent); }
+    details > summary::before { content:'\25B6'; display:inline-block; margin-right:8px; font-size:10px; transition:transform 200ms ease; color:var(--color-accent); }
     details[open] > summary::before { transform:rotate(90deg); }
-    .collapsible-header { cursor:pointer; user-select:none; }
-    .collapsible-header:hover { opacity:0.85; }
-    .collapsible-header::before { content:'\25B6'; display:inline-block; margin-right:8px; font-size:10px; transition:transform 0.2s; color:var(--color-accent); }
+    .collapsible-header { cursor:pointer; user-select:none; transition: opacity 150ms ease; }
+    .collapsible-header:hover { opacity:0.7; }
+    .collapsible-header::before { content:'\25B6'; display:inline-block; margin-right:8px; font-size:10px; transition:transform 200ms ease; color:var(--color-accent); }
     .collapsible-header.collapsed::before { transform:rotate(0deg); }
     .collapsible-header.expanded::before { transform:rotate(90deg); }
-    .collapsible-body { transition:max-height 0.3s ease, opacity 0.2s ease; overflow:hidden; }
+    .collapsible-body { transition:max-height 300ms ease, opacity 200ms ease; overflow:hidden; }
     .collapsible-body.collapsed { max-height:0; opacity:0; padding-top:0; padding-bottom:0; }
     .collapsible-body.expanded { max-height:2000px; opacity:1; }
 
+    .panel-header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--color-border-subtle);
+      background: var(--color-surface-2);
+      border-radius: 28px 28px 0 0;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.35px;
+      color: var(--color-accent);
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 28px;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+      transition: box-shadow 150ms ease;
+    }
+    .stat-card:hover {
+      box-shadow: rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.04) 0px 8px 30px 0px;
+    }
+    .stat-label { font-size: 12px; font-weight: 500; letter-spacing: 0.35px; text-transform: uppercase; color: var(--color-text-primary); }
+    .stat-value { font-size: 28px; font-weight: 600; }
+    .stat-sub { font-size: 14px; font-weight: 300; color: var(--color-text-primary); }
   </style>
 </head>
-<body class="min-h-screen p-0 m-0 bg-bg text-hud-bright">
+<body class="min-h-screen p-0 m-0 bg-bg text-text-secondary">
 
   <script>function initSortable(table){if(!table)return;var container=table.closest('[id]');var cid=container?container.id:'';var ths=table.querySelectorAll('thead th');var tbody=table.querySelector('tbody');if(!tbody)return;ths.forEach(function(th,colIdx){if(th.dataset.nosort!==undefined)return;th.addEventListener('click',function(){var dir=th.classList.contains('sort-asc')?'desc':'asc';ths.forEach(function(h){h.classList.remove('sort-asc','sort-desc')});th.classList.add('sort-'+dir);if(cid)window._sortState[cid]={col:colIdx,dir:dir};doSort(tbody,ths,colIdx,dir)})});var saved=cid&&window._sortState[cid];if(saved&&ths[saved.col]){ths[saved.col].classList.add('sort-'+saved.dir);doSort(tbody,ths,saved.col,saved.dir)}}
 function doSort(tbody,ths,colIdx,dir){var rows=Array.from(tbody.querySelectorAll('tr'));rows.sort(function(a,b){var va=a.children[colIdx].dataset.sort||a.children[colIdx].textContent.trim();var vb=b.children[colIdx].dataset.sort||b.children[colIdx].textContent.trim();var na=parseFloat(va),nb=parseFloat(vb);if(!isNaN(na)&&!isNaN(nb)){return dir==='asc'?na-nb:nb-na}return dir==='asc'?va.localeCompare(vb):vb.localeCompare(va)});rows.forEach(function(r){tbody.appendChild(r)})}
@@ -332,32 +380,31 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
   <header class="header-shell px-10 py-4 flex items-center justify-between sticky top-0 z-100">
     <div class="flex items-center gap-4">
       <div class="flex items-center gap-2">
-        <span class="w-2 h-2 bg-accent inline-block"></span>
-        <span class="text-[13px] tracking-[3px] text-accent uppercase font-semibold" style="font-family:'Share Tech Mono',monospace">UNSC-OGM</span>
+        <span class="w-2 h-2 bg-accent rounded-full inline-block"></span>
+        <span class="text-[14px] tracking-[0.35px] text-accent uppercase font-medium">FlowOps</span>
       </div>
-      <span class="text-dim text-base">|</span>
-      <h1 class="text-base font-bold tracking-wide uppercase" style="font-family:'Space Grotesk',sans-serif;color:var(--color-hud-bright)">Operations Terminal</h1>
+      <span class="text-border-subtle text-base">|</span>
+      <h1 class="text-base font-semibold text-text-secondary">Operations Terminal</h1>
     </div>
-    <div class="flex gap-5 items-center text-[13px] tracking-[1px] uppercase" style="font-family:'Share Tech Mono',monospace;color:var(--color-dim)">
-      <a href="/about" class="text-accent no-underline font-medium hover:underline" style="font-family:'Share Tech Mono',monospace">DOCS</a>
+    <div class="flex gap-5 items-center text-[14px] font-light text-text-primary">
+      <a href="/about" class="text-accent no-underline font-medium hover:underline">Docs</a>
       <span id="uptime">—</span>
       <span id="last-refresh">—</span>
     </div>
   </header>
 
   <nav class="nav-shell flex px-8">
-    <button class="nav-tab nav-active px-6 py-3 text-[13px] tracking-[2px] uppercase font-semibold cursor-pointer" style="font-family:'Share Tech Mono',monospace" data-tab="targeting" onclick="switchTab('targeting')">
+    <button class="nav-tab nav-active px-6 py-3 text-[14px] font-medium cursor-pointer" data-tab="targeting" onclick="switchTab('targeting')">
       <i class="ph ph-crosshair mr-1"></i>Targeting
     </button>
-    <button class="nav-tab px-6 py-3 text-[13px] tracking-[2px] uppercase font-semibold cursor-pointer" style="font-family:'Share Tech Mono',monospace" data-tab="leads" onclick="switchTab('leads')">
+    <button class="nav-tab px-6 py-3 text-[14px] font-medium cursor-pointer" data-tab="leads" onclick="switchTab('leads')">
       <i class="ph ph-address-book mr-1"></i>Leads
     </button>
-    <button class="nav-tab px-6 py-3 text-[13px] tracking-[2px] uppercase font-semibold cursor-pointer" style="font-family:'Share Tech Mono',monospace" data-tab="sales" onclick="switchTab('sales')">
+    <button class="nav-tab px-6 py-3 text-[14px] font-medium cursor-pointer" data-tab="sales" onclick="switchTab('sales')">
       <i class="ph ph-currency-dollar mr-1"></i>Sales
     </button>
   </nav>
 
-  <!-- GLOBAL PIPELINE PROGRESS -->
   <div class="global-progress px-8 py-2">
     <div class="flex items-center" id="global-progress-bar"></div>
   </div>
@@ -372,12 +419,11 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
 
     <div id="view-sales" class="view flex flex-col gap-5"></div>
 
-    <!-- PIPELINE (Sales) -->
     <div id="view-pipeline" class="view flex flex-col gap-5" style="display:none">
       <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4" id="kpi-row"></div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-funnel mr-1.5"></i>Pipeline</h2>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-funnel mr-1.5"></i>Pipeline</h2>
         </div>
         <div class="px-5 pt-4">
           <div class="pipeline-bar" id="pipeline-bar"></div>
@@ -385,104 +431,101 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         </div>
         <div id="pipeline-steps" class="step-flow"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-columns mr-1.5"></i>Stages</h2>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-columns mr-1.5"></i>Stages</h2>
         </div>
-        <div class="flex gap-0 overflow-x-auto" id="kanban-board"></div>
+        <div class="flex gap-4 p-4 overflow-x-auto" id="kanban-board"></div>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="hud-panel overflow-hidden">
-          <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-            <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-queue mr-1.5"></i>Jobs</h2>
-            <span class="text-[13px] text-dim" id="job-count">—</span>
+        <div class="glass-card overflow-hidden">
+          <div class="panel-header flex items-center justify-between">
+            <h2 class="panel-title"><i class="ph ph-queue mr-1.5"></i>Jobs</h2>
+            <span class="text-[14px] text-dim" id="job-count">—</span>
           </div>
           <div class="overflow-y-auto max-h-[360px]" id="jobs-list"></div>
         </div>
-        <div class="hud-panel overflow-hidden">
-          <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-            <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-buildings mr-1.5"></i>Clients</h2>
-            <span class="text-[13px] text-dim" id="client-count">—</span>
+        <div class="glass-card overflow-hidden">
+          <div class="panel-header flex items-center justify-between">
+            <h2 class="panel-title"><i class="ph ph-buildings mr-1.5"></i>Clients</h2>
+            <span class="text-[14px] text-dim" id="client-count">—</span>
           </div>
           <div class="overflow-y-auto max-h-[360px]" id="clients-list"></div>
         </div>
       </div>
       <div class="flex gap-2 flex-wrap">
-        <button class="btn btn-primary px-6 py-3 border cursor-pointer text-base font-medium flex items-center gap-1.5" onclick="triggerJob('lead_gen')" id="btn-lead-gen">
+        <button class="btn btn-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5" onclick="triggerJob('lead_gen')" id="btn-lead-gen">
           <span class="spinner"></span><i class="ph ph-spider-web"></i> Scrape Leads
         </button>
-        <button class="btn bg-surface border-border text-[#c8cdc9] px-6 py-3 border cursor-pointer text-base font-medium flex items-center gap-1.5 hover:border-accent hover:bg-accent-glow" onclick="triggerJob('churn_check')" id="btn-churn-check">
+        <button class="btn bg-white border border-border-subtle text-text-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5 hover:border-accent" onclick="triggerJob('churn_check')" id="btn-churn-check">
           <span class="spinner"></span><i class="ph ph-user-minus"></i> Churn Check
         </button>
-        <button class="btn bg-surface border-border text-[#c8cdc9] px-6 py-3 border cursor-pointer text-base font-medium flex items-center gap-1.5 hover:border-accent hover:bg-accent-glow" onclick="triggerJob('monthly_report')" id="btn-monthly-report">
+        <button class="btn bg-white border border-border-subtle text-text-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5 hover:border-accent" onclick="triggerJob('monthly_report')" id="btn-monthly-report">
           <span class="spinner"></span><i class="ph ph-chart-bar"></i> Monthly Report
         </button>
       </div>
     </div>
 
-    <!-- ACTIVITY (Sales) -->
     <div id="view-activity" class="view flex flex-col gap-5" style="display:none">
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-timeline mr-1.5"></i>Events</h2>
-          <span class="text-[13px] text-dim" id="event-count">—</span>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-timeline mr-1.5"></i>Events</h2>
+          <span class="text-[14px] text-dim" id="event-count">—</span>
         </div>
         <div class="overflow-y-auto max-h-[600px]" id="events-list"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-shield-check mr-1.5"></i>Policy Checks</h2>
-          <span class="text-[13px] text-dim" id="policy-count">—</span>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-shield-check mr-1.5"></i>Policy Checks</h2>
+          <span class="text-[14px] text-dim" id="policy-count">—</span>
         </div>
         <div class="overflow-y-auto max-h-[400px]" id="policy-list"></div>
       </div>
     </div>
 
-    <!-- TARGETING: Niches sub-view -->
     <div id="view-niches" class="view flex flex-col gap-5" style="display:none">
       <div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4" id="niche-stats-row"></div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-map-pin mr-1.5"></i>Niche + City Pairs</h2>
-          <span class="text-[13px] text-dim" id="niche-pair-count">—</span>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-map-pin mr-1.5"></i>Niche + City Pairs</h2>
+          <span class="text-[14px] text-dim" id="niche-pair-count">—</span>
         </div>
-        <div class="flex gap-2 px-6 py-4 border-b border-border flex-wrap items-center" style="background:rgba(255,255,255,0.01)">
-          <label class="text-[13px] text-dim">Status</label>
+        <div class="flex gap-2 px-6 py-4 border-b border-border-subtle flex-wrap items-center" style="background:rgba(255,255,255,0.5)">
+          <label class="text-[14px] text-dim font-light">Status</label>
           <select id="nf-status" onchange="refreshNichePairs()">
             <option value="">All</option><option value="candidate">Candidate</option><option value="scored">Scored</option><option value="validated">Validated</option><option value="approved">Approved</option><option value="parked">Parked</option><option value="dropped">Dropped</option>
           </select>
-          <label class="text-[13px] text-dim">Niche</label>
+          <label class="text-[14px] text-dim font-light">Niche</label>
           <input id="nf-niche" type="text" placeholder="Filter..." oninput="debounceNiches()" class="min-w-[140px]">
-          <label class="text-[13px] text-dim">City</label>
+          <label class="text-[14px] text-dim font-light">City</label>
           <input id="nf-city" type="text" placeholder="Filter..." oninput="debounceNiches()" class="min-w-[140px]">
-          <button onclick="clearNicheFilters()" class="ml-auto text-base py-1 px-2.5 bg-surface border border-border text-[#c8cdc9] cursor-pointer hover:border-accent">
+          <button onclick="clearNicheFilters()" class="btn text-[14px] py-1 px-2.5 bg-white border border-border-subtle text-text-primary cursor-pointer hover:border-accent">
             <i class="ph ph-x"></i> Clear
           </button>
         </div>
         <div class="overflow-y-auto max-h-[600px]" id="niche-pairs-list"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-trophy mr-1.5"></i>Top Scoring Pairs</h2>
+      <div class="glass-card">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="ph ph-trophy mr-1.5"></i>Top Scoring Pairs</h2>
         </div>
         <div class="overflow-y-auto max-h-[400px]" id="niche-top-pairs"></div>
       </div>
     </div>
 
-    <!-- TARGETING: Discovery sub-view -->
     <div id="view-discovery" class="view flex flex-col gap-5" style="display:none">
       <div class="flex gap-2 flex-wrap">
-        <button onclick="triggerDiscovery()" id="btn-trigger-discovery" class="btn btn-primary px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5">
+        <button onclick="triggerDiscovery()" id="btn-trigger-discovery" class="btn btn-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5">
           <span class="spinner"></span><i class="ph ph-magnifying-glass"></i> Discover Niches
         </button>
-        <button onclick="refreshDiscoveryView()" class="btn bg-surface border border-border text-[#c8cdc9] px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5 hover:border-accent hover:bg-accent-glow">
+        <button onclick="refreshDiscoveryView()" class="btn bg-white border border-border-subtle text-text-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5 hover:border-accent">
           <span class="spinner"></span><i class="ph ph-arrows-clockwise"></i> Refresh
         </button>
       </div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4" id="discovery-stats-row"></div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-funnel mr-1.5"></i>Discovery Funnel</h2>
+      <div class="glass-card">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="ph ph-funnel mr-1.5"></i>Discovery Funnel</h2>
         </div>
         <div class="px-5 pt-4">
           <div class="pipeline-bar" id="discovery-funnel-bar"></div>
@@ -490,159 +533,158 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         </div>
         <div id="discovery-steps" class="step-flow"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-clock-counter-clockwise mr-1.5"></i>Recent Runs</h2>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-clock-counter-clockwise mr-1.5"></i>Recent Runs</h2>
         </div>
         <div class="overflow-y-auto max-h-[300px]" id="discovery-jobs-list"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2 collapsible-header collapsed" data-collapse="discovery-config-body" onclick="toggleCollapsible('discovery-config-body')">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-sliders mr-1.5"></i>Discovery Settings</h2>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between collapsible-header collapsed" data-collapse="discovery-config-body" onclick="toggleCollapsible('discovery-config-body')">
+          <h2 class="panel-title"><i class="ph ph-sliders mr-1.5"></i>Discovery Settings</h2>
           <div class="flex gap-2" onclick="event.stopPropagation()">
-            <button onclick="loadDiscoveryConfig()" class="text-[13px] py-1 px-3 bg-surface border border-border text-[#c8cdc9] cursor-pointer hover:border-accent">Reset</button>
-            <button onclick="saveDiscoveryConfig()" id="btn-discovery-save" class="text-[13px] py-1 px-3 btn-primary cursor-pointer">Save</button>
+            <button onclick="loadDiscoveryConfig()" class="btn text-[14px] py-1 px-3 bg-white border border-border-subtle text-text-primary cursor-pointer hover:border-accent">Reset</button>
+            <button onclick="saveDiscoveryConfig()" id="btn-discovery-save" class="btn btn-primary text-[14px] py-1 px-3 cursor-pointer">Save</button>
           </div>
         </div>
         <div id="discovery-config-body" class="collapsible-body collapsed">
           <div class="grid grid-cols-2 gap-6 p-5">
             <div class="flex items-center gap-2">
               <input type="checkbox" id="dc-enabled">
-              <label for="dc-enabled" class="text-base text-dim">Enabled</label>
+              <label for="dc-enabled" class="text-base text-dim font-light">Enabled</label>
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] text-dim">Batch size</label>
+              <label class="text-[14px] text-dim font-light">Batch size</label>
               <input id="dc-batch-size" type="number" min="1" max="100" placeholder="20">
             </div>
             <div class="flex flex-col gap-1.5">
-              <label class="text-[13px] text-dim">Interval (hours)</label>
+              <label class="text-[14px] text-dim font-light">Interval (hours)</label>
               <input id="dc-interval" type="number" min="1" max="168" placeholder="6">
             </div>
             <div class="col-span-2 flex flex-col gap-1.5">
-              <label class="text-[13px] text-dim">Priority cities (one per line: "City, ST")</label>
+              <label class="text-[14px] text-dim font-light">Priority cities (one per line: "City, ST")</label>
               <textarea id="dc-priority-cities" rows="3"></textarea>
             </div>
             <div class="col-span-2 flex flex-col gap-1.5">
-              <label class="text-[13px] text-dim">Excluded niches (one per line)</label>
+              <label class="text-[14px] text-dim font-light">Excluded niches (one per line)</label>
               <textarea id="dc-exclude-niches" rows="3"></textarea>
             </div>
           </div>
         </div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 border-b border-border bg-surface-2 collapsible-header collapsed" data-collapse="add-pair-body" onclick="toggleCollapsible('add-pair-body')">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-plus-circle mr-1.5"></i>Manually Add a Pair</h2>
+      <div class="glass-card">
+        <div class="panel-header collapsible-header collapsed" data-collapse="add-pair-body" onclick="toggleCollapsible('add-pair-body')">
+          <h2 class="panel-title"><i class="ph ph-plus-circle mr-1.5"></i>Manually Add a Pair</h2>
         </div>
         <div id="add-pair-body" class="collapsible-body collapsed">
           <div class="grid grid-cols-2 gap-6 p-5">
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Niche</label><input id="np-niche" type="text" placeholder="e.g. pool services"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">City</label><input id="np-city" type="text" placeholder="e.g. Tampa"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">State</label><input id="np-state" type="text" placeholder="FL" maxlength="2" class="uppercase"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Businesses on Maps</label><input id="np-maps" type="number" min="0" placeholder="Count"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Avg reviews / 6mo</label><input id="np-velocity" type="number" min="0" placeholder="0"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Google Ads count</label><input id="np-ads" type="number" min="0" placeholder="0"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Agency pages</label><input id="np-agency" type="number" min="0" placeholder="0"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Weak site %</label><input id="np-weak" type="number" min="0" max="100" placeholder="0–100"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Contactable %</label><input id="np-contact" type="number" min="0" max="100" placeholder="0–100"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Economy</label><select id="np-econ"><option value="growth">Growing</option><option value="flat" selected>Flat</option><option value="shrinking">Shrinking</option></select></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Revenue potential</label><select id="np-revenue"><option value="high">High</option><option value="moderate" selected>Moderate</option><option value="low">Low</option><option value="very_low">Very low</option></select></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Notes</label><input id="np-notes" type="text" placeholder="Optional"></div>
-            <div class="self-end"><button onclick="addNichePair()" id="btn-add-pair" class="btn btn-primary px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5"><span class="spinner"></span><i class="ph ph-plus"></i> Add & Score</button></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Niche</label><input id="np-niche" type="text" placeholder="e.g. pool services"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">City</label><input id="np-city" type="text" placeholder="e.g. Tampa"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">State</label><input id="np-state" type="text" placeholder="FL" maxlength="2" class="uppercase"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Businesses on Maps</label><input id="np-maps" type="number" min="0" placeholder="Count"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Avg reviews / 6mo</label><input id="np-velocity" type="number" min="0" placeholder="0"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Google Ads count</label><input id="np-ads" type="number" min="0" placeholder="0"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Agency pages</label><input id="np-agency" type="number" min="0" placeholder="0"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Weak site %</label><input id="np-weak" type="number" min="0" max="100" placeholder="0–100"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Contactable %</label><input id="np-contact" type="number" min="0" max="100" placeholder="0–100"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Economy</label><select id="np-econ"><option value="growth">Growing</option><option value="flat" selected>Flat</option><option value="shrinking">Shrinking</option></select></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Revenue potential</label><select id="np-revenue"><option value="high">High</option><option value="moderate" selected>Moderate</option><option value="low">Low</option><option value="very_low">Very low</option></select></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Notes</label><input id="np-notes" type="text" placeholder="Optional"></div>
+            <div class="self-end"><button onclick="addNichePair()" id="btn-add-pair" class="btn btn-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5"><span class="spinner"></span><i class="ph ph-plus"></i> Add & Score</button></div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- LEADS: Scraper sub-view -->
     <div id="view-scraper" class="view flex flex-col gap-5" style="display:none">
       <div class="flex gap-2 flex-wrap items-center">
-        <button onclick="runScraper()" id="btn-run-scraper" class="btn btn-primary px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5">
+        <button onclick="runScraper()" id="btn-run-scraper" class="btn btn-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5">
           <span class="spinner"></span><i class="ph ph-spider-web"></i> Scrape Now
         </button>
-        <button onclick="runEnrich()" id="btn-enrich" class="btn bg-surface border border-good text-[#c8cdc9] px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5 hover:border-accent hover:bg-accent-glow">
+        <button onclick="runEnrich()" id="btn-enrich" class="btn bg-white border border-good text-text-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5 hover:border-accent">
           <span class="spinner"></span><i class="ph ph-at"></i> Find Emails
         </button>
-        <button onclick="runValidate()" id="btn-validate" class="btn bg-surface border border-border text-[#c8cdc9] px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5 hover:border-accent hover:bg-accent-glow">
+        <button onclick="runValidate()" id="btn-validate" class="btn bg-white border border-border-subtle text-text-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5 hover:border-accent">
           <span class="spinner"></span><i class="ph ph-check-circle"></i> Validate Emails
         </button>
-        <button onclick="refreshScraperView()" class="btn bg-surface border border-border text-[#c8cdc9] px-6 py-3 cursor-pointer text-base font-medium flex items-center gap-1.5 hover:border-accent hover:bg-accent-glow">
+        <button onclick="refreshScraperView()" class="btn bg-white border border-border-subtle text-text-primary px-6 py-3 cursor-pointer font-medium flex items-center gap-1.5 hover:border-accent">
           <span class="spinner"></span><i class="ph ph-arrows-clockwise"></i> Refresh
         </button>
-        <span id="scraper-status-text" class="text-base text-dim ml-2"></span>
+        <span id="scraper-status-text" class="text-base text-dim font-light ml-2"></span>
       </div>
       <div class="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-4" id="scraper-stats-row"></div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-list mr-1.5"></i>Leads</h2>
-          <span class="text-[13px] text-dim" id="scraper-lead-count">—</span>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-list mr-1.5"></i>Leads</h2>
+          <span class="text-[14px] text-dim font-light" id="scraper-lead-count">—</span>
         </div>
-        <div class="flex gap-2 px-6 py-4 border-b border-border flex-wrap items-center" style="background:rgba(255,255,255,0.01)">
-          <label class="text-[13px] text-dim">Status</label>
+        <div class="flex gap-2 px-6 py-4 border-b border-border-subtle flex-wrap items-center" style="background:rgba(255,255,255,0.5)">
+          <label class="text-[14px] text-dim font-light">Status</label>
           <select id="sf-status" onchange="refreshScraperResults()">
             <option value="">All</option><option value="new">New</option><option value="scored">Scored</option><option value="contacted">Contacted</option><option value="archived">Archived</option>
           </select>
-          <label class="text-[13px] text-dim">Priority</label>
+          <label class="text-[14px] text-dim font-light">Priority</label>
           <select id="sf-priority" onchange="refreshScraperResults()">
             <option value="">Any</option><option value="hot">Hot</option><option value="warm">Warm</option><option value="low">Low</option>
           </select>
-          <label class="text-[13px] text-dim">Email</label>
+          <label class="text-[14px] text-dim font-light">Email</label>
           <select id="sf-email" onchange="refreshScraperResults()">
             <option value="">Any</option><option value="true">Has email</option><option value="false">No email</option>
           </select>
-          <label class="text-[13px] text-dim">Contact</label>
+          <label class="text-[14px] text-dim font-light">Contact</label>
           <select id="sf-contact-mode" onchange="refreshScraperResults()">
             <option value="">Any</option><option value="email">Email-ready</option><option value="phone_only">Phone-only</option><option value="unreachable">No contact</option>
           </select>
-          <label class="text-[13px] text-dim">Email check</label>
+          <label class="text-[14px] text-dim font-light">Email check</label>
           <select id="sf-email-status" onchange="refreshScraperResults()">
             <option value="">Any</option><option value="valid">Valid</option><option value="risky">Risky</option><option value="invalid">Invalid</option><option value="pending">Pending</option>
           </select>
-          <label class="text-[13px] text-dim">City</label>
+          <label class="text-[14px] text-dim font-light">City</label>
           <input id="sf-city" type="text" placeholder="Filter..." oninput="debounceScraperResults()" class="min-w-[140px]">
-          <label class="text-[13px] text-dim">Name</label>
+          <label class="text-[14px] text-dim font-light">Name</label>
           <input id="sf-search" type="text" placeholder="Search..." oninput="debounceScraperResults()" class="min-w-[140px]">
-          <label class="text-[13px] text-dim">Website</label>
+          <label class="text-[14px] text-dim font-light">Website</label>
           <select id="sf-website" onchange="refreshScraperResults()">
             <option value="">Any</option><option value="true">Has website</option><option value="false">No website</option>
           </select>
-          <label class="text-[13px] text-dim">Phone</label>
+          <label class="text-[14px] text-dim font-light">Phone</label>
           <select id="sf-phone" onchange="refreshScraperResults()">
             <option value="">Any</option><option value="true">Has phone</option><option value="false">No phone</option>
           </select>
-          <button onclick="clearScraperFilters()" class="ml-auto text-base py-1 px-2.5 bg-surface border border-border text-[#c8cdc9] cursor-pointer hover:border-accent">
+          <button onclick="clearScraperFilters()" class="btn text-[14px] py-1 px-2.5 bg-white border border-border-subtle text-text-primary cursor-pointer hover:border-accent">
             <i class="ph ph-x"></i> Clear
           </button>
         </div>
         <div class="overflow-y-auto max-h-[500px]" id="scraper-results-list"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-clock-counter-clockwise mr-1.5"></i>Jobs</h2>
-          <span class="text-[13px] text-dim" id="scraper-job-count">—</span>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between">
+          <h2 class="panel-title"><i class="ph ph-clock-counter-clockwise mr-1.5"></i>Jobs</h2>
+          <span class="text-[14px] text-dim font-light" id="scraper-job-count">—</span>
         </div>
         <div class="overflow-y-auto max-h-[300px]" id="scraper-jobs-list"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 border-b border-border bg-surface-2">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-arrow-line-down mr-1.5"></i>Funnel</h2>
+      <div class="glass-card">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="ph ph-arrow-line-down mr-1.5"></i>Funnel</h2>
         </div>
         <div id="scraper-steps" class="step-flow"></div>
       </div>
-      <div class="hud-panel">
-        <div class="px-6 py-4 flex items-center justify-between border-b border-border bg-surface-2 collapsible-header collapsed" data-collapse="scraper-config-body" onclick="toggleCollapsible('scraper-config-body')">
-          <h2 class="text-[13px] font-bold uppercase tracking-[2px]" style="font-family:'Share Tech Mono',monospace;color:var(--color-accent-dim)"><i class="ph ph-sliders mr-1.5"></i>Scraper Settings</h2>
+      <div class="glass-card">
+        <div class="panel-header flex items-center justify-between collapsible-header collapsed" data-collapse="scraper-config-body" onclick="toggleCollapsible('scraper-config-body')">
+          <h2 class="panel-title"><i class="ph ph-sliders mr-1.5"></i>Scraper Settings</h2>
           <div class="flex gap-2" onclick="event.stopPropagation()">
-            <button onclick="loadScraperConfig()" class="text-[13px] py-1 px-3 bg-surface border border-border text-[#c8cdc9] cursor-pointer hover:border-accent">Reset</button>
-            <button onclick="saveScraperConfig()" id="btn-scraper-save" class="text-[13px] py-1 px-3 btn-primary cursor-pointer">Save</button>
+            <button onclick="loadScraperConfig()" class="btn text-[14px] py-1 px-3 bg-white border border-border-subtle text-text-primary cursor-pointer hover:border-accent">Reset</button>
+            <button onclick="saveScraperConfig()" id="btn-scraper-save" class="btn btn-primary text-[14px] py-1 px-3 cursor-pointer">Save</button>
           </div>
         </div>
         <div id="scraper-config-body" class="collapsible-body collapsed">
           <div class="grid grid-cols-2 gap-6 p-5">
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Niche</label><input id="sc-niche" type="text" placeholder="e.g. hvac, plumber"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Requests per minute</label><input id="sc-rpm" type="number" min="1" max="30" placeholder="8"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Max retries</label><input id="sc-retries" type="number" min="0" max="10" placeholder="3"></div>
-            <div class="flex flex-col gap-1.5"><label class="text-[13px] text-dim">Delay between requests (ms)</label><div class="flex gap-2 items-center"><input id="sc-delay-min" type="number" min="1000" placeholder="5000" class="w-24"><span class="text-dim">to</span><input id="sc-delay-max" type="number" min="1000" placeholder="12000" class="w-24"></div></div>
-            <div class="col-span-2 flex flex-col gap-1.5"><label class="text-[13px] text-dim">Cities (one per line: "City, ST")</label><textarea id="sc-cities" rows="4" placeholder="Austin, TX&#10;Denver, CO&#10;Portland, OR"></textarea></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Niche</label><input id="sc-niche" type="text" placeholder="e.g. hvac, plumber"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Requests per minute</label><input id="sc-rpm" type="number" min="1" max="30" placeholder="8"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Max retries</label><input id="sc-retries" type="number" min="0" max="10" placeholder="3"></div>
+            <div class="flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Delay between requests (ms)</label><div class="flex gap-2 items-center"><input id="sc-delay-min" type="number" min="1000" placeholder="5000" class="w-24"><span class="text-dim font-light">to</span><input id="sc-delay-max" type="number" min="1000" placeholder="12000" class="w-24"></div></div>
+            <div class="col-span-2 flex flex-col gap-1.5"><label class="text-[14px] text-dim font-light">Cities (one per line: "City, ST")</label><textarea id="sc-cities" rows="4" placeholder="Austin, TX&#10;Denver, CO&#10;Portland, OR"></textarea></div>
           </div>
         </div>
       </div>
@@ -662,15 +704,15 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
     window._sortState = {};
 
     const PIPELINE_STAGES = [
-      { key: 'new', label: 'NEW', color: '#74b9ff', icon: 'ph-dots-three' },
-      { key: 'scored', label: 'SCORED', color: '#818cf8', icon: 'ph-star' },
-      { key: 'contacted', label: 'CONTACTED', color: '#f0a64b', icon: 'ph-envelope' },
-      { key: 'replied_interested', label: 'INTERESTED', color: '#34d399', icon: 'ph-thumbs-up' },
-      { key: 'replied_objection', label: 'OBJECTION', color: '#fb923c', icon: 'ph-question' },
-      { key: 'demo_sent', label: 'DEMO', color: '#38bdf8', icon: 'ph-monitor' },
-      { key: 'paid', label: 'PAID', color: '#22c55e', icon: 'ph-check-circle' },
-      { key: 'lost', label: 'LOST', color: '#d95c4a', icon: 'ph-x-circle' },
-      { key: 'archived', label: 'ARCHIVED', color: '#5a6168', icon: 'ph-archive' },
+      { key: 'new', label: 'NEW', color: '#0EA5E9', icon: 'ph-dots-three' },
+      { key: 'scored', label: 'SCORED', color: '#6366F1', icon: 'ph-star' },
+      { key: 'contacted', label: 'CONTACTED', color: '#D97706', icon: 'ph-envelope' },
+      { key: 'replied_interested', label: 'INTERESTED', color: '#059669', icon: 'ph-thumbs-up' },
+      { key: 'replied_objection', label: 'OBJECTION', color: '#EA580C', icon: 'ph-question' },
+      { key: 'demo_sent', label: 'DEMO', color: '#0284C7', icon: 'ph-monitor' },
+      { key: 'paid', label: 'PAID', color: '#059669', icon: 'ph-check-circle' },
+      { key: 'lost', label: 'LOST', color: '#DC2626', icon: 'ph-x-circle' },
+      { key: 'archived', label: 'ARCHIVED', color: '#6B7280', icon: 'ph-archive' },
     ];
 
     const PIPELINE_COLORS = {};
@@ -687,9 +729,9 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         var convRate = '';
         if (i > 0 && steps[i - 1].count > 0) {
           var rate = ((s.count / steps[i - 1].count) * 100).toFixed(1);
-          convRate = '<span class="step-cell-rate" style="color:' + (parseFloat(rate) >= 30 ? 'var(--color-good)' : parseFloat(rate) >= 10 ? 'var(--color-warn)' : 'var(--color-dim)') + '">' + rate + '%</span>';
+          convRate = '<span class="step-cell-rate" style="color:' + (parseFloat(rate) >= 30 ? '#059669' : parseFloat(rate) >= 10 ? '#D97706' : '#6B7280') + '">' + rate + '%</span>';
         } else if (i > 0) {
-          convRate = '<span class="step-cell-rate" style="color:var(--color-dim)">—</span>';
+          convRate = '<span class="step-cell-rate" style="color:#6B7280">\u2014</span>';
         }
         html += '<div class="step-row">' +
           '<div class="step-cell" style="border-left:3px solid ' + s.color + '">' +
@@ -718,7 +760,7 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
     });
 
     function ago(iso) {
-      if (!iso) return '—';
+      if (!iso) return '\u2014';
       const diff = Date.now() - new Date(iso).getTime();
       if (diff < 60000) return Math.floor(diff / 1000) + 's ago';
       if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
@@ -747,7 +789,6 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       setTimeout(function() { t.className = 'toast'; }, 3000);
     }
 
-    // Tab-to-subview mapping
     var TAB_VIEWS = {
       targeting: ['view-targeting', 'view-discovery', 'view-niches'],
       leads: ['view-leads', 'view-scraper'],
@@ -757,25 +798,22 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
     function switchTab(tab) {
       document.querySelectorAll('.nav-tab').forEach(function(el) {
         el.style.borderBottomColor = 'transparent';
-        el.style.color = 'var(--color-dim)';
+        el.style.color = '#6B7280';
         el.classList.remove('nav-active');
       });
-      // Hide all views
       document.querySelectorAll('.view').forEach(function(el) {
         el.classList.remove('active');
         el.style.display = '';
       });
       var activeTab = document.querySelector('.nav-tab[data-tab="' + tab + '"]');
-      activeTab.style.borderBottomColor = 'var(--color-accent)';
-      activeTab.style.color = 'var(--color-accent)';
+      activeTab.style.borderBottomColor = '#111827';
+      activeTab.style.color = '#111827';
       activeTab.classList.add('nav-active');
-      // Show all sub-views for this tab
       var views = TAB_VIEWS[tab] || [];
       views.forEach(function(id) {
         var el = document.getElementById(id);
         if (el) { el.classList.add('active'); el.style.display = ''; }
       });
-      // Refresh data
       if (tab === 'targeting') { refreshDiscoveryView(); refreshNichesView(); }
       if (tab === 'leads') { refreshScraperView(); loadActiveSource(); }
       if (tab === 'sales') { refresh(); refreshActivity(); }
@@ -787,7 +825,7 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         var pairs = r.data.docs || [];
         var el = document.getElementById('active-source-text');
         if (pairs.length === 0) {
-          el.innerHTML = 'No approved targets yet — <a href="#" onclick="switchTab(\'targeting\');return false" style="color:var(--color-accent);text-decoration:underline">go to Targeting</a> to approve niche-city pairs';
+          el.innerHTML = 'No approved targets yet \u2014 <a href="#" onclick="switchTab(\'targeting\');return false" style="color:#111827;text-decoration:underline">go to Targeting</a> to approve niche-city pairs';
         } else {
           el.textContent = 'Active targets: ' + pairs.map(function(p) { return p.niche + ' in ' + p.city + ', ' + p.state; }).join(' \u2022 ');
         }
@@ -843,13 +881,13 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
 
     function renderGlobalProgress(statusCounts, totalLeads) {
       var allSteps = [
-        { label: 'Discovered', key: '_disc', color: '#74b9ff' },
-        { label: 'Scraped', key: '_scraped', color: '#a78bfa' },
-        { label: 'Emails found', key: '_enriched', color: '#818cf8' },
-        { label: 'Ready to email', key: '_outreach', color: '#22c55e' },
-        { label: 'Contacted', key: 'contacted', color: '#f0a64b' },
-        { label: 'Interested', key: 'replied_interested', color: '#34d399' },
-        { label: 'Paid', key: 'paid', color: '#22c55e' }
+        { label: 'Discovered', key: '_disc', color: '#0EA5E9' },
+        { label: 'Scraped', key: '_scraped', color: '#6366F1' },
+        { label: 'Emails found', key: '_enriched', color: '#818CF8' },
+        { label: 'Ready to email', key: '_outreach', color: '#059669' },
+        { label: 'Contacted', key: 'contacted', color: '#D97706' },
+        { label: 'Interested', key: 'replied_interested', color: '#059669' },
+        { label: 'Paid', key: 'paid', color: '#059669' }
       ];
       var counts = {};
       allSteps.forEach(function(s) { counts[s.key] = statusCounts[s.key] || 0; });
@@ -875,7 +913,6 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       document.getElementById('global-progress-bar').innerHTML = html;
     }
 
-    // Async fetch for global progress extras
     async function updateGlobalProgressExtras() {
       try {
         var results = await Promise.all([
@@ -907,27 +944,27 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       document.getElementById('kpi-row').innerHTML =
         '<div class="kpi-card">' +
           '<div class="kpi-label">Reply Rate</div>' +
-          '<div class="kpi-value" style="color:' + (replyRate === '\u2014' ? 'var(--color-dim)' : parseFloat(replyRate) >= 5 ? 'var(--color-good)' : 'var(--color-warn)') + '">' + replyRate + (replyRate !== '\u2014' ? '%' : '') + '</div>' +
+          '<div class="kpi-value" style="color:' + (replyRate === '\u2014' ? '#6B7280' : parseFloat(replyRate) >= 5 ? '#059669' : '#D97706') + '">' + replyRate + (replyRate !== '\u2014' ? '%' : '') + '</div>' +
           '<div class="kpi-sub">' + replied + ' replies / ' + contacted + ' contacted</div>' +
         '</div>' +
         '<div class="kpi-card">' +
           '<div class="kpi-label">Demo \u2192 Close Rate</div>' +
-          '<div class="kpi-value" style="color:' + (demoCloseRate === '\u2014' ? 'var(--color-dim)' : parseFloat(demoCloseRate) >= 30 ? 'var(--color-good)' : 'var(--color-warn)') + '">' + demoCloseRate + (demoCloseRate !== '\u2014' ? '%' : '') + '</div>' +
+          '<div class="kpi-value" style="color:' + (demoCloseRate === '\u2014' ? '#6B7280' : parseFloat(demoCloseRate) >= 30 ? '#059669' : '#D97706') + '">' + demoCloseRate + (demoCloseRate !== '\u2014' ? '%' : '') + '</div>' +
           '<div class="kpi-sub">' + paid + ' paid from ' + demosSent + ' demos</div>' +
         '</div>' +
         '<div class="kpi-card">' +
           '<div class="kpi-label">Active Clients</div>' +
-          '<div class="kpi-value" style="color:var(--color-good)">' + activeClients + '</div>' +
+          '<div class="kpi-value" style="color:#059669">' + activeClients + '</div>' +
           '<div class="kpi-sub">' + clients.length + ' total client records</div>' +
         '</div>' +
         '<div class="kpi-card">' +
           '<div class="kpi-label">Total Leads</div>' +
-          '<div class="kpi-value" style="color:var(--color-info)">' + totalLeads + '</div>' +
+          '<div class="kpi-value" style="color:#0EA5E9">' + totalLeads + '</div>' +
           '<div class="kpi-sub">' + (statusCounts.new || 0) + ' new, ' + (statusCounts.scored || 0) + ' scored</div>' +
         '</div>' +
         '<div class="kpi-card">' +
           '<div class="kpi-label">Queue Health</div>' +
-          '<div class="kpi-value" style="color:var(--color-warn)">' + (jobStatusCounts.queued || 0) + '</div>' +
+          '<div class="kpi-value" style="color:#D97706">' + (jobStatusCounts.queued || 0) + '</div>' +
           '<div class="kpi-sub">' + queueHealth + '</div>' +
         '</div>';
     }
@@ -941,10 +978,10 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       PIPELINE_STAGES.forEach(function(stage) {
         var c = statusCounts[stage.key] || 0;
         if (c > 0) {
-          barHtml += '<div style="width:' + ((c / total) * 100) + '%;background:' + stage.color + '" title="' + stage.label + ': ' + c + '"></div>';
+          barHtml += '<div style="width:' + ((c / total) * 100) + '%;background:' + stage.color + ';border-radius:9999px" title="' + stage.label + ': ' + c + '"></div>';
         }
-        legendHtml += '<span class="text-[11px] text-dim flex items-center gap-1" style="font-family:Share Tech Mono,monospace">' +
-          '<span class="w-2 h-2 inline-block" style="background:' + stage.color + '"></span>' +
+        legendHtml += '<span class="text-[14px] text-dim flex items-center gap-1 font-light">' +
+          '<span class="w-2 h-2 inline-block rounded-full" style="background:' + stage.color + '"></span>' +
           stage.label + ' (' + c + ')</span>';
       });
       bar.innerHTML = barHtml;
@@ -971,27 +1008,27 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       PIPELINE_STAGES.forEach(function(stage) {
         var leads = buckets[stage.key] || [];
         html += '<div class="kanban-col">' +
-          '<div class="kanban-col-header" style="border-left:3px solid ' + stage.color + '">' +
+          '<div class="kanban-col-header" style="border-left:3px solid ' + stage.color + ';border-radius:28px 28px 0 0">' +
             '<span style="color:' + stage.color + '"><i class="ph ' + stage.icon + ' mr-1"></i>' + stage.label + '</span>' +
             '<span class="text-dim">' + leads.length + '</span>' +
           '</div>' +
           '<div class="kanban-col-body">';
 
         if (leads.length === 0) {
-          html += '<div class="py-6 px-4 text-center text-dim text-[12px]">Empty</div>';
+          html += '<div class="py-6 px-4 text-center text-dim text-[14px] font-light">Empty</div>';
         } else {
           leads.slice(0, 15).forEach(function(l) {
             var name = l.businessName || l.business_name || '\u2014';
             var meta = (l.niche || '') + ' \u00b7 ' + (l.city || '');
             var tier = l.priorityTier || l.priority_tier;
-            var tierDot = tier ? '<span class="priority-dot priority-dot-' + tier + '" style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:middle;border:1px solid rgba(0,0,0,0.5);background:var(--color-' + (tier === 'hot' ? 'bad' : tier === 'warm' ? 'warn' : 'dim') + ')"></span>' : '';
+            var tierDot = tier ? '<span style="display:inline-block;width:6px;height:6px;margin-right:4px;vertical-align:middle;border-radius:9999px;background:' + (tier === 'hot' ? '#DC2626' : tier === 'warm' ? '#D97706' : '#6B7280') + '"></span>' : '';
             html += '<div class="kanban-card">' +
               '<div class="card-name">' + tierDot + name + '</div>' +
               '<div class="card-meta">' + meta + '</div>' +
             '</div>';
           });
           if (leads.length > 15) {
-            html += '<div class="py-3 px-4 text-center text-dim text-[11px]">+' + (leads.length - 15) + ' more</div>';
+            html += '<div class="py-3 px-4 text-center text-dim text-[14px] font-light">+' + (leads.length - 15) + ' more</div>';
           }
         }
         html += '</div></div>';
@@ -1004,13 +1041,13 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       document.getElementById('job-count').textContent = (totalDocs || jobs.length) + ' total';
       var list = document.getElementById('jobs-list');
       if (jobs.length === 0) {
-        list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No jobs yet</div>';
+        list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No jobs yet</div>';
       } else {
         list.innerHTML = jobs.slice(0, 30).map(function(j) {
-          return '<div class="flex items-center px-6 py-3 border-b border-border text-[13px] gap-3 hover:bg-accent-glow">' +
+          return '<div class="flex items-center px-6 py-3 border-b border-border-subtle text-[14px] gap-3 hover:bg-surface-2 transition-colors duration-150">' +
             '<span class="flex-1 font-medium">' + (j.jobType || j.job_type || '\u2014').replace(/_/g, ' ') + '</span>' +
             badge(j.status) +
-            '<span class="text-dim text-[13px] min-w-[70px] text-right">' + ago(j.updatedAt || j.updated_at) + '</span>' +
+            '<span class="text-dim text-[14px] font-light min-w-[70px] text-right">' + ago(j.updatedAt || j.updated_at) + '</span>' +
           '</div>';
         }).join('');
       }
@@ -1020,14 +1057,14 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       document.getElementById('client-count').textContent = (totalDocs || clients.length) + ' total';
       var list = document.getElementById('clients-list');
       if (clients.length === 0) {
-        list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No clients yet</div>';
+        list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No clients yet</div>';
       } else {
         list.innerHTML = clients.slice(0, 20).map(function(c) {
-          return '<div class="flex items-center px-6 py-3 border-b border-border text-[13px] gap-3 hover:bg-accent-glow">' +
+          return '<div class="flex items-center px-6 py-3 border-b border-border-subtle text-[14px] gap-3 hover:bg-surface-2 transition-colors duration-150">' +
             '<span class="flex-1 font-medium truncate">' + (c.businessName || c.business_name || '\u2014') + '</span>' +
-            '<span class="text-dim text-[13px]">' + (c.plan || '\u2014') + '</span>' +
+            '<span class="text-dim text-[14px] font-light">' + (c.plan || '\u2014') + '</span>' +
             badge(c.status) +
-            '<span class="text-dim text-[13px] min-w-[70px] text-right">' + ago(c.createdAt || c.created_at) + '</span>' +
+            '<span class="text-dim text-[14px] font-light min-w-[70px] text-right">' + ago(c.createdAt || c.created_at) + '</span>' +
           '</div>';
         }).join('');
       }
@@ -1046,7 +1083,7 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         document.getElementById('event-count').textContent = events.length + ' events';
         var eventsList = document.getElementById('events-list');
         if (events.length === 0) {
-          eventsList.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No pipeline events yet</div>';
+          eventsList.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No pipeline events yet</div>';
         } else {
           eventsList.innerHTML = events.map(function(e) {
             var from = e.fromStatus || e.from_status || '?';
@@ -1054,9 +1091,9 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
             var by = e.triggeredBy || e.triggered_by || 'system';
             return '<div class="activity-item">' +
               '<div class="flex items-center gap-3">' +
-                '<span class="text-dim text-[12px] min-w-[70px]">' + ago(e.createdAt || e.created_at) + '</span>' +
+                '<span class="text-dim text-[14px] font-light min-w-[70px]">' + ago(e.createdAt || e.created_at) + '</span>' +
                 badge(from) + '<span class="text-dim">\u2192</span>' + badge(to) +
-                '<span class="text-dim text-[11px] ml-auto">' + by + '</span>' +
+                '<span class="text-dim text-[14px] font-light ml-auto">' + by + '</span>' +
               '</div>' +
             '</div>';
           }).join('');
@@ -1065,17 +1102,17 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         document.getElementById('policy-count').textContent = policies.length + ' checks';
         var policyList = document.getElementById('policy-list');
         if (policies.length === 0) {
-          policyList.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No policy checks yet</div>';
+          policyList.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No policy checks yet</div>';
         } else {
           policyList.innerHTML = policies.map(function(p) {
             var result = p.result || 'unknown';
-            var resultColor = result === 'pass' ? 'var(--color-good)' : result === 'blocked' ? 'var(--color-bad)' : 'var(--color-warn)';
+            var resultColor = result === 'pass' ? '#059669' : result === 'blocked' ? '#DC2626' : '#D97706';
             return '<div class="activity-item">' +
               '<div class="flex items-center gap-3">' +
-                '<span class="text-dim text-[12px] min-w-[70px]">' + ago(p.createdAt || p.created_at) + '</span>' +
-                '<span style="color:' + resultColor + ';font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:1px">' + result + '</span>' +
-                '<span class="text-dim text-[11px]">' + (p.ruleName || p.rule_name || '\u2014') + '</span>' +
-                '<span class="text-dim text-[11px] ml-auto">' + (p.actionType || p.action_type || '') + '</span>' +
+                '<span class="text-dim text-[14px] font-light min-w-[70px]">' + ago(p.createdAt || p.created_at) + '</span>' +
+                '<span style="color:' + resultColor + ';font-weight:500;text-transform:uppercase;font-size:12px;letter-spacing:0.35px">' + result + '</span>' +
+                '<span class="text-dim text-[14px] font-light">' + (p.ruleName || p.rule_name || '\u2014') + '</span>' +
+                '<span class="text-dim text-[14px] font-light ml-auto">' + (p.actionType || p.action_type || '') + '</span>' +
               '</div>' +
             '</div>';
           }).join('');
@@ -1084,8 +1121,6 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         console.error('Activity load error:', err);
       }
     }
-
-    // ─── SCRAPER FUNCTIONS ──────────────────────────────────
 
     async function loadScraperConfig() {
       try {
@@ -1199,46 +1234,46 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         var es = results[2].data;
 
         document.getElementById('scraper-stats-row').innerHTML =
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Scraped Leads</span>' +
-            '<span class="text-[28px] font-bold" style="font-family:Share Tech Mono,monospace">' + (results[0].data.totalDocs ?? 0) + '</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Scraped Leads</span>' +
+            '<span class="stat-value">' + (results[0].data.totalDocs ?? 0) + '</span>' +
           '</div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Emails Found</span>' +
-            '<span class="text-[28px] font-bold text-good" style="font-family:Share Tech Mono,monospace">' + (es.withEmail ?? 0) + '</span>' +
-            '<span class="text-[13px] text-dim">' + (es.enriched ?? 0) + ' enriched</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Emails Found</span>' +
+            '<span class="stat-value" style="color:#059669">' + (es.withEmail ?? 0) + '</span>' +
+            '<span class="stat-sub">' + (es.enriched ?? 0) + ' enriched</span>' +
           '</div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Valid Emails</span>' +
-            '<span class="text-[28px] font-bold text-good" style="font-family:Share Tech Mono,monospace">' + (es.emailValid ?? 0) + '</span>' +
-            '<span class="text-[13px] text-dim">' + (es.emailRisky ?? 0) + ' risky, ' + (es.emailInvalid ?? 0) + ' invalid</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Valid Emails</span>' +
+            '<span class="stat-value" style="color:#059669">' + (es.emailValid ?? 0) + '</span>' +
+            '<span class="stat-sub">' + (es.emailRisky ?? 0) + ' risky, ' + (es.emailInvalid ?? 0) + ' invalid</span>' +
           '</div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Outreach Ready</span>' +
-            '<span class="text-[28px] font-bold text-accent" style="font-family:Share Tech Mono,monospace">' + (es.outreachReady ?? 0) + '</span>' +
-            '<span class="text-[13px] text-dim">valid email + hot/warm</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Outreach Ready</span>' +
+            '<span class="stat-value" style="color:#111827">' + (es.outreachReady ?? 0) + '</span>' +
+            '<span class="stat-sub">valid email + hot/warm</span>' +
           '</div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Phone Fallback</span>' +
-            '<span class="text-[28px] font-bold text-warn" style="font-family:Share Tech Mono,monospace">' + (es.phoneFallbackReady ?? 0) + '</span>' +
-            '<span class="text-[13px] text-dim">phone only + hot/warm</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Phone Fallback</span>' +
+            '<span class="stat-value" style="color:#D97706">' + (es.phoneFallbackReady ?? 0) + '</span>' +
+            '<span class="stat-sub">phone only + hot/warm</span>' +
           '</div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Priority Split</span>' +
-            '<span class="text-[14px] font-bold">' + (es.hot ?? 0) + 'H ' + (es.warm ?? 0) + 'W ' + (es.low ?? 0) + 'L</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Priority Split</span>' +
+            '<span class="stat-value" style="font-size:18px">' + (es.hot ?? 0) + 'H ' + (es.warm ?? 0) + 'W ' + (es.low ?? 0) + 'L</span>' +
           '</div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent">' +
-            '<span class="text-[13px] uppercase tracking-widest text-dim">Running / Queued</span>' +
-            '<span class="text-[28px] font-bold text-warn" style="font-family:Share Tech Mono,monospace">' + running.length + '</span>' +
-            '<span class="text-[13px] text-dim">' + completed.length + ' done, ' + failed.length + ' failed</span>' +
+          '<div class="stat-card">' +
+            '<span class="stat-label">Running / Queued</span>' +
+            '<span class="stat-value" style="color:#D97706">' + running.length + '</span>' +
+            '<span class="stat-sub">' + completed.length + ' done, ' + failed.length + ' failed</span>' +
           '</div>';
 
         var scraperSteps = [
-          { label: 'Scraped', count: results[0].data.totalDocs ?? 0, color: '#74b9ff' },
-          { label: 'Enriched', count: es.enriched ?? 0, color: '#a78bfa' },
-          { label: 'Email Found', count: es.withEmail ?? 0, color: '#818cf8' },
-          { label: 'Valid Email', count: es.emailValid ?? 0, color: '#34d399' },
-          { label: 'Outreach Ready', count: es.outreachReady ?? 0, color: '#22c55e' },
+          { label: 'Scraped', count: results[0].data.totalDocs ?? 0, color: '#0EA5E9' },
+          { label: 'Enriched', count: es.enriched ?? 0, color: '#6366F1' },
+          { label: 'Email Found', count: es.withEmail ?? 0, color: '#818CF8' },
+          { label: 'Valid Email', count: es.emailValid ?? 0, color: '#059669' },
+          { label: 'Outreach Ready', count: es.outreachReady ?? 0, color: '#059669' },
         ];
         document.getElementById('scraper-steps').innerHTML = stepsHTML(scraperSteps);
       } catch (err) {
@@ -1278,7 +1313,7 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         document.getElementById('scraper-lead-count').textContent = total + ' total';
         var list = document.getElementById('scraper-results-list');
         if (leads.length === 0) {
-          list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No scraped leads match filters</div>';
+          list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No scraped leads match filters</div>';
           return;
         }
         list.innerHTML = '<table class="results-table"><thead><tr>' +
@@ -1299,14 +1334,14 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
           var priorityOrder = priority === 'hot' ? '0' : priority === 'warm' ? '1' : priority === 'low' ? '2' : '3';
 
           var priorityHtml = priority
-            ? '<span class="priority-dot priority-dot-' + priority + '"></span><span class="badge badge-' + priority + '">' + priority + '</span>'
-            : '<span class="text-dim">\u2014</span>';
+            ? '<span class="badge badge-' + priority + '">' + priority + '</span>'
+            : '<span class="text-dim font-light">\u2014</span>';
           var emailHtml = email
-            ? '<a href="mailto:' + email + '" class="has-indicator" title="' + email + '" style="font-size:11px;color:var(--accent);text-decoration:none" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">' + (email.length > 22 ? email.substring(0, 22) + '\u2026' : email) + '</a>'
-            : '<span class="text-dim">\u2014</span>';
+            ? '<a href="mailto:' + email + '" title="' + email + '" style="font-size:14px;color:#111827;text-decoration:none;font-weight:300" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">' + (email.length > 22 ? email.substring(0, 22) + '\u2026' : email) + '</a>'
+            : '<span class="text-dim font-light">\u2014</span>';
           var eStatusHtml = email
             ? '<span class="badge badge-' + eStatus + '">' + eStatus + '</span>'
-            : '<span class="text-dim">\u2014</span>';
+            : '<span class="text-dim font-light">\u2014</span>';
           var contactModeHtml = contactMode === 'email'
             ? '<span class="badge badge-valid">email</span>'
             : contactMode === 'phone_only'
@@ -1315,15 +1350,15 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
 
           return '<tr>' +
             '<td style="max-width:200px" title="' + name + '" data-sort="' + name.toLowerCase() + '">' + name + '</td>' +
-            '<td class="mono" data-sort="' + (city + ', ' + state).toLowerCase() + '">' + city + (state ? ', ' + state : '') + '</td>' +
+            '<td data-sort="' + (city + ', ' + state).toLowerCase() + '">' + city + (state ? ', ' + state : '') + '</td>' +
             '<td data-sort="' + priorityOrder + '">' + priorityHtml + '</td>' +
             '<td data-sort="' + contactMode + '">' + contactModeHtml + '</td>' +
-            '<td class="mono" style="max-width:180px" data-sort="' + (email || '') + '">' + emailHtml + '</td>' +
+            '<td style="max-width:180px" data-sort="' + (email || '') + '">' + emailHtml + '</td>' +
             '<td data-sort="' + eStatus + '">' + eStatusHtml + '</td>' +
-            '<td class="mono" data-sort="' + (phone || '') + '">' + (phone ? '<span class="has-indicator">' + phone + '</span>' : '<span class="text-dim">\u2014</span>') + '</td>' +
-            '<td class="mono" style="max-width:160px" data-sort="' + (website || '') + '">' + (website ? '<a href="' + website + '" target="_blank" rel="noopener" class="has-indicator" title="' + website + '" style="color:var(--accent);text-decoration:none" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">' + website.replace(/^https?:\/\//, '').substring(0, 22) + '</a>' : '<span class="text-dim">\u2014</span>') + '</td>' +
+            '<td data-sort="' + (phone || '') + '">' + (phone ? '<span>' + phone + '</span>' : '<span class="text-dim font-light">\u2014</span>') + '</td>' +
+            '<td style="max-width:160px" data-sort="' + (website || '') + '">' + (website ? '<a href="' + website + '" target="_blank" rel="noopener" title="' + website + '" style="color:#111827;text-decoration:none;font-weight:300" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">' + website.replace(/^https?:\/\//, '').substring(0, 22) + '</a>' : '<span class="text-dim font-light">\u2014</span>') + '</td>' +
             '<td data-sort="' + status + '">' + badge(status) + '</td>' +
-            '<td class="mono" style="font-size:10px" data-sort="' + (created ? new Date(created).getTime() : 0) + '">' + ago(created) + '</td>' +
+            '<td style="font-size:14px" data-sort="' + (created ? new Date(created).getTime() : 0) + '">' + ago(created) + '</td>' +
           '</tr>';
         }).join('') +
         '</tbody></table>';
@@ -1352,7 +1387,7 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         document.getElementById('scraper-job-count').textContent = (res.data.totalDocs ?? jobs.length) + ' total';
         var list = document.getElementById('scraper-jobs-list');
         if (jobs.length === 0) {
-          list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No scraper jobs yet</div>';
+          list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No scraper jobs yet</div>';
           return;
         }
         list.innerHTML = jobs.map(function(j) {
@@ -1372,19 +1407,17 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
           } else {
             detail = 'Waiting...';
           }
-          return '<div class="flex items-center px-6 py-3 border-b border-border text-[13px] gap-3 hover:bg-accent-glow">' +
+          return '<div class="flex items-center px-6 py-3 border-b border-border-subtle text-[14px] gap-3 hover:bg-surface-2 transition-colors duration-150">' +
             '<span class="flex-1 font-medium">' + jobType.replace(/_/g, ' ') + (input.niche ? ' \u2014 ' + input.niche : '') + ((input.cities || []).length ? ' \u2014 ' + input.cities.join(', ') : '') + '</span>' +
-            '<span class="text-dim text-[13px]">' + detail + '</span>' +
+            '<span class="text-dim text-[14px] font-light">' + detail + '</span>' +
             badge(j.status) +
-            '<span class="text-dim text-[13px] min-w-[70px] text-right">' + ago(j.updatedAt || j.updated_at) + '</span>' +
+            '<span class="text-dim text-[14px] font-light min-w-[70px] text-right">' + ago(j.updatedAt || j.updated_at) + '</span>' +
           '</div>';
         }).join('');
       } catch (err) {
         console.error('Scraper jobs error:', err);
       }
     }
-
-    // ─── NICHE FUNCTIONS ──────────────────────────────────
 
     var nicheDebounceTimer = null;
     function debounceNiches() {
@@ -1400,9 +1433,9 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
     }
 
     function scoreBarHTML(score) {
-      if (score == null || score === 0) return '<span class="text-dim text-[13px]">\u2014</span>';
+      if (score == null || score === 0) return '<span class="text-dim text-[14px] font-light">\u2014</span>';
       var cls = score >= 70 ? 'score-high' : score >= 50 ? 'score-mid' : 'score-low';
-      return '<div class="flex items-center gap-2"><div class="score-bar"><div class="score-bar-fill ' + cls + '" style="width:' + score + '%"></div></div><span class="text-dim text-[13px] font-semibold">' + score + '</span></div>';
+      return '<div class="flex items-center gap-2"><div class="score-bar"><div class="score-bar-fill ' + cls + '" style="width:' + score + '%"></div></div><span class="text-dim text-[14px] font-medium">' + score + '</span></div>';
     }
 
     async function refreshNichesView() {
@@ -1414,12 +1447,12 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         var r = await axios.get(API + '/api/niches/stats', { headers: headers });
         var s = r.data;
         document.getElementById('niche-stats-row').innerHTML =
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Total Pairs</span><span class="text-[28px] font-bold" style="font-family:Share Tech Mono,monospace">' + s.total + '</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Candidates</span><span class="text-[28px] font-bold text-info" style="font-family:Share Tech Mono,monospace">' + s.byStatus.candidate + '</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Scored</span><span class="text-[28px] font-bold text-warn" style="font-family:Share Tech Mono,monospace">' + s.byStatus.scored + '</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Validated</span><span class="text-[28px] font-bold text-accent" style="font-family:Share Tech Mono,monospace">' + s.byStatus.validated + '</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Approved</span><span class="text-[28px] font-bold text-good" style="font-family:Share Tech Mono,monospace">' + s.byStatus.approved + '/3</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Parked</span><span class="text-[28px] font-bold" style="font-family:Share Tech Mono,monospace">' + s.byStatus.parked + '</span></div>';
+          '<div class="stat-card"><span class="stat-label">Total Pairs</span><span class="stat-value">' + s.total + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Candidates</span><span class="stat-value" style="color:#0EA5E9">' + s.byStatus.candidate + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Scored</span><span class="stat-value" style="color:#D97706">' + s.byStatus.scored + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Validated</span><span class="stat-value" style="color:#EA580C">' + s.byStatus.validated + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Approved</span><span class="stat-value" style="color:#059669">' + s.byStatus.approved + '/3</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Parked</span><span class="stat-value" style="color:#6B7280">' + s.byStatus.parked + '</span></div>';
 
         var topEl = document.getElementById('niche-top-pairs');
         if (s.topPairs && s.topPairs.length > 0) {
@@ -1432,17 +1465,17 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
               '<td data-sort="' + (p.city + ', ' + p.state).toLowerCase() + '">' + p.city + ', ' + p.state + '</td>' +
               '<td data-sort="' + (p.totalScore ?? p.total_score ?? 0) + '">' + scoreBarHTML(p.totalScore ?? p.total_score) + '</td>' +
               '<td data-sort="' + p.status + '">' + badge(p.status) + '</td>' +
-              '<td class="mono" data-sort="' + (p.demandScore ?? p.demand_score ?? 0) + '">' + (p.demandScore ?? p.demand_score ?? '\u2014') + '</td>' +
-              '<td class="mono" data-sort="' + (p.competitionScore ?? p.competition_score ?? 0) + '">' + (p.competitionScore ?? p.competition_score ?? '\u2014') + '</td>' +
-              '<td class="mono" data-sort="' + (p.weaknessScore ?? p.weakness_score ?? 0) + '">' + (p.weaknessScore ?? p.weakness_score ?? '\u2014') + '</td>' +
-              '<td class="mono" data-sort="' + (p.contactScore ?? p.contact_score ?? 0) + '">' + (p.contactScore ?? p.contact_score ?? '\u2014') + '</td>' +
-              '<td class="mono" data-sort="' + (p.revenueScore ?? p.revenue_score ?? 0) + '">' + (p.revenueScore ?? p.revenue_score ?? '\u2014') + '</td>' +
+              '<td data-sort="' + (p.demandScore ?? p.demand_score ?? 0) + '">' + (p.demandScore ?? p.demand_score ?? '\u2014') + '</td>' +
+              '<td data-sort="' + (p.competitionScore ?? p.competition_score ?? 0) + '">' + (p.competitionScore ?? p.competition_score ?? '\u2014') + '</td>' +
+              '<td data-sort="' + (p.weaknessScore ?? p.weakness_score ?? 0) + '">' + (p.weaknessScore ?? p.weakness_score ?? '\u2014') + '</td>' +
+              '<td data-sort="' + (p.contactScore ?? p.contact_score ?? 0) + '">' + (p.contactScore ?? p.contact_score ?? '\u2014') + '</td>' +
+              '<td data-sort="' + (p.revenueScore ?? p.revenue_score ?? 0) + '">' + (p.revenueScore ?? p.revenue_score ?? '\u2014') + '</td>' +
             '</tr>';
           }).join('') +
           '</tbody></table>';
           initSortable(topEl.querySelector('table'));
         } else {
-          topEl.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No scored pairs yet</div>';
+          topEl.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No scored pairs yet</div>';
         }
       } catch (err) {
         console.error('Niche stats error:', err);
@@ -1465,7 +1498,7 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         document.getElementById('niche-pair-count').textContent = r.data.totalDocs + ' pairs';
 
         if (!r.data.docs || r.data.docs.length === 0) {
-          list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[13px]">No pairs found. Add one above.</div>';
+          list.innerHTML = '<div class="py-10 px-5 text-center text-dim text-[14px] font-light">No pairs found. Add one above.</div>';
           return;
         }
         list.innerHTML = '<table class="results-table"><thead><tr>' +
@@ -1481,19 +1514,19 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
 
           var actions = '';
           if (st === 'candidate' || st === 'scored') {
-            actions += '<button class="btn text-[10px] py-1 px-2 bg-surface border border-border text-[#c8cdc9] cursor-pointer hover:border-accent" onclick="scorePair(\'' + id + '\')">Score</button> ';
+            actions += '<button class="btn text-[12px] py-1 px-2 bg-white border border-border-subtle text-text-primary cursor-pointer hover:border-accent" onclick="scorePair(\'' + id + '\')">Score</button> ';
           }
           if (st === 'scored' || st === 'candidate') {
-            actions += '<button class="btn text-[10px] py-1 px-2 bg-surface border border-border text-[#c8cdc9] cursor-pointer hover:border-accent" onclick="validatePair(\'' + id + '\')">Validate</button> ';
+            actions += '<button class="btn text-[12px] py-1 px-2 bg-white border border-border-subtle text-text-primary cursor-pointer hover:border-accent" onclick="validatePair(\'' + id + '\')">Validate</button> ';
           }
           if ((st === 'validated' || st === 'scored') && (score || 0) >= 55) {
-            actions += '<button class="btn text-[10px] py-1 px-2 bg-good border border-good text-white cursor-pointer hover:opacity-90" onclick="approvePair(\'' + id + '\')">Approve</button> ';
+            actions += '<button class="btn btn-primary text-[12px] py-1 px-2 cursor-pointer" onclick="approvePair(\'' + id + '\')">Approve</button> ';
           }
           if (st === 'parked' && (score || 0) >= 55) {
-            actions += '<button class="btn text-[10px] py-1 px-2 bg-good border border-good text-white cursor-pointer hover:opacity-90" onclick="approvePair(\'' + id + '\')">Approve</button> ';
+            actions += '<button class="btn btn-primary text-[12px] py-1 px-2 cursor-pointer" onclick="approvePair(\'' + id + '\')">Approve</button> ';
           }
           if (st === 'approved') {
-            actions += '<button class="btn text-[10px] py-1 px-2 bg-surface border border-border text-dim cursor-pointer hover:border-accent" onclick="parkPair(\'' + id + '\')">Park</button> ';
+            actions += '<button class="btn text-[12px] py-1 px-2 bg-white border border-border-subtle text-dim cursor-pointer hover:border-accent" onclick="parkPair(\'' + id + '\')">Park</button> ';
           }
 
           return '<tr>' +
@@ -1501,9 +1534,9 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
             '<td data-sort="' + (p.city + ', ' + p.state).toLowerCase() + '">' + p.city + ', ' + p.state + '</td>' +
             '<td data-sort="' + (score ?? 0) + '">' + scoreBarHTML(score) + '</td>' +
             '<td data-sort="' + st + '">' + badge(st) + '</td>' +
-            '<td class="mono" data-sort="' + (maps === '\u2014' ? -1 : maps) + '">' + maps + '</td>' +
-            '<td class="mono" data-sort="' + (weak === '\u2014' ? -1 : weak) + '">' + weak + (weak !== '\u2014' ? '%' : '') + '</td>' +
-            '<td class="mono" data-sort="' + (contact === '\u2014' ? -1 : contact) + '">' + contact + (contact !== '\u2014' ? '%' : '') + '</td>' +
+            '<td data-sort="' + (maps === '\u2014' ? -1 : maps) + '">' + maps + '</td>' +
+            '<td data-sort="' + (weak === '\u2014' ? -1 : weak) + '">' + weak + (weak !== '\u2014' ? '%' : '') + '</td>' +
+            '<td data-sort="' + (contact === '\u2014' ? -1 : contact) + '">' + contact + (contact !== '\u2014' ? '%' : '') + '</td>' +
             '<td>' + actions + '</td>' +
           '</tr>';
         }).join('') +
@@ -1599,8 +1632,6 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
       }
     }
 
-    // ─── DISCOVERY FUNCTIONS ──────────────────────────────
-
     async function refreshDiscoveryView() {
       var tasks = [refreshDiscoveryStats()];
       if (!discoveryConfigDirty) tasks.push(loadDiscoveryConfig());
@@ -1669,15 +1700,15 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         var jobs = s.recentJobs || [];
 
         document.getElementById('discovery-stats-row').innerHTML =
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Status</span><span class="text-[28px] font-bold text-accent" style="font-family:Share Tech Mono,monospace">' + (cfg.enabled ? 'Active' : 'Paused') + '</span><span class="text-[13px] text-dim">Human approval required (score ≥ 55)</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Total Pairs</span><span class="text-[28px] font-bold" style="font-family:Share Tech Mono,monospace">' + (p.total || 0) + '</span><span class="text-[13px] text-dim">' + (s.coverage ? s.coverage.uniqueCities : 0) + ' cities, ' + (s.coverage ? s.coverage.uniqueNiches : 0) + ' niches</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Approved</span><span class="text-[28px] font-bold text-good" style="font-family:Share Tech Mono,monospace">' + (p.approved || 0) + '</span><span class="text-[13px] text-dim">ready for lead gen</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Parked / Dropped</span><span class="text-[28px] font-bold text-dim" style="font-family:Share Tech Mono,monospace">' + (p.parked || 0) + ' / ' + (p.dropped || 0) + '</span></div>' +
-          '<div class="hud-panel p-6 flex flex-col gap-1 hover:border-accent"><span class="text-[13px] uppercase tracking-widest text-dim">Last Run</span><span class="text-[14px] font-bold">' + ago(cfg.lastRun) + '</span></div>';
+          '<div class="stat-card"><span class="stat-label">Status</span><span class="stat-value" style="color:#111827">' + (cfg.enabled ? 'Active' : 'Paused') + '</span><span class="stat-sub">Human approval required (score \u2265 55)</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Total Pairs</span><span class="stat-value">' + (p.total || 0) + '</span><span class="stat-sub">' + (s.coverage ? s.coverage.uniqueCities : 0) + ' cities, ' + (s.coverage ? s.coverage.uniqueNiches : 0) + ' niches</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Approved</span><span class="stat-value" style="color:#059669">' + (p.approved || 0) + '</span><span class="stat-sub">ready for lead gen</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Parked / Dropped</span><span class="stat-value" style="color:#6B7280">' + (p.parked || 0) + ' / ' + (p.dropped || 0) + '</span></div>' +
+          '<div class="stat-card"><span class="stat-label">Last Run</span><span class="stat-value" style="font-size:18px">' + ago(cfg.lastRun) + '</span></div>';
 
         var funnelStatuses = ['candidate', 'scored', 'validated', 'approved'];
         var funnelCounts = [p.candidate || 0, p.scored || 0, p.validated || 0, p.approved || 0];
-        var funnelColors = ['#74b9ff', '#fdcb6e', '#3b82f6', '#00b894'];
+        var funnelColors = ['#0EA5E9', '#D97706', '#0284C7', '#059669'];
         var total = funnelCounts.reduce(function(a, b) { return a + b; }, 0) || 1;
         var bar = document.getElementById('discovery-funnel-bar');
         var legend = document.getElementById('discovery-funnel-legend');
@@ -1685,17 +1716,17 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
         var legendHtml = '';
         funnelStatuses.forEach(function(status, i) {
           var c = funnelCounts[i] || 0;
-          if (c > 0) barHtml += '<div style="width:' + ((c / total) * 100) + '%;background:' + funnelColors[i] + '" title="' + status + ': ' + c + '"></div>';
-          legendHtml += '<span class="text-[13px] text-dim flex items-center gap-1"><span class="w-2 h-2 inline-block" style="background:' + funnelColors[i] + '"></span>' + status + ' (' + c + ')</span>';
+          if (c > 0) barHtml += '<div style="width:' + ((c / total) * 100) + '%;background:' + funnelColors[i] + ';border-radius:9999px" title="' + status + ': ' + c + '"></div>';
+          legendHtml += '<span class="text-[14px] text-dim flex items-center gap-1 font-light"><span class="w-2 h-2 inline-block rounded-full" style="background:' + funnelColors[i] + '"></span>' + status + ' (' + c + ')</span>';
         });
         bar.innerHTML = barHtml;
         legend.innerHTML = legendHtml;
 
         var discSteps = [
-          { label: 'Candidate', count: p.candidate || 0, color: '#74b9ff' },
-          { label: 'Scored', count: p.scored || 0, color: '#fdcb6e' },
-          { label: 'Validated', count: p.validated || 0, color: '#3b82f6' },
-          { label: 'Approved', count: p.approved || 0, color: '#00b894' },
+          { label: 'Candidate', count: p.candidate || 0, color: '#0EA5E9' },
+          { label: 'Scored', count: p.scored || 0, color: '#D97706' },
+          { label: 'Validated', count: p.validated || 0, color: '#0284C7' },
+          { label: 'Approved', count: p.approved || 0, color: '#059669' },
         ];
         document.getElementById('discovery-steps').innerHTML = stepsHTML(discSteps);
 
@@ -1710,27 +1741,24 @@ function toggleCollapsible(id){var body=document.getElementById(id);var header=d
           if (out.validationQueued) detailParts.push(out.validationQueued + ' validated');
           var errors = (out.errors || []).filter(function(e) { return e && !e.startsWith('[DEBUG]'); });
           var debugs = (out.errors || []).filter(function(e) { return e && e.startsWith('[DEBUG]'); });
-          var errorHtml = errors.length > 0 ? '<span class="text-bad text-[11px]">' + errors.length + ' errors</span>' : '';
-          jobsHtml += '<div class="px-5 py-3 border-b border-border hover:bg-accent-glow">' +
+          var errorHtml = errors.length > 0 ? '<span style="color:#DC2626;font-size:14px">' + errors.length + ' errors</span>' : '';
+          jobsHtml += '<div class="px-5 py-3 border-b border-border-subtle hover:bg-surface-2 transition-colors duration-150">' +
             '<div class="flex items-center gap-3">' +
-              '<span class="text-[12px] font-bold" style="font-family:Share Tech Mono,monospace;min-width:90px">' + (j.status === 'completed' ? (out.citiesProbed || 0) + ' cities' : j.status) + '</span>' +
-              '<span class="text-[12px] text-dim">' + detailParts.join(', ') + '</span>' +
+              '<span class="text-[14px] font-medium" style="min-width:90px">' + (j.status === 'completed' ? (out.citiesProbed || 0) + ' cities' : j.status) + '</span>' +
+              '<span class="text-[14px] text-dim font-light">' + detailParts.join(', ') + '</span>' +
               errorHtml +
               badge(j.status) +
-              '<span class="text-[12px] text-dim ml-auto">' + ago(j.completedAt || j.createdAt) + '</span>' +
+              '<span class="text-[14px] text-dim font-light ml-auto">' + ago(j.completedAt || j.createdAt) + '</span>' +
             '</div>' +
-            (debugs.length > 0 ? '<div class="text-[10px] text-dim mt-1 truncate" style="font-family:Share Tech Mono,monospace;max-width:100%;opacity:0.6">' + debugs.slice(0, 2).join(' | ') + '</div>' : '') +
+            (debugs.length > 0 ? '<div class="text-[14px] text-dim mt-1 truncate font-light" style="max-width:100%;opacity:0.6">' + debugs.slice(0, 2).join(' | ') + '</div>' : '') +
           '</div>';
         });
-        document.getElementById('discovery-jobs-list').innerHTML = jobsHtml || '<div class="py-4 px-5 text-dim text-[13px]">No discovery runs yet</div>';
+        document.getElementById('discovery-jobs-list').innerHTML = jobsHtml || '<div class="py-4 px-5 text-dim text-[14px] font-light">No discovery runs yet</div>';
       } catch (err) {
         console.error('Discovery stats error:', err);
       }
     }
 
-    // ─── INIT ──────────────────────────────────────────
-
-    // Init: show targeting tab by default
     switchTab('targeting');
     refresh();
     updateGlobalProgressExtras();

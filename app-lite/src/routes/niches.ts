@@ -380,10 +380,18 @@ nicheRoutes.post('/:id/validate', async (c) => {
     return c.json({ error: 'Pair not found' }, 404)
   }
 
-  if (pair.status !== 'scored' && pair.status !== 'candidate') {
+  if (!['ranked', 'queued_for_validation', 'scored', 'candidate'].includes(pair.status)) {
     return c.json({
-      error: `Pair must be in 'scored' or 'candidate' status to validate (currently: ${pair.status})`,
+      error: `Pair must be in 'ranked', 'queued_for_validation', 'scored', or 'candidate' status to validate (currently: ${pair.status})`,
     }, 400)
+  }
+
+  if (pair.status === 'ranked') {
+    await db.update({
+      collection: 'niche-city-pairs',
+      id,
+      data: { status: 'queued_for_validation' },
+    })
   }
 
   // Queue a niche_validate job

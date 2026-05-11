@@ -33,6 +33,9 @@ export type PriorityTier = (typeof PRIORITY_TIERS)[number]
 // ─── Niche City Pair Types ───────────────────────────────────
 
 export const NICHE_CITY_PAIR_STATUSES = [
+  'generated',
+  'ranked',
+  'queued_for_validation',
   'candidate',
   'scored',
   'validated',
@@ -54,6 +57,10 @@ export const JOB_TYPES = [
   'lead_gen',
   'email_enrich',
   'email_validate',
+  'niche_universe_refresh',
+  'city_universe_refresh',
+  'pair_generate',
+  'pair_rank',
   'niche_score',
   'niche_validate',
   'niche_discover',
@@ -182,5 +189,6 @@ export interface SystemConfigValues {
   active_niche: string
   active_cities: string[]
   dodo_checkout_links: Record<PlanName, string>
+  checkout_links: Record<PlanName, string>
   maintenance_mode: boolean
 }

@@ -2,13 +2,126 @@
 
 ## Objective
 
-Autonomously discover and score high-opportunity city+niche pairs before committing outreach resources. This is **Step 0** — it runs continuously in the background, not as a manual research task. The agent probes cities with broad queries, harvests Google Maps categories to discover what each city is actually known for, then scores and validates the best pairs.
+Build a broad, durable database of niches, tiered cities, and niche+city pairs before committing outreach resources. This is **Step 0**: create the market universe first, rank it systematically, validate the best opportunities, then select the first outreach sprint from evidence rather than guesses.
 
-> **Key shift**: The operator does not manually pick niches. The agent discovers them organically from real Google Maps data — finding what thrives in each city rather than guessing from a static list.
+> **Key shift**: Do not start by manually picking one niche or letting a random discovery run decide the business direction. First build a large niche library, a Tier 1/Tier 2 city library, then pair every viable niche with every viable city and rank the full map.
 
 ## Core principle
 
-Never commit a 2-week outreach sprint to a city+niche pair without scoring it first. Bad pair selection wastes scraping, enrichment, and outreach cycles on markets where conversion is structurally unlikely.
+Never commit a 2-week outreach sprint to a city+niche pair without scoring it first against the broader market map. Bad pair selection wastes scraping, enrichment, and outreach cycles on markets where conversion is structurally unlikely.
+
+The system should produce a ranked database, not a one-off recommendation.
+
+## Universe-first workflow
+
+The niche hunting system now runs in five layers:
+
+1. **Niche universe** - build a large list of service niches with metadata.
+2. **City universe** - build a list of Tier 1 and Tier 2 cities with market metadata.
+3. **Pair universe** - generate all allowed niche+city combinations.
+4. **Ranking pass** - score every pair using cheap/available signals first.
+5. **Validation pass** - scrape, enrich, and manually review only the top-ranked pairs.
+
+### Layer 1 - Niche universe
+
+Create a broad list of niches before pairing. The initial target should be 150-300 niches, not just the current template-backed set.
+
+Each niche record should include:
+
+| Field | Purpose |
+|---|---|
+| niche_name | Normalized name, e.g. `pool services` |
+| vertical | Home services, auto, pets, health, personal care, events, property, professional services, etc. |
+| search_terms | Google Maps search variants |
+| revenue_estimate | high / moderate / low / very_low |
+| ticket_size | estimated customer value for the business |
+| repeat_need | recurring / occasional / emergency / one-time |
+| urgency | high / moderate / low |
+| owner_operated_fit | high / moderate / low |
+| franchise_risk | high / moderate / low |
+| compliance_risk | high / moderate / low |
+| template_status | none / planned / available |
+| hook_status | none / planned / available |
+| notes | qualification notes |
+
+Template status is useful, but it must not limit discovery. A non-template niche can rank high and become a template-build candidate.
+
+### Layer 2 - City universe
+
+Create a Tier 1 and Tier 2 city list before pairing.
+
+For this agency, city tiers are operational tiers, not prestige labels:
+
+| Tier | Meaning | Use |
+|---|---|---|
+| Tier 1 | Large, high-demand metros with many businesses but heavier competition | Good for density and long-term scale; may be more agency-saturated |
+| Tier 2 | Mid-sized or strong regional cities with enough businesses and lower competition | Best first-sprint hunting ground |
+
+Each city record should include:
+
+| Field | Purpose |
+|---|---|
+| city | City name |
+| state | State abbreviation |
+| tier | 1 or 2 |
+| population_band | e.g. 100k-250k, 250k-500k, 500k+ |
+| growth_signal | growth / flat / shrinking |
+| region | South, Midwest, Northeast, West, etc. |
+| business_density_signal | high / moderate / low |
+| competition_bias | high / moderate / low |
+| timezone | Useful for outreach timing |
+| notes | local market notes |
+
+### Layer 3 - Pair universe
+
+Generate all allowed pairs from:
+
+```text
+all active niches x all active Tier 1/Tier 2 cities
+```
+
+Then apply pre-filters:
+
+- Exclude niches marked `very_low` revenue unless intentionally testing low-ticket volume.
+- Exclude niches with high compliance risk unless a human approves.
+- Exclude city+niche pairs where the niche is obviously centralized/franchise-heavy.
+- Keep template-backed pairs marked, but do not delete non-template opportunities.
+
+The output is a complete `niche_city_pairs` database that can be ranked and filtered.
+
+### Layer 4 - Ranking pass
+
+The first ranking pass should be cheap and broad. It does not need full lead scraping for every pair.
+
+Use:
+
+- Maps result count or estimated density
+- Average review count / review velocity where available
+- Niche revenue estimate
+- City tier and growth signal
+- Franchise/compliance penalties
+- Known template/hook availability bonus
+- SERP/agency saturation where available
+
+This pass produces a ranked backlog. It should not approve outreach by itself.
+
+### Layer 5 - Validation pass
+
+Only the top slice gets expensive validation:
+
+- Top 25-50 pairs overall
+- Top 5-10 pairs per priority vertical
+- Any human-pinned pair
+
+Validation means:
+
+1. Scrape 20-30 businesses.
+2. Enrich and validate contact paths.
+3. Sample websites for visible weakness.
+4. Run saturation checks.
+5. Update pair scores with actual data.
+
+Only validated pairs can become outreach candidates.
 
 ## Data sources
 
@@ -32,8 +145,9 @@ Every candidate city+niche pair is evaluated across five data dimensions:
 ### 3. Website weakness rate
 
 - Sample the top 20–30 businesses from Maps for the city+niche pair.
-- Run each site through the website audit rubric (`docs/05-Website-Audit-Rubric.md`).
-- Calculate: % of businesses with audit score ≥ 4 (clearly weak sites).
+- Run each site through the automated website audit rubric (`docs/05-Website-Audit-Rubric.md`).
+- Calculate: % of businesses with `audit_score >= 4` (clearly weak sites).
+- Track separately: % of businesses with `audit_score >= 6` and valid/risky email (outreach-ready website pain).
 - Key signals: mobile issues, slow load, missing CTA, poor trust signals, no HTTPS, outdated design.
 
 ### 4. Contactability
@@ -67,8 +181,9 @@ All queries follow fixed patterns so every agent run produces consistent, compar
 ### Weakness sampling (audit sites)
 
 - Pull first 30 Google Maps results for each city+niche pair.
-- Run the website audit rubric on each result's website.
-- Record scores in the niche-city scorecard.
+- Run the automated website audit rubric on each result's website.
+- Record `audit_score`, top visible issue, outreach readiness decision, and screenshots/artifact IDs.
+- Use no-website status as a weak-site signal only when there is also a usable contact path.
 
 ### Query discipline
 
@@ -78,21 +193,48 @@ All queries follow fixed patterns so every agent run produces consistent, compar
 
 ## Candidate generation (automated)
 
-### Step 1: Broad city probing
+### Step 1: Build the niche universe
 
-The agent probes each city with **generic queries** ("local services", "home services", "health and wellness", etc.) and harvests the **Google Maps categories** returned. This discovers what businesses actually thrive in each city — not what we assume exists.
+Start with a broad seed library, then expand it with Google Maps categories and operator additions.
 
-Discovered categories include anything Google Maps surfaces: pool services in Tampa, ski rentals in Denver, crawfish catering in New Orleans, surf shops in San Diego. The agent does not limit itself to a static niche list.
+Sources:
 
-A seed library of 60+ niches across 10 verticals (`app-lite/src/data/niche-library.ts`) serves as a fallback for cities where broad probing returns sparse data. The library includes home services, property maintenance, auto, pets, health, education, events, personal care, food, and professional services.
+- Existing `app-lite/src/data/niche-library.ts`
+- Google Maps category harvesting
+- SOP-approved niche lists
+- Human-added ideas
+- Competitor/category research
 
-### Step 2: Quick-filter
+Normalize similar names before pairing, for example:
+
+- `pet groomer`, `dog grooming`, `mobile pet grooming` -> related niche group
+- `auto detailing`, `mobile auto detailing`, `car detailing` -> related niche group
+
+### Step 2: Build the city universe
+
+Create and maintain a city table for Tier 1 and Tier 2 markets. Prefer Tier 2 cities for the first sprint unless Tier 1 data clearly wins.
+
+The initial city list should include:
+
+- Major Tier 1 metros for density benchmarking
+- Strong Tier 2 cities for likely first outreach
+- Nearby/same-metro cities that can expand a winning niche without changing the offer
+
+### Step 3: Generate all pairs
+
+Generate all eligible combinations from the niche and city tables. This creates the raw market map.
+
+Do not scrape every pair immediately. First rank all pairs with cheap signals, then validate the highest-ranked pairs.
+
+### Step 4: Quick-filter
 
 Before full scoring, apply quick filters to eliminate obvious non-starters:
 
 - Fewer than 10 businesses on Maps → skip (insufficient density).
 - Niche requires enterprise sales cycle → skip (poor async-close fit).
 - Niche businesses are predominantly franchise/chain → skip (centralized marketing, flagged via `franchiseRisk` in the niche library).
+- Niche has high compliance risk and no human-approved offer angle → skip.
+- City has too little market density for the niche → park.
 
 ## Scoring model — 100-point scale
 
@@ -134,7 +276,7 @@ Before confirming a first outreach target, the agent must run a saturation scree
 
 1. Search the exact pair with the competition queries above.
 2. Search the vertical generally with queries like `"web design for [niche]"` and `"[niche] marketing agency"`.
-3. Inspect the candidate leads for visible website pain.
+3. Run automated website audits on candidate leads and inspect the highest-score examples.
 4. Proceed only if the list can be segmented to underserved businesses with a specific pain angle.
 
 If the niche is crowded but the leads are visibly weak, keep the niche and sharpen the hook. If the niche is crowded and the leads already have polished sites, switch to another template-backed niche with stronger visible pain and contactability.
@@ -172,14 +314,114 @@ For the first sprint, prefer this transition path:
 | 4–7 | Lower lead value or uncertain ability to pay |
 | 0–3 | Very low margins, price-sensitive, high churn risk |
 
+## Database model
+
+The database should store the market universe separately from validation results.
+
+### `niches`
+
+One row per normalized niche.
+
+Required fields:
+
+- `id`
+- `name`
+- `vertical`
+- `search_terms`
+- `revenue_estimate`
+- `ticket_size`
+- `repeat_need`
+- `urgency`
+- `owner_operated_fit`
+- `franchise_risk`
+- `compliance_risk`
+- `template_status`
+- `hook_status`
+- `status`
+- `notes`
+
+### `cities`
+
+One row per target city.
+
+Required fields:
+
+- `id`
+- `city`
+- `state`
+- `tier`
+- `population_band`
+- `growth_signal`
+- `region`
+- `business_density_signal`
+- `competition_bias`
+- `timezone`
+- `status`
+- `notes`
+
+### `niche_city_pairs`
+
+One row per generated niche+city pair.
+
+Required fields:
+
+- `id`
+- `niche_id`
+- `city_id`
+- `niche`
+- `city`
+- `state`
+- `pair_key`
+- `maps_count`
+- `review_velocity`
+- `ad_count`
+- `agency_pages`
+- `weak_site_pct`
+- `contactable_pct`
+- `economic_signal`
+- `revenue_estimate`
+- `template_status`
+- `hook_status`
+- `demand_score`
+- `competition_score`
+- `weakness_score`
+- `contact_score`
+- `revenue_score`
+- `template_bonus`
+- `risk_penalty`
+- `total_score`
+- `status`
+- `validation_leads`
+- `validation_contactable_pct`
+- `validation_weak_pct`
+- `saturation_result`
+- `sprint_start`
+- `sprint_reply_rate`
+- `sprint_result`
+- `notes`
+- `evaluated_at`
+
+### Status lifecycle
+
+| Status | Meaning |
+|---|---|
+| `generated` | Pair exists from niche x city generation but has not been scored |
+| `ranked` | Cheap ranking pass completed |
+| `queued_for_validation` | Selected for scrape/enrichment/weak-site validation |
+| `validated` | Real lead sample reviewed and score updated |
+| `approved` | Approved for outreach sprint |
+| `parked` | Not good enough now; recheck later |
+| `dropped` | Not suitable for this model |
+
 ## Mini-validation scrape
 
 For the **top 3 scored pairs per city**:
 
 1. Run a full lead_gen scrape of 30 leads per pair.
 2. Run email enrichment + validation on results.
-3. Record actual contactability, actual weak-site rate, and lead quality.
-4. Compare actual results to the scoring estimates.
+3. Run the automated website audit on contactable leads and all no-website leads with a usable contact path.
+4. Record actual contactability, actual weak-site rate, outreach-ready lead count, and lead quality.
+5. Compare actual results to the scoring estimates.
 
 This catches cases where the scoring model over- or under-estimated a pair.
 
@@ -213,19 +455,27 @@ After the sprint, decide:
 
 ## Automated cadence
 
-The `niche_discover` job runs every 6 hours (configurable) and handles candidate generation, probing, scoring, and validation queuing automatically.
+The niche-hunting system should run as separate jobs, not one overloaded discovery job.
 
 | Activity | Frequency | Owner |
 |---|---|---|
-| Discovery probing (broad + targeted) | Every 6h | Agent (automatic) |
-| Scoring discovered pairs | Every 6h | Agent (automatic) |
-| Mini-validation scrapes on top scorers | Every 6h | Agent (automatic) |
+| Niche universe refresh | Weekly or on demand | Agent + human additions |
+| City universe refresh | Monthly or on demand | Agent |
+| Pair generation | After niche/city changes | Agent |
+| Cheap ranking pass | Daily or on demand | Agent |
+| Mini-validation scrapes on top-ranked pairs | Daily, rate-limited | Agent |
 | Go/no-go decisions | Per validated pair | Human (first 3), then agent |
 | Sprint review for active pairs | Weekly (Monday) | Agent + human review |
 
 ## Operational artifact
 
-Maintain a running scorecard at `data/niche-city-scorecard.csv` with one row per evaluated city+niche pair:
+Primary source of truth should be the app database:
+
+- `niches`
+- `cities`
+- `niche_city_pairs`
+
+Maintain `data/niche-city-scorecard.csv` as an export/reporting artifact, not the only source of truth. The CSV should be regenerated from the DB when needed.
 
 | Column | Description |
 |---|---|

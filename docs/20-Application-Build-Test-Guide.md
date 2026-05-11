@@ -67,7 +67,7 @@ bun run db:migrate
 Quick local DB inspection:
 
 ```bash
-bun -e "import { Database } from 'bun:sqlite'; const db = new Database('data/agency.db'); console.table(db.query('select current_phase, dodo_checkout_links from system_config limit 1').all())"
+bun -e "import { Database } from 'bun:sqlite'; const db = new Database('data/agency.db'); console.table(db.query('select current_phase, checkout_links from system_config limit 1').all())"
 ```
 
 Current phase is controlled by `system_config.current_phase`, not by audit document headings.
@@ -171,7 +171,7 @@ The app is not launch-ready just because tests pass. Before Phase 3 outreach:
 - Resend or another sender is configured.
 - CAN-SPAM footer and suppression process exist.
 - One approved/template-backed city+niche pair is selected.
-- Dodo checkout links are stored in `system_config.dodo_checkout_links`.
+- Checkout links are stored in `system_config.checkout_links` (provider-neutral; legacy `dodo_checkout_links` auto-migrated).
 - ToS URL is linked from checkout.
 - Preview deploy path works end to end.
 - Human review gates are enabled.

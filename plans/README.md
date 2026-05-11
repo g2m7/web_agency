@@ -1,6 +1,6 @@
 # Agent Plans
 
-This folder contains agent-ready implementation plans for the urgent launch work.
+This folder contains agent-ready implementation plans for launch work and market-selection infrastructure.
 
 Each plan is intentionally scoped so a different AI agent can take it without touching the same files as another agent. Agents should keep changes small, preserve the documented sales motion, and avoid the legacy `app/` stack.
 
@@ -26,12 +26,13 @@ Each plan is intentionally scoped so a different AI agent can take it without to
 
 ## Recommended Assignment Order
 
-1. `01-target-pair-cleanup-report/` - pick the first viable niche/city target.
-2. `02-lead-shortlist-export/` - produce a clean outreach shortlist.
-3. `03-outreach-packet-generator/` - generate review-ready hook drafts, not sends.
-4. `04-checkout-config-helper/` - make Dodo checkout link setup less error-prone.
-5. `05-terms-page-hosting/` - publish the ToS page from the draft.
-6. `06-sender-readiness-checklist/` - decide and document the sending service setup path.
+1. `07-niche-city-universe-ranking-db/` - build the broad niche/city/pair ranking database before selecting a target.
+2. `01-target-pair-cleanup-report/` - pick the first viable niche/city target from ranked/validated data.
+3. `02-lead-shortlist-export/` - produce a clean outreach shortlist.
+4. `03-outreach-packet-generator/` - generate review-ready hook drafts, not sends.
+5. `04-checkout-config-helper/` - make checkout link setup less error-prone.
+6. `05-terms-page-hosting/` - publish the ToS page from the draft.
+7. `06-sender-readiness-checklist/` - decide and document the sending service setup path.
 
 ## Plan Directory Rule
 

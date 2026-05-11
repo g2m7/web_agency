@@ -106,7 +106,7 @@
   - Growth: $129/mo
   - Pro: $249/mo
 - [ ] Checkout links generated (one per plan)
-- [ ] Checkout links stored in system config (current legacy field: `dodo_checkout_links`; refactor to generic `checkout_links` recommended)
+- [ ] Checkout links stored in system config (`system_config.checkout_links`; legacy `dodo_checkout_links` auto-migrated)
 - [ ] Terms of Service reviewed, hosted, and linked from checkout (`docs/24-Terms-of-Service.md`)
 
 **Time to set up:** ~2 hours

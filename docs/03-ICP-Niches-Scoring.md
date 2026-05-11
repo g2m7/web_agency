@@ -23,6 +23,18 @@ The best early customer is a local service business with visible demand, weak di
 - Customer base is entirely offline and non-search driven
 - Business requires deep compliance or enterprise-grade systems
 
+## Universe-first niche selection
+
+Before picking the first outreach target, build a broad database of:
+
+- niches,
+- Tier 1 and Tier 2 cities,
+- all allowed niche+city pairs,
+- rankings for those pairs,
+- validation results for the highest-ranked pairs.
+
+This prevents the agency from overfitting to whichever niche happened to have the first scraped lead list. The first sprint should come from the ranked universe, not from a hunch.
+
 ## City+niche scoring model
 
 > **Replaces global niche scoring.** Niches are no longer scored in isolation — every niche is evaluated as a city+niche pair because the same niche can be excellent in one city and terrible in another.
@@ -50,7 +62,7 @@ A city+niche pair is approved for outreach only when:
 
 ### Scorecard artifact
 
-Evaluated pairs are tracked in `data/niche-city-scorecard.csv` with full score breakdowns and sprint outcomes.
+Evaluated pairs live in the app database. `data/niche-city-scorecard.csv` is an export/reporting artifact with full score breakdowns and sprint outcomes.
 
 ## Sample city+niche scorecard (illustrative)
 
@@ -70,6 +82,17 @@ Initial geographic testing should favor US cities where:
 - Competition is not hyper-sophisticated
 - Local lead value is meaningful
 - Small business owners still act quickly
+
+## City tiers
+
+Use Tier 1 and Tier 2 cities as the initial city universe.
+
+| Tier | Meaning | Best use |
+|---|---|---|
+| Tier 1 | Large metros with high business density and high competition | Benchmarking, scaling proven niches |
+| Tier 2 | Mid-sized or strong regional markets with enough businesses and lower competition | Best first-sprint selection pool |
+
+The first outreach test should usually favor a high-ranking Tier 2 pair unless a Tier 1 pair clearly has better contactability, visible website pain, and lower saturation than expected.
 
 ## City selection criteria
 
@@ -102,7 +125,9 @@ Suggested prioritization:
 
 ## Ideal first niche strategy
 
-Start with one niche and one primary city, not a rigid one-city-only rule. The niche should stay fixed for the first learning loop so the offer, template, demo angle, objections, and reply data are comparable.
+Start from the ranked pair database, then choose one niche and one primary city for the first sprint. Do not choose only because a lead list already exists.
+
+The niche should stay fixed for the first learning loop so the offer, template, demo angle, objections, and reply data are comparable.
 
 The city is a seed constraint. If the primary city does not produce enough reachable, visibly underserved leads, expand to nearby or same-metro cities while keeping the niche unchanged before switching to a second niche.
 

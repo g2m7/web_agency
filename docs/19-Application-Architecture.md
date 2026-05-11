@@ -30,7 +30,7 @@ As of the latest local DB check on 2026-05-07:
 - `email_approval_required = true`
 - `demo_approval_required = true`
 - `launch_approval_required = true`
-- `dodo_checkout_links = {}`
+- `checkout_links = {}` (provider-neutral; legacy `dodo_checkout_links` migrated automatically)
 
 Operationally, the repo has some Phase 3/4 assets already built, but the system should still be treated as **Phase 2: Agent foundation** until the launch blockers in `audit/launch-readiness.md` are cleared and a controlled Phase 3 outreach batch is intentionally started.
 
@@ -47,6 +47,9 @@ Schema source: `app-lite/src/db/schema.ts`.
 Core tables:
 
 - `leads`
+- `niches` (planned)
+- `cities` (planned)
+- `niche_city_pairs`
 - `clients`
 - `interactions`
 - `client_interactions`
@@ -58,7 +61,15 @@ Core tables:
 - `skill_versions`
 - `system_config`
 - `operators`
-- `niche_city_pairs`
+The current codebase has `niche_city_pairs`. The next niche-hunting iteration should split market selection into three first-class tables:
+
+| Table | Role |
+|---|---|
+| `niches` | Broad niche universe with revenue, risk, template, and hook metadata |
+| `cities` | Tier 1/Tier 2 city universe with growth, density, and competition metadata |
+| `niche_city_pairs` | Generated combinations with ranking, validation, and sprint outcomes |
+
+`niche_city_pairs` should keep denormalized `niche`, `city`, and `state` fields for reporting and backwards compatibility, but should also reference the canonical `niches` and `cities` rows once those tables exist.
 
 Database access goes through `DbClient` in `app-lite/src/db/index.ts`.
 
@@ -154,6 +165,16 @@ Current job types:
 - `site_qa`
 
 The worker polls the `jobs` table every 30 seconds. `demo_build` is implemented and wired through `scheduler.ts`, `workers.ts`, and `handlers/index.ts`.
+
+The next niche-hunting build should decompose `niche_discover` into clearer jobs:
+
+- `niche_universe_refresh` - create/update the broad niche library
+- `city_universe_refresh` - create/update Tier 1 and Tier 2 city rows
+- `pair_generate` - create all active niche x active city pairs
+- `pair_rank` - score all generated pairs using cheap signals
+- `niche_validate` - scrape/enrich/audit selected top-ranked pairs
+
+Until those job types exist, the current `niche_discover` job remains a prototype/legacy discovery path.
 
 ## Demo Build
 

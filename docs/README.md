@@ -35,7 +35,7 @@ This pack captures the full operating system for an AI-agent-operated website-re
 - `19-Application-Architecture.md` — concrete build spec: database schema, state machine, policy engine, idempotency, job queue, API endpoints, observability, automated evals, rollout phases
 - `20-Application-Build-Test-Guide.md` — build, test, webhook, policy, job, and launch-readiness checks for the active `app-lite/` codebase
 - `21-Deployment-Guide.md` — VPS setup, DNS, Nginx, SSL, first deploy, multi-domain config, backups
-- `22-Niche-Hunting-SOP.md` — Step 0 workflow: city+niche pair discovery, 100-point scoring model, search query library, go/no-go thresholds, outreach sprint cadence
+- `22-Niche-Hunting-SOP.md` — Step 0 workflow: broad niche universe, Tier 1/Tier 2 city universe, pair generation, ranking, validation, go/no-go thresholds, outreach sprint cadence
 - `23-Full-Workflow.md` — single end-to-end workflow map from niche hunting to retention, with state and policy checkpoints
 - `24-Terms-of-Service.md` — lightweight checkout/client terms draft to review and host before payment collection
 - `25-Sender-Setup-Checklist.md` — sender domain authentication, DNS setup, warmup cadence, pre-send checks, and stop conditions for cold outreach
@@ -54,7 +54,7 @@ This pack captures the full operating system for an AI-agent-operated website-re
 10. `19` is the build spec — database, state machine, policy engine, API, and observability. Read after `17` before writing any code.
 11. `20` is the implementation guide — Docker, boot, seed, handlers, webhooks, policy verification, production readiness. Read after `19` when ready to make the app bootable.
 12. `21` is the deployment guide — VPS setup, DNS, Nginx, SSL, first deploy, multi-domain config, backups. Read when the app is bootable locally and ready for production.
-13. `22` is the niche hunting SOP — read before starting any lead generation to ensure you're targeting scored, approved city+niche pairs.
+13. `22` is the niche hunting SOP — read before starting any lead generation to ensure the niche/city pair came from the ranked market database and passed validation.
 14. `23` is the full workflow map — read when you need one canonical, end-to-end sequence across all SOPs and app states.
 15. `24` is the ToS draft — review and host it before enabling checkout links.
 16. `25` is the sender setup checklist — complete before sending any cold outreach.

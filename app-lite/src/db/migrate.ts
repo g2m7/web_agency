@@ -248,6 +248,8 @@ export async function initializeDatabase() {
   safeAddColumn('leads', 'enrichment_error', 'TEXT')
 
   // Add discovery columns to system_config
+  safeAddColumn('system_config', 'checkout_links', "TEXT DEFAULT '{}'")
+
   safeAddColumn('system_config', 'discovery_enabled', 'INTEGER DEFAULT 1')
   safeAddColumn('system_config', 'discovery_batch_size', 'INTEGER DEFAULT 20')
   safeAddColumn('system_config', 'discovery_interval_hours', 'INTEGER DEFAULT 6')
@@ -267,10 +269,68 @@ export async function initializeDatabase() {
     WHERE priority_tier IS NULL
   `)
 
+  // Migrate dodo_checkout_links -> checkout_links if old column has data
+  try {
+    const oldConfig = sqlite.query("SELECT dodo_checkout_links FROM system_config WHERE id = 1").get() as any
+    if (oldConfig?.dodo_checkout_links && oldConfig.dodo_checkout_links !== '{}') {
+      const newConfig = sqlite.query("SELECT checkout_links FROM system_config WHERE id = 1").get() as any
+      if (!newConfig?.checkout_links || newConfig.checkout_links === '{}') {
+        sqlite.exec(`UPDATE system_config SET checkout_links = dodo_checkout_links WHERE id = 1`)
+      }
+    }
+  } catch {
+    // Columns may not exist yet — ignore
+  }
+
+  // ── Market universe tables ──────────────────────────────────
+  sqlite.exec(`
+    CREATE TABLE IF NOT EXISTS niches (
+      id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+      name TEXT NOT NULL UNIQUE,
+      vertical TEXT NOT NULL,
+      search_terms TEXT NOT NULL DEFAULT '[]',
+      revenue_estimate TEXT NOT NULL DEFAULT 'moderate',
+      ticket_size TEXT DEFAULT 'moderate',
+      repeat_need TEXT DEFAULT 'occasional',
+      urgency TEXT DEFAULT 'moderate',
+      owner_operated_fit TEXT DEFAULT 'moderate',
+      franchise_risk TEXT DEFAULT 'moderate',
+      compliance_risk TEXT DEFAULT 'low',
+      template_status TEXT DEFAULT 'none',
+      hook_status TEXT DEFAULT 'none',
+      status TEXT NOT NULL DEFAULT 'active',
+      notes TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS cities (
+      id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+      city TEXT NOT NULL,
+      state TEXT NOT NULL,
+      tier INTEGER NOT NULL,
+      population INTEGER,
+      population_band TEXT,
+      growth_signal TEXT DEFAULT 'flat',
+      region TEXT,
+      business_density_signal TEXT DEFAULT 'moderate',
+      competition_bias TEXT DEFAULT 'moderate',
+      timezone TEXT,
+      status TEXT NOT NULL DEFAULT 'active',
+      notes TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(city, state)
+    );
+  `)
+
   // ── Niche City Pairs table ──────────────────────────────────
   sqlite.exec(`
     CREATE TABLE IF NOT EXISTS niche_city_pairs (
       id TEXT PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))),
+      niche_id TEXT,
+      city_id TEXT,
+      pair_key TEXT,
       city TEXT NOT NULL,
       state TEXT NOT NULL,
       niche TEXT NOT NULL,
@@ -282,16 +342,21 @@ export async function initializeDatabase() {
       contactable_pct INTEGER,
       economic_signal TEXT,
       revenue_estimate TEXT,
+      template_status TEXT,
+      hook_status TEXT,
       demand_score INTEGER,
       competition_score INTEGER,
       weakness_score INTEGER,
       contact_score INTEGER,
       revenue_score INTEGER,
+      template_bonus INTEGER,
+      risk_penalty INTEGER,
       total_score INTEGER,
       status TEXT NOT NULL DEFAULT 'candidate',
       validation_leads INTEGER,
       validation_contactable_pct INTEGER,
       validation_weak_pct INTEGER,
+      saturation_result TEXT,
       sprint_start TEXT,
       sprint_reply_rate INTEGER,
       sprint_result TEXT,
@@ -300,6 +365,21 @@ export async function initializeDatabase() {
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+  `)
+
+  safeAddColumn('niche_city_pairs', 'niche_id', 'TEXT')
+  safeAddColumn('niche_city_pairs', 'city_id', 'TEXT')
+  safeAddColumn('niche_city_pairs', 'pair_key', 'TEXT')
+  safeAddColumn('niche_city_pairs', 'template_status', 'TEXT')
+  safeAddColumn('niche_city_pairs', 'hook_status', 'TEXT')
+  safeAddColumn('niche_city_pairs', 'template_bonus', 'INTEGER')
+  safeAddColumn('niche_city_pairs', 'risk_penalty', 'INTEGER')
+  safeAddColumn('niche_city_pairs', 'saturation_result', 'TEXT')
+  sqlite.exec(`
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_niches_name ON niches(name);
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_cities_city_state ON cities(city, state);
+    DROP INDEX IF EXISTS idx_niche_city_pairs_pair_key;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_niche_city_pairs_pair_key ON niche_city_pairs(pair_key);
   `)
 
   // Add pair FK to leads table

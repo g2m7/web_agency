@@ -1,1 +1,16 @@
-city,state,niche,maps_count,review_velocity,ad_count,agency_pages,weak_site_pct,contactable_pct,economic_signal,demand_score,competition_score,weakness_score,contact_score,revenue_score,total_score,status,sprint_start,sprint_reply_rate,sprint_result,notes,evaluated_date
+city,state,niche,maps_count,review_velocity,ad_count,agency_pages,weak_site_pct,contactable_pct,economic_signal,demand_score,competition_score,weakness_score,contact_score,revenue_score,template_bonus,risk_penalty,total_score,status,sprint_start,sprint_reply_rate,sprint_result,notes,evaluated_date
+Killeen,TX,"asphalt paving",20,5,1,2,61,68,growth,7,12,18,17,15,0,0,69,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:48:23.277Z
+Macon,GA,"asphalt paving",20,5,1,2,61,68,growth,7,12,18,17,15,0,0,69,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:48:02.060Z
+"Port St. Lucie",FL,"asphalt paving",20,5,1,2,61,68,growth,7,12,18,17,15,0,0,69,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:47:40.194Z
+Killeen,TX,"auto detailing",20,5,1,2,57,64,growth,7,12,17,16,11,5,0,68,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:51:16.630Z
+Macon,GA,"auto detailing",20,5,1,2,57,64,growth,7,12,17,16,11,5,0,68,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:50:58.827Z
+"Port St. Lucie",FL,"auto detailing",20,5,1,2,57,64,growth,7,12,17,16,11,5,0,68,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:50:42.443Z
+Killeen,TX,"foundation repair",20,5,1,2,61,68,growth,7,12,18,17,15,0,0,69,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:49:27.767Z
+Macon,GA,"foundation repair",20,5,1,2,61,68,growth,7,12,18,17,15,0,0,69,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:49:05.260Z
+"Port St. Lucie",FL,"foundation repair",20,5,1,2,61,68,growth,7,12,18,17,15,0,0,69,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:48:45.466Z
+Killeen,TX,hvac,24,5,2,3,63,64,growth,7,10,19,16,15,5,0,72,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:47:18.006Z
+Macon,GA,hvac,24,5,2,3,63,64,growth,7,10,19,16,15,5,0,72,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:47:00.888Z
+"Port St. Lucie",FL,hvac,24,5,2,3,63,64,growth,7,10,19,16,15,5,0,72,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:46:44.123Z
+Killeen,TX,"pool services",24,5,2,3,63,64,growth,7,10,19,16,11,5,0,68,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:50:21.247Z
+Macon,GA,"pool services",24,5,2,3,63,64,growth,7,10,19,16,11,5,0,68,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:50:03.679Z
+"Port St. Lucie",FL,"pool services",24,5,2,3,63,64,growth,7,10,19,16,11,5,0,68,validated,,,,"Cheap universe ranking; not validated for outreach",2026-05-11T11:49:46.467Z

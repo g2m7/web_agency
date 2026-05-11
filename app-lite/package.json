@@ -16,7 +16,9 @@
     "test:regression": "bun x vitest run tests/regression",
     "db:generate": "bun x drizzle-kit generate",
     "db:migrate": "bun x drizzle-kit migrate",
-    "db:studio": "bun x drizzle-kit studio"
+    "db:studio": "bun x drizzle-kit studio",
+    "market:seed": "bun scripts/seed-market-universe.ts",
+    "market:rank": "bun scripts/generate-niche-city-pairs.ts --export"
   },
   "dependencies": {
     "hono": "^4.7.0",
@@ -25,9 +27,10 @@
     "zod": "^3.24.0"
   },
   "devDependencies": {
+    "@types/bun": "latest",
+    "better-sqlite3": "^12.9.0",
     "drizzle-kit": "^0.31.10",
     "typescript": "^5.8.0",
-    "vitest": "^3.1.0",
-    "@types/bun": "latest"
+    "vitest": "^3.1.0"
   }
 }

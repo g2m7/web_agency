@@ -15,8 +15,10 @@ Use this when you need to understand:
 
 ```text
 Step 0: Niche Hunting (city+niche pairs)
-  -> Score and validate city+niche pairs
-  -> Approve only pairs that meet thresholds
+  -> Build broad niche universe
+  -> Build Tier 1/Tier 2 city universe
+  -> Generate all allowed niche+city pairs
+  -> Rank pairs, validate top pairs, approve only pairs that meet thresholds
 
 Step 1: Lead Generation
   -> Scrape businesses for approved pairs
@@ -54,12 +56,12 @@ Step 8: Support, Retention, Billing
 
 ## Detailed flow (with ownership)
 
-### Step 0 - Autonomous Niche Discovery (city+niche pair selection)
+### Step 0 - Universe-First Niche Hunting (city+niche pair selection)
 
-**Goal:** continuously discover and qualify profitable, contactable city+niche pairs before scraping at scale.
+**Goal:** build a broad market database first, then select profitable, contactable city+niche pairs before scraping at scale.
 
-- Inputs: demand, competition, website weakness rate, contactability, revenue potential.
-- Process: Autonomous discovery engine generates and evaluates pairs, scoring them on a 100-point model and running mini-validation scrapes. Human-in-the-loop oversight available via dashboard configuration (auto-approve vs manual gating).
+- Inputs: broad niche list, Tier 1/Tier 2 city list, demand, competition, website weakness rate, contactability, revenue potential.
+- Process: Agent creates canonical niche and city records, generates all allowed pairs, ranks the full pair universe with cheap signals, then validates only the top candidates with scraping, enrichment, weak-site sampling, and saturation checks.
 - Output: approved/parked/dropped city+niche pairs ready to be ingested by the lead generation engine.
 - Primary reference: `docs/22-Niche-Hunting-SOP.md`.
 
@@ -76,9 +78,10 @@ Step 8: Support, Retention, Billing
 
 **Goal:** identify leads where website improvement has clear commercial value.
 
-- Agent scores each site and translates technical issues into business impact language.
+- Agent runs the automated website audit: mobile/desktop screenshots, reachability, CTA/contact path, trust proof, content depth, technical hygiene, and business fit.
+- Agent scores each site, stores `audit_score` and `audit_data`, and translates the top issue into business impact language.
 - Agent prioritizes leads into hot/warm/low tiers.
-- Output: ranked outreach-ready queue.
+- Output: ranked outreach-ready queue with one visible issue per lead.
 - Primary references: `docs/05-Website-Audit-Rubric.md`, `docs/03-ICP-Niches-Scoring.md`.
 
 ### Step 3 - Outreach (step 1 of sales motion)
@@ -171,7 +174,7 @@ Primary references: `docs/13-Risk-Register.md`, `docs/14-Implementation-Roadmap.
 
 ## Job and trigger map
 
-- `niche_discovery` -> continuously evaluates and scores new city+niche pair candidates.
+- `niche_discovery` / future split jobs -> build niche and city universes, generate pairs, rank pairs, and validate top candidates.
 - `lead_gen` -> creates leads from the pool of approved autonomous niche-city pairs (falling back to legacy config if empty).
 - `email_enrich` / `email_validate` -> improves outreach readiness.
 - `follow_up_1` / `follow_up_2` -> outreach cadence jobs.

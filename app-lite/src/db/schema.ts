@@ -45,10 +45,53 @@ export const leads = sqliteTable('leads', {
   updatedAt: text('updated_at').notNull().$defaultFn(() => new Date().toISOString()),
 })
 
+// ─── Market Universe ─────────────────────────────────────────
+
+export const niches = sqliteTable('niches', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull().unique(),
+  vertical: text('vertical').notNull(),
+  searchTerms: text('search_terms', { mode: 'json' }).default('[]').notNull(),
+  revenueEstimate: text('revenue_estimate').default('moderate').notNull(),
+  ticketSize: text('ticket_size').default('moderate'),
+  repeatNeed: text('repeat_need').default('occasional'),
+  urgency: text('urgency').default('moderate'),
+  ownerOperatedFit: text('owner_operated_fit').default('moderate'),
+  franchiseRisk: text('franchise_risk').default('moderate'),
+  complianceRisk: text('compliance_risk').default('low'),
+  templateStatus: text('template_status').default('none'),
+  hookStatus: text('hook_status').default('none'),
+  status: text('status').default('active').notNull(),
+  notes: text('notes'),
+  createdAt: text('created_at').notNull().$defaultFn(() => new Date().toISOString()),
+  updatedAt: text('updated_at').notNull().$defaultFn(() => new Date().toISOString()),
+})
+
+export const cities = sqliteTable('cities', {
+  id: text('id').primaryKey(),
+  city: text('city').notNull(),
+  state: text('state').notNull(),
+  tier: integer('tier').notNull(),
+  population: integer('population'),
+  populationBand: text('population_band'),
+  growthSignal: text('growth_signal').default('flat'),
+  region: text('region'),
+  businessDensitySignal: text('business_density_signal').default('moderate'),
+  competitionBias: text('competition_bias').default('moderate'),
+  timezone: text('timezone'),
+  status: text('status').default('active').notNull(),
+  notes: text('notes'),
+  createdAt: text('created_at').notNull().$defaultFn(() => new Date().toISOString()),
+  updatedAt: text('updated_at').notNull().$defaultFn(() => new Date().toISOString()),
+})
+
 // ─── Niche City Pairs ────────────────────────────────────────
 
 export const nicheCityPairs = sqliteTable('niche_city_pairs', {
   id: text('id').primaryKey(),
+  nicheId: text('niche_id'),
+  cityId: text('city_id'),
+  pairKey: text('pair_key'),
   city: text('city').notNull(),
   state: text('state').notNull(),
   niche: text('niche').notNull(),
@@ -60,16 +103,21 @@ export const nicheCityPairs = sqliteTable('niche_city_pairs', {
   contactablePct: integer('contactable_pct'),
   economicSignal: text('economic_signal'),
   revenueEstimate: text('revenue_estimate'),
+  templateStatus: text('template_status'),
+  hookStatus: text('hook_status'),
   demandScore: integer('demand_score'),
   competitionScore: integer('competition_score'),
   weaknessScore: integer('weakness_score'),
   contactScore: integer('contact_score'),
   revenueScore: integer('revenue_score'),
+  templateBonus: integer('template_bonus'),
+  riskPenalty: integer('risk_penalty'),
   totalScore: integer('total_score'),
   status: text('status').default('candidate').notNull(),
   validationLeads: integer('validation_leads'),
   validationContactablePct: integer('validation_contactable_pct'),
   validationWeakPct: integer('validation_weak_pct'),
+  saturationResult: text('saturation_result'),
   sprintStart: text('sprint_start'),
   sprintReplyRate: integer('sprint_reply_rate'),
   sprintResult: text('sprint_result'),
@@ -264,6 +312,7 @@ export const systemConfig = sqliteTable('system_config', {
   activeNiche: text('active_niche').default('hvac').notNull(),
   activeCities: text('active_cities', { mode: 'json' }).default('["Austin, TX"]').notNull(),
   dodoCheckoutLinks: text('dodo_checkout_links', { mode: 'json' }).default('{}'),
+  checkoutLinks: text('checkout_links', { mode: 'json' }).default('{}'),
   maintenanceMode: integer('maintenance_mode', { mode: 'boolean' }).default(false),
   // ── Discovery config ──
   discoveryEnabled: integer('discovery_enabled', { mode: 'boolean' }).default(true),

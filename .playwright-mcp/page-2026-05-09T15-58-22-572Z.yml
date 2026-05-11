@@ -1,0 +1,392 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - link "Sarbaa" [ref=e5] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e6]:
+        - link "Products" [ref=e7] [cursor=pointer]:
+          - /url: "#products"
+        - link "Custom Apps" [ref=e8] [cursor=pointer]:
+          - /url: "#domains"
+        - link "Web Services" [ref=e9] [cursor=pointer]:
+          - /url: "#web-services"
+        - link "Process" [ref=e10] [cursor=pointer]:
+          - /url: "#process"
+        - link "Contact" [ref=e11] [cursor=pointer]:
+          - /url: /contact
+      - generic [ref=e12]:
+        - link "Login" [ref=e13] [cursor=pointer]:
+          - /url: /login?redirect=/dashboard
+        - link "Start a project" [ref=e14] [cursor=pointer]:
+          - /url: /contact
+  - main [ref=e15]:
+    - generic [ref=e16]:
+      - generic: Sarbaa
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e19]:
+            - generic [ref=e21]: Parent software company
+            - heading "Software systems for real-world operations." [level=1] [ref=e23]
+            - generic [ref=e24]:
+              - generic [ref=e25]:
+                - text: custom apps
+                - text: managed websites
+                - text: productized software
+                - text: maintenance loops
+              - generic [ref=e26]:
+                - paragraph [ref=e27]: Sarbaa builds custom applications, internal tools, automation, managed websites, and focused products for teams replacing spreadsheets, manual follow-ups, and fragile processes.
+                - generic [ref=e28]:
+                  - link "Start a project" [ref=e29] [cursor=pointer]:
+                    - /url: /contact
+                  - link "Explore products" [ref=e30] [cursor=pointer]:
+                    - /url: "#products"
+          - generic [ref=e31]:
+            - generic [ref=e33]:
+              - generic [ref=e34]:
+                - generic [ref=e35]:
+                  - generic [ref=e36]:
+                    - generic [ref=e37]: operation.map
+                    - generic [ref=e38]: live model
+                  - generic [ref=e39]:
+                    - generic [ref=e40]:
+                      - generic [ref=e41]: "01"
+                      - generic [ref=e42]: intake
+                    - generic [ref=e43]:
+                      - generic [ref=e44]: "02"
+                      - generic [ref=e45]: rules
+                    - generic [ref=e46]:
+                      - generic [ref=e47]: "03"
+                      - generic [ref=e48]: queue
+                    - generic [ref=e49]:
+                      - generic [ref=e50]: "04"
+                      - generic [ref=e51]: report
+                - generic [ref=e52]:
+                  - generic [ref=e53]: ship
+                  - generic [ref=e54]: v1
+              - generic [ref=e55]:
+                - generic [ref=e56]:
+                  - generic [ref=e57]: client.pain
+                  - generic [ref=e58]:
+                    - generic [ref=e59]: attendance = spreadsheet
+                    - generic [ref=e60]: followup = manual
+                    - generic [ref=e61]: reports = delayed
+                - generic [ref=e62]:
+                  - generic [ref=e63]:
+                    - generic [ref=e64]: build.status
+                    - generic [ref=e65]: reviewed
+                  - generic [ref=e66]:
+                    - generic [ref=e68]: workflow mapped
+                    - generic [ref=e71]: first version shipped
+                    - generic [ref=e74]: maintenance active
+              - generic [ref=e77]:
+                - generic [ref=e78]:
+                  - generic [ref=e79]: product proof
+                  - generic [ref=e80]: GardenSuite MIS
+                - generic [ref=e81]:
+                  - generic [ref=e82]: internal proof
+                  - generic [ref=e83]: job queue + policy checks
+                - generic [ref=e84]:
+                  - generic [ref=e85]: delivery
+                  - generic [ref=e86]: scoped releases
+            - generic [ref=e89]: operational software / not a template
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - generic [ref=e92]: "01"
+            - generic [ref=e93]: Map messy operations
+          - generic [ref=e94]:
+            - generic [ref=e95]: "02"
+            - generic [ref=e96]: Ship the first useful version
+          - generic [ref=e97]:
+            - generic [ref=e98]: "03"
+            - generic [ref=e99]: Maintain what gets built
+    - generic [ref=e101]:
+      - text: What we build
+      - heading "Six operating domains. One build discipline." [level=2] [ref=e102]
+      - generic [ref=e103]:
+        - generic [ref=e104]:
+          - button "01 Custom Applications" [pressed] [ref=e105]:
+            - text: "01"
+            - heading "Custom Applications" [level=3] [ref=e106]
+          - button "02 Internal Dashboards" [ref=e107]:
+            - text: "02"
+            - heading "Internal Dashboards" [level=3] [ref=e108]
+          - button "03 Automation Systems" [ref=e109]:
+            - text: "03"
+            - heading "Automation Systems" [level=3] [ref=e110]
+          - button "04 Managed Websites" [ref=e111]:
+            - text: "04"
+            - heading "Managed Websites" [level=3] [ref=e112]
+          - button "05 Productized Software" [ref=e113]:
+            - text: "05"
+            - heading "Productized Software" [level=3] [ref=e114]
+          - button "06 Support & Improvement" [ref=e115]:
+            - text: "06"
+            - heading "Support & Improvement" [level=3] [ref=e116]
+        - generic [ref=e118]:
+          - generic [ref=e119]:
+            - text: "01"
+            - heading "Custom Applications" [level=3] [ref=e120]
+            - paragraph [ref=e121]: Software shaped around your process — inventory, scheduling, client management, and workflows that spreadsheets were never meant to handle.
+            - paragraph [ref=e122]: Best when the business logic is too specific for off-the-shelf tools.
+            - generic [ref=e123]:
+              - generic [ref=e124]: Operations
+              - generic [ref=e125]: Internal tools
+          - generic [ref=e126]:
+            - generic [ref=e127]:
+              - generic [ref=e128]: delivery.output
+              - generic [ref=e129]: selected
+            - generic [ref=e130]:
+              - generic [ref=e131]:
+                - generic [ref=e132]: "01"
+                - generic [ref=e133]: Workflow model
+              - generic [ref=e134]:
+                - generic [ref=e135]: "02"
+                - generic [ref=e136]: Role-based app
+              - generic [ref=e137]:
+                - generic [ref=e138]: "03"
+                - generic [ref=e139]: Reporting layer
+            - generic [ref=e142]: system.shape
+    - generic [ref=e158]:
+      - generic [ref=e160]: Flagship product
+      - generic [ref=e162]:
+        - generic [ref=e163]:
+          - heading "GardenSuite MIS" [level=2] [ref=e164]
+          - paragraph [ref=e165]: A management information system for estate operations — attendance, labour, field rounds, spraying schedules, and operational reporting. Designed, built, and maintained by Sarbaa.
+          - generic [ref=e166]:
+            - generic [ref=e167]: Product
+            - generic [ref=e168]: Estate operations
+            - generic [ref=e169]: Attendance
+            - generic [ref=e170]: Labour
+            - generic [ref=e171]: Field rounds
+            - generic [ref=e172]: Reports
+          - link "View GardenSuite" [ref=e174] [cursor=pointer]:
+            - /url: /products/gardensuite
+            - text: View GardenSuite
+            - img [ref=e175]
+        - generic [ref=e177]:
+          - generic [ref=e178]:
+            - generic [ref=e179]:
+              - generic [ref=e182]: GardenSuite MIS
+              - generic [ref=e183]: live
+            - generic [ref=e184]:
+              - generic [ref=e185]:
+                - generic [ref=e186]:
+                  - generic [ref=e187]: Attendance today
+                  - generic [ref=e188]: 247 / 260
+                - generic [ref=e189]:
+                  - generic [ref=e190]: Active field rounds
+                  - generic [ref=e191]: "12"
+                - generic [ref=e192]:
+                  - generic [ref=e193]: Spraying status
+                  - generic [ref=e194]: in progress
+                - generic [ref=e195]:
+                  - generic [ref=e196]: Reports pending
+                  - generic [ref=e197]: "3"
+              - generic [ref=e199]:
+                - generic [ref=e200]: weekly.output
+                - generic [ref=e201]: +18%
+            - generic [ref=e214]:
+              - generic [ref=e215]:
+                - generic [ref=e216]: Labour
+                - generic [ref=e217]: "189"
+              - generic [ref=e218]:
+                - generic [ref=e219]: Plucking
+                - generic [ref=e220]: 1,420 kg
+              - generic [ref=e221]:
+                - generic [ref=e222]: Irrigation
+                - generic [ref=e223]: 4 zones
+            - generic [ref=e224]:
+              - generic [ref=e226]: attendance locked
+              - generic [ref=e228]: rounds synced
+              - generic [ref=e230]: reports queued
+          - paragraph [ref=e231]: Recreated dashboard view
+    - generic [ref=e233]:
+      - text: How it works
+      - heading "From spreadsheet to working system." [level=2] [ref=e234]
+      - paragraph [ref=e235]: Most businesses already know what needs to be fixed. The gap between "we know the process" and "we have working software" is where Sarbaa operates.
+      - generic [ref=e236]:
+        - generic [ref=e237]:
+          - generic [ref=e238]:
+            - generic [ref=e239]: "01"
+            - generic [ref=e240]: Intake
+          - generic [ref=e241]:
+            - generic [ref=e242]: "client: Tea Estate Co."
+            - generic [ref=e243]: "pain: attendance tracking"
+            - generic [ref=e244]: "scope: 250 workers, 6 fields"
+            - generic [ref=e245]: "status: documented"
+        - generic [ref=e246]:
+          - generic [ref=e247]:
+            - generic [ref=e248]: "02"
+            - generic [ref=e249]: Schema
+          - generic [ref=e250]:
+            - generic [ref=e251]: "workers { id, name, role }"
+            - generic [ref=e252]: "attendance { date, worker_id, status }"
+            - generic [ref=e253]: "field_rounds { field, supervisor, date }"
+            - generic [ref=e254]: → 8 tables mapped
+        - generic [ref=e255]:
+          - generic [ref=e256]:
+            - generic [ref=e257]: "03"
+            - generic [ref=e258]: Job Queue
+          - generic [ref=e259]:
+            - generic [ref=e260]:
+              - generic [ref=e261]: build_v1
+              - generic [ref=e262]: done
+            - generic [ref=e263]:
+              - generic [ref=e264]: deploy.staging
+              - generic [ref=e265]: done
+            - generic [ref=e266]:
+              - generic [ref=e267]: review.gate
+              - generic [ref=e268]: in progress
+            - generic [ref=e269]:
+              - generic [ref=e270]: deploy.production
+              - generic [ref=e271]: pending
+        - generic [ref=e272]:
+          - generic [ref=e273]:
+            - generic [ref=e274]: "04"
+            - generic [ref=e275]: Reporting
+          - generic [ref=e276]:
+            - generic [ref=e277]:
+              - generic [ref=e278]: daily_summary
+              - generic [ref=e279]: auto
+            - generic [ref=e280]:
+              - generic [ref=e281]: weekly_report
+              - generic [ref=e282]: auto
+            - generic [ref=e283]:
+              - generic [ref=e284]: maintenance
+              - generic [ref=e285]: scheduled
+          - generic [ref=e286]: "loop: maintain → improve → repeat"
+    - generic [ref=e289]:
+      - generic [ref=e290]:
+        - text: Services
+        - heading "Three ways to work with Sarbaa" [level=2] [ref=e291]
+        - paragraph [ref=e292]: Use Sarbaa when the work needs to connect brand, software, operations, and maintenance.
+      - generic [ref=e293]:
+        - generic [ref=e294]:
+          - generic [ref=e295]: "01"
+          - generic [ref=e296]:
+            - heading "Custom systems" [level=3] [ref=e297]
+            - paragraph [ref=e298]: Build software around your business process - inventory, scheduling, reporting, client management, and operational logic that spreadsheets can't carry.
+          - generic [ref=e299]:
+            - generic [ref=e300]: typical output
+            - generic [ref=e301]: Workflow app + dashboard
+        - generic [ref=e302]:
+          - generic [ref=e303]: "02"
+          - generic [ref=e304]:
+            - heading "Managed websites" [level=3] [ref=e305]
+            - paragraph [ref=e306]: Websites for service companies that generate leads - search-visible, conversion-aware, and maintained by the team that built them.
+          - generic [ref=e307]:
+            - generic [ref=e308]: typical output
+            - generic [ref=e309]: Site + lead intake loop
+        - generic [ref=e310]:
+          - generic [ref=e311]: "03"
+          - generic [ref=e312]:
+            - heading "Automation & maintenance" [level=3] [ref=e313]
+            - paragraph [ref=e314]: Connect what you have, automate manual steps, and keep systems running without the annual rebuild nobody planned for.
+          - generic [ref=e315]:
+            - generic [ref=e316]: typical output
+            - generic [ref=e317]: Queues + support cadence
+    - generic [ref=e319]:
+      - text: Engagement model
+      - heading "Map. Build. Maintain." [level=2] [ref=e320]
+      - generic [ref=e321]:
+        - generic [ref=e322]:
+          - generic [ref=e323]:
+            - generic [ref=e324]: "01"
+            - generic [ref=e325]: →
+          - heading "Map the operation" [level=3] [ref=e326]
+          - paragraph [ref=e327]: Not the manual. The actual process — the spreadsheets, the WhatsApp groups, the things someone has to remember every morning. We document the real workflow first.
+        - generic [ref=e328]:
+          - generic [ref=e329]:
+            - generic [ref=e330]: "02"
+            - generic [ref=e331]: →
+          - heading "Build the first useful version" [level=3] [ref=e332]
+          - paragraph [ref=e333]: Not a prototype. A working system with real data and real users, scoped to solve one problem well from day one. Shipped, reviewed, and deployed through a human review gate.
+        - generic [ref=e334]:
+          - generic [ref=e336]: "03"
+          - heading "Deploy, maintain, improve" [level=3] [ref=e337]
+          - paragraph [ref=e338]: Systems that keep working after launch. Scoped updates, ongoing support, and a team that maintains what it built. Because rebuilding next year is not a plan.
+      - generic [ref=e339]:
+        - generic [ref=e340]:
+          - text: Project delivery
+          - heading "Scoped builds with clear milestones" [level=4] [ref=e341]
+          - paragraph [ref=e342]: Defined scope, timeline, and deliverables. Every release passes a human review gate before going live.
+        - generic [ref=e343]:
+          - text: Embedded support
+          - heading "Ongoing maintenance and improvement" [level=4] [ref=e344]
+          - paragraph [ref=e345]: After launch, the team stays. Scoped updates, monitoring, and iterative improvements to keep the system working.
+    - generic [ref=e347]:
+      - text: Proof
+      - heading "What we can show — not what we claim" [level=2] [ref=e348]
+      - generic [ref=e349]:
+        - table [ref=e351]:
+          - rowgroup [ref=e352]:
+            - row "Type System What it does Status" [ref=e353]:
+              - columnheader "Type" [ref=e354]
+              - columnheader "System" [ref=e355]
+              - columnheader "What it does" [ref=e356]
+              - columnheader "Status" [ref=e357]
+          - rowgroup [ref=e358]:
+            - row "Live product GardenSuite MIS Attendance, labour, field rounds, reporting for estate operations production" [ref=e359]:
+              - cell "Live product" [ref=e360]
+              - cell "GardenSuite MIS" [ref=e361]
+              - cell "Attendance, labour, field rounds, reporting for estate operations" [ref=e362]
+              - cell "production" [ref=e363]:
+                - generic [ref=e366]: production
+            - row "Internal platform Operating system Lead generation, policy checks, job queues, deployment gates running" [ref=e367]:
+              - cell "Internal platform" [ref=e368]
+              - cell "Operating system" [ref=e369]
+              - cell "Lead generation, policy checks, job queues, deployment gates" [ref=e370]
+              - cell "running" [ref=e371]:
+                - generic [ref=e374]: running
+            - row "Discipline Build process Scoped releases, human review gates, maintenance-first engineering active" [ref=e375]:
+              - cell "Discipline" [ref=e376]
+              - cell "Build process" [ref=e377]
+              - cell "Scoped releases, human review gates, maintenance-first engineering" [ref=e378]
+              - cell "active" [ref=e379]
+        - paragraph [ref=e380]: No invented metrics, borrowed logos, or vague testimonials. This is what Sarbaa has actually built, shipped, and maintained.
+    - generic [ref=e382]:
+      - heading "Tell us what you need built." [level=2] [ref=e383]
+      - paragraph [ref=e384]: Bring the workflow, spreadsheet, or broken process. Sarbaa will help shape the first useful version.
+      - link "Start a project" [ref=e386] [cursor=pointer]:
+        - /url: /contact
+  - contentinfo [ref=e387]:
+    - generic [ref=e388]:
+      - generic [ref=e389]:
+        - generic [ref=e390]:
+          - link "Sarbaa" [ref=e391] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e392]: Software systems for businesses with real-world workflows.
+        - generic [ref=e393]:
+          - heading "Company" [level=4] [ref=e394]
+          - list [ref=e395]:
+            - listitem [ref=e396]:
+              - link "Products" [ref=e397] [cursor=pointer]:
+                - /url: "#products"
+            - listitem [ref=e398]:
+              - link "Custom Apps" [ref=e399] [cursor=pointer]:
+                - /url: "#domains"
+            - listitem [ref=e400]:
+              - link "Web Services" [ref=e401] [cursor=pointer]:
+                - /url: "#web-services"
+            - listitem [ref=e402]:
+              - link "Process" [ref=e403] [cursor=pointer]:
+                - /url: "#process"
+            - listitem [ref=e404]:
+              - link "Contact" [ref=e405] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=e406]:
+          - heading "Legal" [level=4] [ref=e407]
+          - list [ref=e408]:
+            - listitem [ref=e409]:
+              - link "Privacy" [ref=e410] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e411]:
+              - link "Terms" [ref=e412] [cursor=pointer]:
+                - /url: /terms
+        - generic [ref=e413]:
+          - heading "Access" [level=4] [ref=e414]
+          - list [ref=e415]:
+            - listitem [ref=e416]:
+              - link "Login" [ref=e417] [cursor=pointer]:
+                - /url: /login?redirect=/dashboard
+      - paragraph [ref=e419]: © 2026 Sarbaa. All rights reserved.

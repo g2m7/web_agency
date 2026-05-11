@@ -6,7 +6,7 @@ Create a small helper for safely storing plan checkout/payment links.
 
 This reduces payment setup mistakes without hardcoding live checkout URLs into source code.
 
-**Current status:** the original Dodo-specific assumption is obsolete for this service business. Dodo, Polar, and Paddle are not usable for the current managed website retainer. The helper should be generalized from `dodo_checkout_links` to provider-neutral checkout/payment links before further production use.
+**Current status:** Refactored from `dodo_checkout_links` to provider-neutral `checkout_links`. The script now writes to `system_config.checkout_links`; old `dodo_checkout_links` values are auto-migrated on DB init. The helper works with any PSP/payment provider URL (Razorpay, Stripe, PayPal, etc.).
 
 ## Read First
 

@@ -75,13 +75,18 @@ const sqlite = new Database('./data/agency.db')
 const db = drizzle(sqlite, { schema })
 
 const existing = db
-  .select({ dodoCheckoutLinks: schema.systemConfig.dodoCheckoutLinks })
+  .select({
+    checkoutLinks: schema.systemConfig.checkoutLinks,
+    dodoCheckoutLinks: schema.systemConfig.dodoCheckoutLinks,
+  })
   .from(schema.systemConfig)
   .where(eq(schema.systemConfig.id, 1))
   .all()
 
-const before = (existing[0]?.dodoCheckoutLinks as any) ?? {}
-const beforeKeys = before && typeof before === 'object' ? Object.keys(before) : []
+const beforeNew = (existing[0]?.checkoutLinks as any) ?? {}
+const beforeOld = (existing[0]?.dodoCheckoutLinks as any) ?? {}
+const effective = Object.keys(beforeNew).length > 0 ? beforeNew : beforeOld
+const beforeKeys = effective && typeof effective === 'object' ? Object.keys(effective) : []
 
 console.log(`\nBefore: ${beforeKeys.length} keys present (${beforeKeys.join(', ') || 'empty'})`)
 
@@ -94,19 +99,19 @@ if (dryRun) {
 
 db.update(schema.systemConfig)
   .set({
-    dodoCheckoutLinks: links as any,
+    checkoutLinks: links as any,
     updatedAt: new Date().toISOString(),
   })
   .where(eq(schema.systemConfig.id, 1))
   .run()
 
 const after = db
-  .select({ dodoCheckoutLinks: schema.systemConfig.dodoCheckoutLinks })
+  .select({ checkoutLinks: schema.systemConfig.checkoutLinks })
   .from(schema.systemConfig)
   .where(eq(schema.systemConfig.id, 1))
   .all()
 
-const afterKeys = after[0]?.dodoCheckoutLinks ? Object.keys(after[0].dodoCheckoutLinks as any) : []
+const afterKeys = after[0]?.checkoutLinks ? Object.keys(after[0].checkoutLinks as any) : []
 console.log(`\nAfter: ${afterKeys.length} keys present (${afterKeys.join(', ')})`)
 console.log('Checkout links updated successfully.')
 

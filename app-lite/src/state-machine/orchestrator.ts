@@ -202,6 +202,7 @@ async function getSystemConfig(db: DbClient) {
     active_niche: config.activeNiche ?? config.active_niche ?? '',
     active_cities: config.activeCities ?? config.active_cities ?? [],
     dodo_checkout_links: config.dodoCheckoutLinks ?? config.dodo_checkout_links ?? {},
+    checkout_links: config.checkoutLinks ?? config.checkout_links ?? config.dodoCheckoutLinks ?? config.dodo_checkout_links ?? {},
     maintenance_mode: config.maintenanceMode ?? config.maintenance_mode ?? false,
   }
 }

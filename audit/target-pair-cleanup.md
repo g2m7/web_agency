@@ -13,7 +13,7 @@
 | `system_config.current_phase` | 2 |
 | `system_config.active_niche` | `laundry` |
 | `system_config.active_cities` | `["Kansas City, MO", "Arlington, TX"]` |
-| `system_config.dodo_checkout_links` | `{}` (empty) |
+| `system_config.checkout_links` | `{}` (empty) |
 
 The active niche/cities do **not** match any of the 5 template-backed niches.
 
