@@ -11,7 +11,7 @@ The workflow is:
 3. **Agent** reaches out asynchronously by email — highlighting one visible issue and offering to show a better version.
 4. **Agent** handles replies, classifies intent, and triggers next steps.
 5. If the prospect requests a demo, **agent** builds a tailored mockup and sends it with pricing.
-6. **Agent** closes the client onto a monthly subscription via hosted checkout link.
+6. **Agent** closes the client onto a prepaid 6- or 12-month service commitment via hosted checkout, invoice, or payment link.
 7. **Agent** delivers hosting, managed updates, analytics visibility, a lightweight content layer, an on-site AI chat assistant, and support.
 8. **Human** reviews agent outputs during early validation, handles escalations, and makes strategic decisions.
 
@@ -29,11 +29,11 @@ The offer solves five problems for small businesses at once:
 
 ## Offer thesis
 
-A large share of small local businesses either have no website, a broken website, or an outdated one that quietly destroys conversions. They often know the site is bad but delay action because typical web projects feel expensive, slow, and uncertain. The business removes that friction by showing a better version first and selling a low-friction monthly plan instead of a large upfront build.
+A large share of small local businesses either have no website, a broken website, or an outdated one that quietly destroys conversions. They often know the site is bad but delay action because typical web projects feel expensive, slow, and uncertain. The business removes that friction by showing a better version first and selling a fixed managed-service commitment instead of a custom project quote.
 
 ## Revenue model
 
-Primary revenue is recurring monthly subscription revenue. Secondary revenue comes from add-ons such as extra pages, extra chatbot training, seasonal landing pages, content entry, review widgets, or local SEO support.
+Primary revenue is monthly-priced managed retainer revenue collected upfront for 6- or 12-month commitments until reliable automated monthly billing is available. Secondary revenue comes from add-ons such as extra pages, extra chatbot training, seasonal landing pages, content entry, review widgets, or local SEO support.
 
 ## Why the model can work
 
@@ -41,7 +41,7 @@ Primary revenue is recurring monthly subscription revenue. Secondary revenue com
 - The pitch is visual and specific rather than generic.
 - The offer is easier to buy because the customer sees the improved site before committing.
 - Delivery can be heavily templatized.
-- Monthly retainers create compounding revenue.
+- Committed retainers create predictable revenue and reduce early payment-collection risk.
 - **An AI agent operates the business 24/7 at near-zero marginal cost per client.**
 - **The 2-step sales motion (interest first, demo second) filters out tire-kickers before investing compute.**
 - **Effective hourly rate for the human operator is $140–500+ instead of $20–40.**
@@ -64,7 +64,7 @@ The client is not only buying a website. The client is buying a managed digital 
 |---|---|---|
 | Prospecting, auditing, outreach, demos | AI Agent | Google Maps scraping, site scoring, email sends, demo assembly |
 | Onboarding, delivery, support, reporting | AI Agent | Template assembly, chatbot config, monthly reports, Tier 1 support |
-| Payment setup, legal, compliance | Human | Dodo/Polar setup, LLC formation, tax filing |
+| Payment setup, legal, compliance | Human | Razorpay/PSP setup, LLC formation, tax filing |
 | Quality checks, escalations, strategy | Human | Final pre-launch review, angry customers, niche decisions |
 | Agent guardrails and prompt management | Human | What the agent can/cannot do, approval gates |
 
@@ -73,7 +73,7 @@ The client is not only buying a website. The client is buying a managed digital 
 | Normal agency | This model |
 |---|---|
 | Starts with calls and discovery | Starts with one visible issue and a question |
-| Charges big upfront project fees | Charges manageable recurring monthly fees |
+| Charges big upfront project fees | Charges fixed monthly-priced service plans, prepaid for the selected commitment |
 | Custom builds every time | Uses niche templates and repeatable systems |
 | Hands over site after launch | Stays in the loop as managed operator |
 | Sells development | Sells business outcome and convenience |
@@ -90,7 +90,7 @@ For the model to work, the business must achieve all of the following:
 - Fast outreach cycles
 - Clear pricing
 - Tight fulfillment process
-- Reliable recurring billing
+- Reliable payment collection and renewal tracking
 - Low churn after month one
 
 ## Failure modes
@@ -120,7 +120,7 @@ The model breaks when:
 
 Initial positioning should emphasize a simple promise:
 
-> A better website, managed for you every month, with hosting, analytics, chat assistant, and support included.
+> A better website, managed for you every month, with hosting, analytics, chat assistant, and support included under a clear 6- or 12-month service term.
 
 ## Strategic objective
 

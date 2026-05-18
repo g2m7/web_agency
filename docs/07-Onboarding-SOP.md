@@ -32,7 +32,7 @@ Agent collects the following from the client:
 
 ## Agent-driven onboarding workflow
 
-1. Payment confirmed (via Dodo/Polar checkout).
+1. Payment confirmed (via approved checkout, payment link, invoice, or bank transfer record).
 2. Agent sends welcome message with intake form or guided questions.
 3. Agent collects materials from the client.
 4. Agent sends one follow-up if materials are missing after 48 hours.
@@ -62,7 +62,7 @@ Do not let onboarding drag indefinitely.
 
 - If client does not send materials within 72 hours, agent builds with publicly available content and notes assumptions.
 - If the client becomes unresponsive, agent pauses nonessential customization and notifies the human operator.
-- Keep subscription terms clear regarding inactivity.
+- Keep commitment and renewal terms clear regarding inactivity.
 
 ## Welcome message contents
 

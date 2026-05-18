@@ -110,18 +110,18 @@ If improving the site ever becomes a priority, I'm here. Just reply and I'll sen
 
 ## Demo + pricing email template (Step 2 — sent only after prospect says yes)
 
-> **Price reference:** Agent fills `{{price}}` and `{{package_name}}` using the locked launch prices from doc 02: Starter = $79/mo, Growth = $129/mo, Pro = $249/mo.
+> **Price reference:** Agent fills `{{price}}`, `{{package_name}}`, `{{commitment_length}}`, and `{{commitment_total}}` using the locked launch prices from doc 02: Starter = $79/mo, Growth = $129/mo, Pro = $249/mo. The first sale is prepaid for a 6- or 12-month commitment unless automated monthly billing is explicitly approved.
 
 Thanks for the interest, {{first_name}}.
 
 Here's a cleaner version of {{business_name}}'s site, built with your existing business info:
 {{demo_link}}
 
-This can be handled as a monthly service — hosting, updates, analytics, chat assistant, and support included.
+This is handled as a managed service — hosting, updates, analytics, chat assistant, and support included.
 
-The best fit is usually the {{package_name}} plan at {{price}} / month. That includes {{included_summary}}.
+The best fit is usually the {{package_name}} plan at {{price}} / month. For the {{commitment_length}} term, the upfront payment is {{commitment_total}}. That includes {{included_summary}}.
 
-If that works, the checkout link is here: {{checkout_link}}.
+If that works, the payment link is here: {{checkout_link}}.
 
 Once payment is in, setup starts immediately.
 
@@ -131,15 +131,15 @@ Thanks for replying, {{first_name}}.
 
 Here's what a better version of your site looks like: {{demo_link}}.
 
-The {{package_name}} plan at {{price}} / month covers hosting, updates, analytics, chat assistant, and support.
+The {{package_name}} plan at {{price}} / month covers hosting, updates, analytics, chat assistant, and support. The first term is {{commitment_length}}, prepaid at {{commitment_total}}.
 
-Checkout link: {{checkout_link}}.
+Payment link: {{checkout_link}}.
 
 Happy to answer any questions.
 
 ## Objection: "Too expensive"
 
-I hear that. The {{lower_package_name}} plan at {{lower_price}} / month is a lighter option that still covers hosting, a clean site, and basic edits.
+I hear that. The {{lower_package_name}} plan at {{lower_price}} / month is a lighter option that still covers hosting, a clean site, and basic edits. The same 6- or 12-month commitment applies.
 
 Want me to send the details?
 

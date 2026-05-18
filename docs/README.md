@@ -8,7 +8,7 @@ This pack captures the full operating system for an AI-agent-operated website-re
 2. Agent audits their site and scores it.
 3. Agent sends a hook email highlighting one visible issue — no demo, just a question: "Want to see a better version?"
 4. If the prospect replies interested, agent builds a tailored demo and sends it with pricing.
-5. Agent closes the client onto a monthly subscription via hosted checkout, invoice, or payment link from an approved service-friendly PSP.
+5. Agent closes the client onto a prepaid 6- or 12-month commitment via hosted checkout, invoice, or payment link from an approved service-friendly PSP.
 6. Agent delivers hosting, managed updates, analytics, an AI chat assistant, and support.
 7. Human operator reviews quality, handles escalations, and makes strategic decisions.
 

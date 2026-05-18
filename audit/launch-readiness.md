@@ -101,13 +101,13 @@
 **What's needed:**
 - [ ] Service-friendly payment provider confirmed (Razorpay International primary; Stripe/PayPal/Wise fallback)
 - [ ] International payments enabled and tested
-- [ ] 3 payment links, invoices, or subscription products configured:
-  - Starter: $79/mo
-  - Growth: $129/mo
-  - Pro: $249/mo
-- [ ] Checkout links generated (one per plan)
-- [ ] Checkout links stored in system config (`system_config.checkout_links`; legacy `dodo_checkout_links` auto-migrated)
-- [ ] Terms of Service reviewed, hosted, and linked from checkout (`docs/24-Terms-of-Service.md`)
+- [ ] Payment links, invoices, or checkout pages configured for 6- and 12-month terms:
+  - Starter: $79/mo equivalent, prepaid for selected term
+  - Growth: $129/mo equivalent, prepaid for selected term
+  - Pro: $249/mo equivalent, prepaid for selected term
+- [ ] Payment links generated (one per package/term)
+- [ ] Checkout/payment links stored in system config (`system_config.checkout_links`; legacy `dodo_checkout_links` auto-migrated)
+- [ ] Terms of Service reviewed, hosted, and linked from checkout/payment page or invoice notes (`docs/24-Terms-of-Service.md`)
 
 **Time to set up:** ~2 hours
 **Docs reference:** `docs/10-Payments-Billing-SOP.md`, `docs/24-Terms-of-Service.md`

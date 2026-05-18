@@ -23,7 +23,7 @@ The Agency provides managed website services for local businesses. Services may 
 - Optional AI chat assistant setup where included.
 - Support according to the selected plan.
 
-The selected plan, monthly price, included page count, edit allowance, and support window are defined in `docs/02-Offer-Pricing-Packages.md` and confirmed at checkout or in writing.
+The selected plan, monthly service rate, commitment length, upfront commitment total, included page count, edit allowance, and support window are defined in `docs/02-Offer-Pricing-Packages.md` and confirmed at checkout, invoice, payment link, or in writing.
 
 ## 3. What Is Not Included
 
@@ -36,25 +36,25 @@ Unless separately agreed in writing, the service does not include:
 - Revenue, lead-volume, or search-ranking guarantees.
 - Client email hosting or management of MX records.
 - Legal, tax, medical, or regulated-industry compliance advice.
-- Ongoing work while subscription payments are delinquent.
+- Ongoing work after the committed term ends if renewal payment is delinquent.
 
 ## 4. Payment and Billing
 
-Services are billed as a monthly recurring subscription through the checkout provider shown at purchase.
+Services are monthly-priced and billed upfront for the selected 6- or 12-month commitment through the checkout provider, invoice, payment link, or bank-transfer method shown at purchase.
 
 The first payment must clear before production launch unless the Agency grants a written exception.
 
-The Client authorizes recurring billing until cancellation. Failed payments may pause nonessential work and may lead to suspension under the billing workflow in `docs/10-Payments-Billing-SOP.md`.
+Automatic recurring billing applies only if the selected payment provider supports it and the Client accepts it in writing. Otherwise, renewal is handled by a new payment link, invoice, or transfer request before the committed term ends. Failed or missing renewal payments may pause nonessential work and may lead to suspension under the billing workflow in `docs/10-Payments-Billing-SOP.md`.
 
 ## 5. Cancellation
 
-The Client may cancel future renewals by contacting support or using the payment provider's customer portal if available.
+The Client may stop future renewal by contacting support or using the payment provider's customer portal if available.
 
-Cancellation stops future billing. It does not create a refund for work already delivered or for the current billing period unless the Agency grants a written exception.
+Cancellation stops future renewal after the committed term. It does not create a refund for work already delivered or for the active committed term unless the Agency grants a written exception.
 
 ## 6. Refunds
 
-Payments are generally non-refundable once work has started or service access has been provided.
+Payments are generally non-refundable once work has started or service access has been provided. Prepaid service remains available through the active committed term unless there is abuse, nonpayment for renewal, security risk, or a written exception.
 
 Any refund exception must be approved by a human operator and recorded in writing.
 
@@ -86,7 +86,7 @@ Client-owned domains are the default. The Client remains responsible for domain 
 
 If the Agency registers a domain on the Client's behalf as an exception, the Client retains beneficial ownership and the Agency will document that in the client record.
 
-On cancellation, hosted service remains available for a 7-calendar-day grace period unless there is abuse, nonpayment, security risk, or a written exception. After that period, the Agency may remove hosted files and staging previews.
+After cancellation or non-renewal, hosted service remains available until the active committed term ends, followed by a 7-calendar-day grace period unless there is abuse, security risk, or a written exception. After that period, the Agency may remove hosted files and staging previews.
 
 ## 10. Data Isolation
 
@@ -106,7 +106,7 @@ The service is provided on a commercially reasonable, managed-service basis.
 
 ## 13. Limitation of Liability
 
-To the maximum extent permitted by applicable law, the Agency's liability is limited to the amount paid by the Client for the service during the most recent one-month billing period.
+To the maximum extent permitted by applicable law, the Agency's liability is limited to one month of service fees calculated from the Client's selected monthly service rate.
 
 The Agency is not liable for indirect, incidental, consequential, special, punitive, or lost-profit damages.
 

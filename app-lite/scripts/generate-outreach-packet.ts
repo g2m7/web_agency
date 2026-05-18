@@ -217,10 +217,11 @@ function generateDraft(row: CsvRow, niche: string, city: string): { subject: str
   const template = NICHE_ANGLES[niche.toLowerCase()] ?? GENERIC_TEMPLATE
   const extractedName = extractFirstName(row.business_name)
   const greeting = extractedName ? extractedName : 'there'
+  const leadCity = row.city || city
 
   const subject = template.subject.replace('{{business_name}}', row.business_name)
   const body = template
-    .body(greeting, city)
+    .body(greeting, leadCity)
     .replace(/\{\{business_name\}\}/g, row.business_name)
 
   const fullBody = body + '\n\n' + FOOTER

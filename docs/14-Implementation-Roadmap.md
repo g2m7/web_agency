@@ -11,7 +11,7 @@
 
 ## Phase 2: Agent foundation
 
-- Set up Dodo Payments with subscription checkout links
+- Set up Razorpay International or another service-friendly PSP with 6- and 12-month payment links/invoices
 - Build the agent's first capability: Google Maps prospecting + auto-scoring
 - Build the agent's audit capability (screenshot + score + issue identification)
 - Build the niche template (see Template Tech Spec below)
@@ -97,8 +97,8 @@ niche-template/
 
 ## Phase 5: First closes
 
-- Agent handles full flow: prospect → hook email → reply → demo → pricing → checkout
-- Agent collects payment via Dodo checkout link
+- Agent handles full flow: prospect → hook email → reply → demo → pricing → payment link/invoice
+- Agent collects prepaid 6- or 12-month commitment via approved payment link or invoice
 - Agent drives onboarding (intake form, material collection)
 - Agent assembles site from template
 - **Human does final quality review before every launch**
@@ -114,13 +114,13 @@ niche-template/
 - Build monitoring dashboard (agent tasks/day, error rate, costs)
 - Reach 10 active clients
 - Measure retention and support load
-- Confirm recurring cash flow stability
+- Confirm renewal and committed-retainer cash flow stability
 
 ## Phase 7: Entity and expansion
 
 - Form US LLC (Wyoming or Delaware, ~$300–500)
-- Consider migrating from Dodo to Stripe for better margins
-- **Introduce annual pricing option** (e.g., 2 months free for annual commitment) — deferred until monthly model is proven and churn data supports discounting
+- Consider migrating to Stripe or another recurring-billing platform once entity, tax, and service-category support are clean
+- Review whether 12-month commitments should receive any incentive only after churn data supports it; do not offer discounts without human approval
 - Add second niche using proven agent playbook
 - Hire VA for final QA if human review time becomes a bottleneck
 - Target 25–50 clients

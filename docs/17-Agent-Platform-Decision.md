@@ -63,7 +63,7 @@ This is the master reference document for building the agent system. All impleme
 | Template-based site assembly with data isolation | Generic "Frontend Developer" + "CMS Developer" prompts | No niche templates, no isolation enforcement |
 | Tiered support (T1 agent / T2 draft / T3 human) | Generic "Support Responder" with SLA YAML | No enforcement of our escalation rules |
 | Phased rollout with removable quality gates | No concept of phased autonomy | Completely absent |
-| Dodo/Polar checkout + billing state monitoring | "Finance Tracker" with budget advice | No payment integration |
+| Service-friendly checkout/payment-link/invoice + billing state monitoring | "Finance Tracker" with budget advice | No payment integration |
 | Objection handling with our specific responses | Generic sales objection theory | Would invent responses violating our guardrails |
 
 ### What to reuse
@@ -86,7 +86,7 @@ Three things from the repo are genuinely valuable as reference:
 | `website-audit` | 05-Website-Audit-Rubric | "Audit [URL]" or auto-called by lead-gen | Phase 3: human spot-checks 5/week |
 | `outreach-sales` | 06-Outreach-Sales | "Run outreach on these leads" or after lead-gen | Phase 3: human reviews every email |
 | `demo-builder` | 06 (Step 2) + 08 (Stage 1) | Prospect replies "interested" → auto by outreach-sales | Phase 4: human reviews every demo |
-| `onboarding` | 07-Onboarding | Payment confirmed via Dodo/Polar webhook | Human final review before every launch (never removed) |
+| `onboarding` | 07-Onboarding | Payment confirmed via approved checkout, invoice, payment link, bank transfer, or provider webhook | Human final review before every launch (never removed) |
 | `delivery-ops` | 08-Delivery-Operations | Called by onboarding, or ongoing maintenance | Human reviews structural changes |
 | `support-retention` | 09-Support-Retention | Client message, monthly cycle, or churn signal | Tier 2: human approves; Tier 3: human only |
 
@@ -95,7 +95,7 @@ Three things from the repo are genuinely valuable as reference:
 ```
 lead-gen → website-audit → outreach-sales → demo-builder → [payment] → onboarding → delivery-ops → support-retention
                                               ↓                                    ↑
-                                         Dodo/Polar checkout              ongoing operations
+                                      payment link/invoice              ongoing operations
 ```
 
 ---
@@ -245,7 +245,7 @@ Priority tier: Hot / Warm / Low
 This is a **non-negotiable structural rule**, not a preference:
 
 - **Step 1 (Hook email):** Highlight one visible issue, show relevance, ask one question. NO demo. NO link. NO pricing. Under 80 words.
-- **Step 2 (Demo + pricing email):** Sent ONLY after prospect replies positively. Includes demo link, plan details, price, checkout link.
+- **Step 2 (Demo + pricing email):** Sent ONLY after prospect replies positively. Includes demo link, plan details, monthly rate, commitment total, and payment link/invoice.
 
 #### Happy path
 
@@ -271,7 +271,7 @@ This is a **non-negotiable structural rule**, not a preference:
    - On demo delivery, send demo email with:
      - Demo preview link
      - Plan name + price + what's included
-     - Dodo/Polar checkout link
+     - Approved payment link or invoice
 8. If prospect has objections, apply approved responses:
 
 #### Objection handling scripts
@@ -281,7 +281,7 @@ This is a **non-negotiable structural rule**, not a preference:
 | Too expensive | Reframe around management + ongoing support. Offer lower package. NO discounts without human approval. |
 | "Is this custom?" | "Adapted to your business, built on a proven structure for faster launch and lower cost." |
 | "Can we get on a call?" | Offer quick 5-minute walkthrough. Keep optional, don't block the sale on a call. |
-| "Why should I trust you?" | Point to demo built with their own content. Mention cancel-anytime. Brief and confident. |
+| "Why should I trust you?" | Point to demo built with their own content. Keep commitment, scope, and non-guarantee terms clear. Brief and confident. |
 | Already has provider | "No worries. If things change, I'm here." |
 | Not a priority | "Totally understand. I'll leave the demo link here in case it becomes useful later." |
 
@@ -300,7 +300,7 @@ The agent MUST NOT:
 The agent MUST:
 - Use prospect's real business name and city in every email
 - Reference a specific visible issue from the audit
-- Include checkout link only after interest is confirmed
+- Include payment link or invoice only after interest is confirmed
 - Log every interaction, reply, and objection
 - Classify every reply (interested / not interested / objection / question / no response)
 
@@ -376,7 +376,7 @@ Per lead, track:
 6. Draft demo email using template from SOP 15:
    - Preview link
    - Recommended plan name + price + what's included
-   - Dodo/Polar checkout link
+   - Approved payment link or invoice
 7. Log demo as sent with date, package discussed, prospect ID
 
 #### Rules
@@ -404,12 +404,12 @@ Per lead, track:
 ### Skill 5: onboarding
 
 **Maps to:** SOP 07-Onboarding
-**Triggers:** Payment confirmed via Dodo/Polar webhook
+**Triggers:** Payment confirmed via approved checkout, invoice, payment link, bank transfer, or provider webhook
 **Inputs:** Payment confirmation, client contact info, package selected
 
 #### Happy path
 
-1. Payment confirmed (Dodo/Polar checkout complete)
+1. Payment confirmed for the selected 6- or 12-month commitment
 2. Agent sends welcome message:
    - Thank you + plan confirmation
    - What happens next
@@ -702,7 +702,7 @@ From SOP 14-Implementation-Roadmap. Each skill must know which phase we're in an
 
 ### Phase 2: Agent foundation
 - Build all 7 skills
-- Set up Dodo/Polar checkout
+- Set up approved PSP/payment links/invoices for 6- and 12-month terms
 - Build first niche template
 - Prepare analytics, chatbot, CMS as reusable configs
 

@@ -71,7 +71,7 @@ Default recommendation:
 
 ## Scope boundaries
 
-The base subscription should not include:
+The base managed service should not include:
 
 - Full custom software development
 - Complex CRM integrations
@@ -96,9 +96,9 @@ Add-ons should be standardized and priced separately:
 
 ## Guarantee policy
 
-A soft guarantee can reduce friction:
+A soft guarantee can reduce friction, but it must not conflict with the prepaid commitment:
 
-- Cancel anytime after the first billing cycle.
+- Cancel future renewal after the initial 6- or 12-month committed term.
 - If delivery cannot begin due to missing client materials, the subscription remains active unless a written exception is granted.
 - Do not offer open-ended money-back guarantees unless margins and workflow can absorb abuse.
 
@@ -106,21 +106,24 @@ A soft guarantee can reduce friction:
 
 Billing should be simple:
 
-- Monthly auto-renewing subscription
-- One primary payment method on file
-- Renewal attempts for failed payments
+- Monthly price shown as the service rate
+- First sale collected as a prepaid 6- or 12-month commitment
+- One approved payment link, invoice, or checkout page per package/term
+- Renewal reminder before the committed term ends
 - Suspension after defined grace window
 - Reactivation only after successful payment
+
+Do not promise automatic monthly card debits until the payment provider and account category support them. During validation, quote the monthly rate and collect the selected commitment amount upfront.
 
 ## Offer framing for sales
 
 Use language like:
 
 - Better website, managed every month
-- No big upfront project fee
+- Fixed 6- or 12-month service commitment instead of a custom project quote
 - Hosting, analytics, chat assistant, and support included
 - Fast launch with your existing business content
-- Cancel anytime if it is not useful
+- Stop future renewal after the committed term if it is not useful
 
 ## What must be consistent
 
@@ -128,6 +131,7 @@ The following must be identical across all sales material:
 
 - Package names
 - Monthly price points
+- Commitment length and upfront total
 - What is included
 - What is excluded
 - Edit limits

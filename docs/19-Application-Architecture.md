@@ -16,7 +16,7 @@ This document is the concrete architecture spec for the active application layer
 | ORM | Drizzle ORM |
 | Job queue | Database-backed `jobs` table, polled by `src/jobs/workers.ts` |
 | Email provider | Resend service abstraction in `src/services/email.ts` |
-| Payments | Dodo primary during validation; Polar-compatible wording remains acceptable where docs discuss provider options |
+| Payments | Service-friendly PSP/payment-link or invoice flow during validation; first clients use prepaid 6- or 12-month commitments |
 | Client sites | Static exports served from VPS paths by Nginx |
 | Dashboard | Single-file UI at `app-lite/public/index.html` |
 
@@ -30,7 +30,7 @@ As of the latest local DB check on 2026-05-07:
 - `email_approval_required = true`
 - `demo_approval_required = true`
 - `launch_approval_required = true`
-- `checkout_links = {}` (provider-neutral; legacy `dodo_checkout_links` migrated automatically)
+- `checkout_links = {}` (provider-neutral payment links/invoices for 6- and 12-month terms; legacy `dodo_checkout_links` migrated automatically)
 
 Operationally, the repo has some Phase 3/4 assets already built, but the system should still be treated as **Phase 2: Agent foundation** until the launch blockers in `audit/launch-readiness.md` are cleared and a controlled Phase 3 outreach batch is intentionally started.
 
@@ -249,8 +249,8 @@ Before moving from Phase 2 to Phase 3:
 - CAN-SPAM footer ready with physical address and opt-out.
 - One city+niche pair selected for the first controlled sprint.
 - Human has reviewed the first lead list and hook emails.
-- Dodo account/products/checkout links configured.
-- ToS URL linked from checkout.
+- Approved PSP, payment links, invoices, or bank-transfer instructions configured for 6- and 12-month terms.
+- ToS URL linked from checkout/payment page or invoice notes.
 - Preview hosting works end to end.
 
 Before moving from Phase 3 to Phase 4:

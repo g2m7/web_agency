@@ -171,15 +171,15 @@ The app is not launch-ready just because tests pass. Before Phase 3 outreach:
 - Resend or another sender is configured.
 - CAN-SPAM footer and suppression process exist.
 - One approved/template-backed city+niche pair is selected.
-- Checkout links are stored in `system_config.checkout_links` (provider-neutral; legacy `dodo_checkout_links` auto-migrated).
-- ToS URL is linked from checkout.
+- Approved payment links/invoices for 6- and 12-month terms are stored in `system_config.checkout_links` (provider-neutral; legacy `dodo_checkout_links` auto-migrated).
+- ToS URL is linked from checkout/payment page or invoice notes.
 - Preview deploy path works end to end.
 - Human review gates are enabled.
 
 Before first paid launch:
 
 - Payment webhook or manual billing record confirms first payment.
-- Client record has plan, price, checkout link used, and subscription ID if available.
+- Client record has plan, monthly service rate, commitment length, upfront total, payment link/invoice used, and subscription/invoice/reference ID if available.
 - Intake data is stored.
 - Final human launch approval is recorded.
 - Deployment record stores preview/live URL, QA result, and data isolation result.

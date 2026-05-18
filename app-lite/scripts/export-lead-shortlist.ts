@@ -1,6 +1,6 @@
 import { Database } from 'bun:sqlite'
 
-function parseArgs(): { niche: string; city: string; limit: number; out: string } {
+function parseArgs(): { niche: string; cities: string[]; cityLabel: string; limit: number; out: string } {
   const args = process.argv.slice(2)
   const get = (flag: string): string | undefined => {
     const idx = args.indexOf(flag)
@@ -8,16 +8,18 @@ function parseArgs(): { niche: string; city: string; limit: number; out: string 
   }
 
   const niche = get('--niche')
-  const city = get('--city')
-  if (!niche || !city) {
-    console.error('Usage: bun scripts/export-lead-shortlist.ts --niche <niche> --city <city> [--limit 20] [--out path]')
+  const cityArg = get('--city')
+  if (!niche || !cityArg) {
+    console.error('Usage: bun scripts/export-lead-shortlist.ts --niche <niche> --city <city[,city2]> [--limit 20] [--out path]')
     process.exit(1)
   }
 
+  const cities = cityArg.split(',').map((city) => city.trim()).filter(Boolean)
   const today = new Date().toISOString().slice(0, 10)
   return {
     niche,
-    city,
+    cities,
+    cityLabel: cities.join(', '),
     limit: parseInt(get('--limit') ?? '20', 10),
     out: get('--out') ?? `../outreach/lead-shortlist-${today}.csv`,
   }
@@ -60,22 +62,23 @@ function csvEscape(val: string): string {
   return val
 }
 
-const { niche, city, limit, out } = parseArgs()
+const { niche, cities, cityLabel, limit, out } = parseArgs()
 
 const db = new Database('./data/agency.db', { readonly: true })
 
+const placeholders = cities.map(() => '?').join(',')
 const rows = db
   .query(
     `SELECT business_name, niche, city, state, website_url, email, phone,
             audit_data, source
      FROM leads
-     WHERE niche = ? AND city = ?`
+     WHERE niche = ? AND city IN (${placeholders})`
   )
-  .all(niche, city) as LeadRow[]
+  .all(niche, ...cities) as LeadRow[]
 
 db.close()
 
-console.log(`Scanned: ${rows.length} leads for ${niche} / ${city}`)
+console.log(`Scanned: ${rows.length} leads for ${niche} / ${cityLabel}`)
 
 const seenNames = new Set<string>()
 const seenSites = new Set<string>()

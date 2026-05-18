@@ -2,7 +2,7 @@
 
 ## Objective
 
-Convert qualified bad-website prospects into paying monthly retainer clients using a 2-step, agent-operated, async sales process.
+Convert qualified bad-website prospects into paying committed retainer clients using a 2-step, agent-operated, async sales process.
 
 ## Sales philosophy
 
@@ -20,7 +20,7 @@ The first email does NOT include a demo. It highlights one visible issue, shows 
 
 ### Step 2: Demo + pricing email (agent sends only on positive reply)
 
-When a prospect replies interested, the agent builds a tailored demo using the niche template + the prospect's real business content, then sends it with pricing and a checkout link.
+When a prospect replies interested, the agent builds a tailored demo using the niche template + the prospect's real business content, then sends it with pricing and a payment link or invoice.
 
 - Higher demo quality (fewer demos = more care per demo)
 - Higher close rate (demo is a reward for engagement, not a cold attachment)
@@ -34,7 +34,7 @@ When a prospect replies interested, the agent builds a tailored demo using the n
 4. Agent follows up on a fixed sequence.
 5. If prospect replies interested, agent builds a demo and sends it with pricing.
 6. Agent handles objections and answers questions.
-7. Agent sends checkout link and confirms payment.
+7. Agent sends payment link or invoice and confirms payment.
 
 ## The first email must do three things
 
@@ -45,9 +45,9 @@ When a prospect replies interested, the agent builds a tailored demo using the n
 ## The second email (demo email) must do four things
 
 - Deliver the demo link
-- Explain what is included in the monthly plan
-- State the price clearly
-- Provide a checkout link as the next step
+- Explain what is included in the monthly-priced plan
+- State the monthly rate, commitment length, and upfront commitment total clearly
+- Provide a payment link or invoice as the next step
 
 ## Outreach rules
 
@@ -85,8 +85,8 @@ Agent builds the demo using the niche template + their business content.
 Agent sends demo email with:
 - Demo link
 - What is included in the plan
-- Price
-- Checkout link
+- Monthly rate, selected commitment term, and upfront total
+- Payment link or invoice
 
 ### If prospect replies with questions or objections
 Agent classifies the objection and responds using the objection handling guide below.
@@ -110,7 +110,7 @@ Complete the sequence and archive the lead.
 
 ### If they ask "Why should I trust you?"
 - Point to the demo built with their own content.
-- Mention cancel-anytime policy.
+- Keep the 6- or 12-month term, scope, and non-guarantee terms clear.
 - Keep it brief and confident.
 
 ## Email infrastructure
@@ -188,7 +188,7 @@ The agent MUST NOT:
 The agent MUST:
 - Use the prospect's real business name and city in every email
 - Reference a specific visible issue from the audit
-- Include checkout link only after interest is confirmed
+- Include payment link or invoice only after interest is confirmed
 - Log every interaction, reply, and objection
 - Classify every reply (interested / not interested / objection / question)
 
@@ -210,11 +210,13 @@ A lead is considered closed when:
 
 Before taking payment, the agent confirms:
 - Chosen package
-- Monthly price
+- Monthly service rate
+- Initial commitment length
+- Upfront commitment total
 - What is included
 - Expected launch timeline
 - Who provides missing content if needed
-- Cancellation terms
+- Renewal and cancellation terms
 
 ## Sales tracking fields
 

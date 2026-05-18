@@ -36,7 +36,7 @@ Components:
 - Bun installed.
 - Repo cloned on the VPS.
 - Sender domain and Resend key ready before outreach.
-- Dodo checkout links and ToS URL ready before taking payment.
+- Approved PSP/payment links or invoices and ToS URL ready before taking payment.
 
 ## Directory Layout
 
@@ -291,6 +291,6 @@ Do not run a real outreach batch until:
 - SPF/DKIM/DMARC pass.
 - Resend or equivalent sender is verified.
 - CAN-SPAM footer and suppression process are ready.
-- Dodo products and checkout links exist.
-- Terms of Service URL is linked in checkout.
+- Approved payment links, invoices, or bank-transfer instructions exist for 6- and 12-month terms.
+- Terms of Service URL is linked in checkout/payment page or invoice notes.
 - Preview URL has been tested from a real browser.

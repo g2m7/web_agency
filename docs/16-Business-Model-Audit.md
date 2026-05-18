@@ -284,7 +284,7 @@ The original pricing now works economically. However:
 
 **The main reason to still raise prices:** client quality. At $59 you attract the cheapest, most demanding clients who churn fast. At $149+ you attract business owners who value the service and stay.
 
-**Annual pricing is still recommended** — 2 months free for annual commitment. Reduces churn decisions and improves cash flow.
+**Prepaid commitments are now the validation-stage default** because automated monthly card debits are not fully available for this service category. Use 6- or 12-month terms; do not offer annual discounts until churn data supports it and a human approves the incentive.
 
 ---
 
@@ -316,7 +316,7 @@ The original pricing now works economically. However:
 ## 9. Revised Immediate Action Plan
 
 ### This Week
-1. Set up Dodo Payments with subscription checkout links
+1. Set up Razorpay International or another service-friendly PSP with 6- and 12-month payment links/invoices
 2. Pick ONE niche and ONE mid-size US city
 3. Build one complete, polished niche template
 4. Build the agent's first capability: prospecting + audit scoring

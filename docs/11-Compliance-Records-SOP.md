@@ -15,7 +15,7 @@ For every client, keep:
 - Sales messages and acceptance
 - Package chosen
 - Invoice or payment record
-- Subscription ID or checkout proof
+- Subscription ID, invoice ID, transfer reference, or checkout proof
 - Onboarding data
 - Launch date
 - Support history
@@ -69,7 +69,7 @@ B2B emails have more flexibility than B2C marketing emails. The hook emails as w
 - Payment provider statement
 - Bank credit proof
 - Remittance / inward advice if available
-- Mapping to one or more customer subscriptions
+- Mapping to one or more customer payment records or committed service terms
 
 ## Tax hygiene
 
