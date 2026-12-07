@@ -24,7 +24,7 @@ export const CLIENT_STATUSES = [
 
 export type ClientStatus = (typeof CLIENT_STATUSES)[number]
 
-export const PLAN_NAMES = ['starter', 'growth', 'pro'] as const
+export const PLAN_NAMES = ['care', 'starter', 'growth', 'pro'] as const
 export type PlanName = (typeof PLAN_NAMES)[number]
 
 export const PRIORITY_TIERS = ['hot', 'warm', 'low'] as const
@@ -155,30 +155,6 @@ export interface TransitionRule {
   skill: string | null
   policyCheck: string
   humanGate: string
-}
-
-export const PLAN_PRICES: Record<PlanName, { launchPrice: number; min: number; max: number }> = {
-  starter: { launchPrice: 79, min: 59, max: 79 },
-  growth: { launchPrice: 129, min: 99, max: 149 },
-  pro: { launchPrice: 249, min: 199, max: 299 },
-}
-
-export const PLAN_EDITS: Record<PlanName, number> = {
-  starter: 0,
-  growth: 3,
-  pro: 5,
-}
-
-export const PLAN_PAGES: Record<PlanName, number> = {
-  starter: 5,
-  growth: 8,
-  pro: 12,
-}
-
-export const PLAN_SUPPORT_WINDOW_HOURS: Record<PlanName, number> = {
-  starter: 24,
-  growth: 4,
-  pro: 1,
 }
 
 export interface SystemConfigValues {

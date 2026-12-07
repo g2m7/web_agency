@@ -1,16 +1,12 @@
 import type { LeadStatus, ClientStatus, TransitionRule } from '../types'
 
 export const LEAD_TRANSITIONS: TransitionRule[] = [
-  { from: 'new', to: 'scored', trigger: 'lead-gen completes', skill: 'lead-gen', policyCheck: '—', humanGate: 'Phase 3: human reviews list' },
-  { from: 'scored', to: 'contacted', trigger: 'outreach-sales sends hook', skill: 'outreach-sales', policyCheck: 'Verify: no demo link, no pricing, under 80 words', humanGate: 'Phase 3: human approves email' },
-  { from: 'contacted', to: 'replied_interested', trigger: 'Reply classified as interested', skill: 'outreach-sales', policyCheck: 'Verify: classification confidence > threshold', humanGate: '—' },
-  { from: 'contacted', to: 'replied_objection', trigger: 'Reply classified as objection/question', skill: 'outreach-sales', policyCheck: 'Verify: classification confidence > threshold', humanGate: '—' },
-  { from: 'contacted', to: 'archived', trigger: 'No response after sequence', skill: 'outreach-sales', policyCheck: '—', humanGate: '—' },
-  { from: 'replied_interested', to: 'demo_sent', trigger: 'demo-builder deploys', skill: 'demo-builder', policyCheck: 'Verify: interest confirmed, data isolation OK', humanGate: 'Phase 4: human reviews demo' },
-  { from: 'replied_objection', to: 'demo_sent', trigger: 'Objection resolved, interest confirmed', skill: 'outreach-sales', policyCheck: 'Verify: interest confirmed', humanGate: 'Phase 4: human reviews demo' },
-  { from: 'replied_objection', to: 'archived', trigger: 'Objection not resolved', skill: 'outreach-sales', policyCheck: '—', humanGate: '—' },
-  { from: 'demo_sent', to: 'paid', trigger: 'Dodo/Polar webhook', skill: null, policyCheck: 'Idempotency check', humanGate: '—' },
-  { from: 'demo_sent', to: 'lost', trigger: 'Prospect declines or no response', skill: 'outreach-sales', policyCheck: '—', humanGate: '—' },
+  { from: 'new', to: 'replied_interested', trigger: 'Owner requests a preview', skill: null, policyCheck: '—', humanGate: 'Operator verifies request' },
+  { from: 'new', to: 'archived', trigger: 'Request closed', skill: null, policyCheck: '—', humanGate: '—' },
+  { from: 'replied_interested', to: 'demo_sent', trigger: 'Operator sends reviewed preview', skill: null, policyCheck: 'Verify interest and client isolation', humanGate: 'Operator reviews preview' },
+  { from: 'replied_interested', to: 'archived', trigger: 'Request closed', skill: null, policyCheck: '—', humanGate: '—' },
+  { from: 'demo_sent', to: 'paid', trigger: 'Deposit confirmed', skill: null, policyCheck: '—', humanGate: 'Operator reconciles invoice' },
+  { from: 'demo_sent', to: 'lost', trigger: 'Request closed without sale', skill: null, policyCheck: '—', humanGate: '—' },
 ]
 
 export const CLIENT_TRANSITIONS: { from: ClientStatus; to: ClientStatus; trigger: string; humanGate: string }[] = [

@@ -42,7 +42,7 @@ leadRoutes.post('/', async (c) => {
   const db = getDb()
   const data = await c.req.json()
   try {
-    const lead = await db.create({ collection: 'leads', data })
+    const lead = await db.create({ collection: 'leads', data: { source: 'owner_request', ...data } })
     return c.json(lead, 201)
   } catch (err) {
     return c.json({ error: err instanceof Error ? err.message : 'Create failed' }, 400)

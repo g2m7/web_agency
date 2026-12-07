@@ -21,9 +21,8 @@
     "market:rank": "bun scripts/generate-niche-city-pairs.ts --export"
   },
   "dependencies": {
-    "hono": "^4.7.0",
     "drizzle-orm": "^0.45.2",
-    "resend": "^4.6.0",
+    "hono": "^4.7.0",
     "zod": "^3.24.0"
   },
   "devDependencies": {

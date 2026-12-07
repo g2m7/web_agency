@@ -2,7 +2,6 @@ import type { DbClient } from '../db'
 import type { LeadStatus, ClientStatus, PolicyAction } from '../types'
 import { isValidLeadTransition, isValidClientTransition, getLeadTransition } from './states'
 import { runPolicyCheck } from '../policy/engine'
-import { scheduleAfterTransition } from '../jobs/scheduler'
 
 interface TransitionOptions {
   triggeredBy: string
@@ -79,8 +78,6 @@ export async function transitionLead(
     },
   })
 
-  await scheduleAfterTransition(db, 'lead', leadId, toStatus)
-
   return { success: true }
 }
 
@@ -149,8 +146,6 @@ export async function transitionClient(
       policy_check_result: 'pass',
     },
   })
-
-  await scheduleAfterTransition(db, 'client', clientId, toStatus)
 
   return { success: true }
 }
