@@ -1,11 +1,34 @@
 # Handoff
 
-## Current direction · 2026-12-14
+## Alignment and simplified loop · 2026-12-21
+
+- Done. Reconciled `../sarbaa` (`AGENTS.md`, `docs/business/README.md`, `docs/business/custom-manufacturers.md`) with this repo's sole commercial direction: Indian commercial kitchen fabricators and US food truck / concession trailer builders. Parked remodeler, home-show, GS Workforce and HiFi tracks for 14 days.
+- Adopted simplified 4-step written loop (no sales call required):
+  1. Confirm the pain first via 5 manual written messages to Indian commercial kitchen fabricators already in the 15-shop tracker (7 India, 8 US) this week; queue US food truck builders for the week of 5 January. No pitch and no links in the first message.
+  2. Trust destination: `sarbaa.com` (Silk homepage) plus a planned dedicated non-slop landing page on `sarbaa.com` specifically for custom kitchen fabricators and food truck / concession trailer builders.
+  3. Skip the call: after an owner confirms what they keep chasing, ask in writing if they will look at a small private interactive quote-form sample, and build it only after an explicit yes.
+  4. Close in writing: 4-line scope, 5-7 day timeline, 50/50 split invoice. Stay open to delivering either the 3-page site plus guided quote intake OR a standalone guided quote flow if buyers do not want a full site rebuild.
+- Pause further research-automation or Excel-sync tuning until the first 5 manual Indian owner messages are sent.
+- Next. (1) Publish Silk on `sarbaa.com`. (2) Design and build the dedicated manufacturer landing page in `../sarbaa`. (3) Send 5 manual pain-confirmation messages to Indian kitchen fabricators from the current tracker.
+
+## Current direction · 2026-12-21
+
+- Active. Cloud Sarbaa daily lead research at 09:00 IST returns cumulative results in ChatGPT. Local Sarbaa Excel catch-up at 10:00 IST imports reviewed new results when Codex is available. This replaces the device-only research schedule below. Baseline 7 India and 8 US. No outreach.
+- Pending. Verify first cloud result and local import after both run. Cloud cannot access local Excel. Check for incomplete history or truncated results before relying on catch-up.
+
+- Done. Device-only Codex schedule “Sarbaa daily lead research” active daily at 09:00 IST. Uses public search and existing screen/sync commands. Hidden Chrome debugging launch was blocked. DNS failures now leave emails unverified with Windows DNS fallback. Use fresh screening instead of the stale Dec 14 enriched export.
+- Manual run. Reviewed and added five shops per market. Reopened Excel and verified 15 Research rows (7 India, 8 US), existing rows, source links and formulas. Repeat import skipped all ten. No outreach. Backup in plans/manufacturer-research/staging/backups/Lead-pipeline-20261220-232758.xlsx.
+- Pending. First unattended run due Dec 21. Keep this device awake with Codex open. Review results and verify owner involvement and mailboxes. Stop at 25 per market for review. This supersedes the earlier batch counts and scheduling notes.
 
 - Done. [Operating playbook](docs/README.md) and [sole active plan](plans/manufacturer-research/README.md) now prioritize owner-operated custom manufacturers. The 100-brand comparison is background research. All older priorities below are superseded.
-- In progress. Validate a guided pre-quote brief for independent US food truck and concession trailer builders. Keep the sales process in writing. No active scheduled outreach.
+- Done. Added the [lead research SOP](plans/manufacturer-research/README.md) and [Excel tracker](outputs/01a273be-2fff-7172-8a6a-36d65ac7b895/Lead-pipeline.xlsx) with two Indian and three US candidates. India setup is ₹50,000 split equally, with yearly care pending fee approval. US pricing unchanged.
+- In progress. Validate repeated pre-quote follow-up with Indian commercial kitchen fabricators and US food truck and concession trailer builders. Screen 25 per market and seek five substantive written owner replies in each. No outreach sent or scheduled.
 - Blockers. No confirmed combination of hands-on owner, recurring follow-up cost and willingness to pay. No approved custom software scope.
-- Next. Screen up to 50 shops for direct owner involvement and written access. Recheck M&R and Hitch-Hiker first. Seek five owner conversations before building. Keep other campaigns paused.
+- Research · 2026-12-14. [M&R](https://www.mr-trailers.com/history) lists Richard Willis as owner and concession designer for [pre-build layouts](https://www.mr-trailers.com/about-richard-willis/). His [press contact](https://prunderground.com/newsroom/mr-specialty-trailers-and-trucks) is for story questions. [Hitch-Hiker](https://www.hitch-hiker.com/) lists president Jeff Swartz directly and [quotes from sketches](https://www.hitch-hiker.com/hitch-hiker-process). [Quality Trailers](https://qualityfoodtrailers.com/contact-us/) lists shared sales email. Who collects initial specs, recent deliveries and budget remain unverified across all three. No messages sent.
+- India research · 2026-12-14. Testing custom commercial kitchen fabricators alongside US builders. [Mastermind, Mumbai](https://www.mastermindkitchenequipment.in/contact) names owner Umesh Kshirsagar and asks for project dimensions. [Acutus, Ahmedabad](https://www.acutuskitchenequipment.com/about/founder/) documents founder production oversight and [site visits](https://www.acutuskitchenequipment.com/contact/). Both publish business email and WhatsApp. Owner intake, recent builds, budget and speed to close remain unverified. [Cartsmith, Noida](https://cartsmith.in/about) is a comparison only. Co-founder Nitin handles briefs and quotes and already has a quote builder. No outreach or pricing changes.
+- Next. Verify a current business email for Richard and who handles first estimates at Mastermind and Acutus. Add three Indian and two US shops to finish the first daily batch. Confirm the annual India care fee before quoting.
+
+- Automation check · 2026-12-15. No matching local Codex schedule, Windows task or running research process found. Chrome on port 19222 was unreachable. On a temporary tracker copy, 17 staged records added 16 rows and skipped one shared email. Repeating added zero. Live tracker remains at five. Bun MX lookups returned ECONNREFUSED for all four Indian domains while Windows found mail servers for each. Next keep lookup failures unverified, recheck staged emails and test discovery with the research Chrome profile before scheduling. Retired watcher left off.
 
 ## Historical log · superseded
 
