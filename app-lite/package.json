@@ -18,7 +18,10 @@
     "db:migrate": "bun x drizzle-kit migrate",
     "db:studio": "bun x drizzle-kit studio",
     "market:seed": "bun scripts/seed-market-universe.ts",
-    "market:rank": "bun scripts/generate-niche-city-pairs.ts --export"
+    "market:rank": "bun scripts/generate-niche-city-pairs.ts --export",
+    "buyer:watch": "bun scripts/buyer-watch.ts",
+    "buyer:loop": "bun scripts/buyer-watch.ts --loop --interval 15",
+    "buyer:digest": "bun scripts/buyer-watch.ts --digest"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.2",

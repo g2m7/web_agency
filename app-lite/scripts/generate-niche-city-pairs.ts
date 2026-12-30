@@ -193,7 +193,7 @@ if (exportCsv) {
     header.join(','),
     ...rows.map((row) => header.map((col) => csvEscape(col === 'evaluated_date' ? row.evaluated_at : row[col])).join(',')),
   ]
-  const out = '../data/niche-city-scorecard.csv'
+  const out = './data/niche-city-scorecard.csv'
   await Bun.write(out, `${lines.join('\n')}\n`)
   console.log(`Exported ${rows.length} rows to ${out}`)
 }
